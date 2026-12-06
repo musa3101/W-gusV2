@@ -30,8 +30,8 @@
 
   <link rel="icon" type="image/png" href="./assets/img/favicon.png">
 
-  <!-- Precarga LCP del póster del Hero (para cambiar a Blanco y Negro, cambia "hero-color" por "hero-bn") -->
-  <link rel="preload" as="image" href="./assets/video/blessed/hero-color-poster.avif" type="image/avif" fetchpriority="high">
+  <!-- Precarga LCP del póster del Hero (para volver a Color, cambia "hero-bn" por "hero-color") -->
+  <link rel="preload" as="image" href="./assets/video/blessed/hero-bn-poster.avif" type="image/avif" fetchpriority="high">
 
   <!-- Preconexión y fuentes oficiales (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -341,15 +341,15 @@
 <main id="main-content" class="page-shell">
 
 <section id="inicio" class="hero" aria-label="Blessed Barber Studio">
-  <!-- Para cambiar a Blanco y Negro, sustituye "hero-color" por "hero-bn" en las URLs de póster y vídeo -->
+  <!-- Para volver a Color, sustituye "hero-bn" por "hero-color" en las URLs de póster y vídeo -->
   <div class="hero-media hero-triptico">
     <!-- Panel izquierdo (solo ordenador >= 1024px · desfase 6.7s) -->
     <div class="hero-triptico-panel hero-triptico-panel--side hero-triptico-panel--left" aria-hidden="true">
       <picture class="hero-poster-picture">
-        <source srcset="./assets/video/blessed/hero-color-poster.avif" type="image/avif">
-        <source srcset="./assets/video/blessed/hero-color-poster.webp" type="image/webp">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
         <img
-          src="./assets/video/blessed/hero-color-poster.jpg"
+          src="./assets/video/blessed/hero-bn-poster.jpg"
           alt=""
           class="hero-poster-media is-ken-burns"
           width="720"
@@ -377,10 +377,10 @@
     <!-- Panel central (móvil/tablet pantalla completa · ordenador centro del tríptico) -->
     <div class="hero-triptico-panel hero-triptico-panel--center">
       <picture class="hero-poster-picture">
-        <source srcset="./assets/video/blessed/hero-color-poster.avif" type="image/avif">
-        <source srcset="./assets/video/blessed/hero-color-poster.webp" type="image/webp">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
         <img
-          src="./assets/video/blessed/hero-color-poster.jpg"
+          src="./assets/video/blessed/hero-bn-poster.jpg"
           alt="Interior de Blessed Barber Studio en Palma de Mallorca"
           data-i18n-attr="alt:hero.posterAlt"
           class="hero-poster-media is-ken-burns"
@@ -405,18 +405,18 @@
         width="720"
         height="1280"
         aria-hidden="true"
-        data-webm="./assets/video/blessed/hero-color.webm"
-        data-mp4="./assets/video/blessed/hero-color.mp4"
+        data-webm="./assets/video/blessed/hero-bn.webm"
+        data-mp4="./assets/video/blessed/hero-bn.mp4"
       ></video>
     </div>
 
     <!-- Panel derecho (solo ordenador >= 1024px · desfase 13.4s) -->
     <div class="hero-triptico-panel hero-triptico-panel--side hero-triptico-panel--right" aria-hidden="true">
       <picture class="hero-poster-picture">
-        <source srcset="./assets/video/blessed/hero-color-poster.avif" type="image/avif">
-        <source srcset="./assets/video/blessed/hero-color-poster.webp" type="image/webp">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
         <img
-          src="./assets/video/blessed/hero-color-poster.jpg"
+          src="./assets/video/blessed/hero-bn-poster.jpg"
           alt=""
           class="hero-poster-media is-ken-burns"
           width="720"
