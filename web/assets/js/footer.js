@@ -1,7 +1,7 @@
 /**
- * footer.js — Halftone Wordmark Footer (21st.dev adaptado a JS puro para P7 Barber)
+ * footer.js — Halftone Wordmark Footer (21st.dev adaptado a JS puro para Blessed Barber Studio)
  * - Dibuja el wordmark gigante en puntos halftone sobre Canvas 2D
- * - Física de muelles al pasar el puntero (los puntos se apartan y se tiñen de oro P7)
+ * - Física de muelles al pasar el puntero (los puntos se apartan y se tiñen de oro)
  * - Onda expansiva al hacer clic/toque sobre el footer
  * - Grano fino editorial + ResizeObserver + IntersectionObserver + prefers-reduced-motion
  */
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!ctx) return;
 
   const config = {
-    wordmark: root.dataset.wordmark || 'p7 barber',
+    wordmark: root.dataset.wordmark || 'blessed',
     background: '#0A0909',
     ink: '#FDFDFC',
     warm: '#AC986C',

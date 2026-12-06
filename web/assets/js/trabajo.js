@@ -1,6 +1,6 @@
 /**
  * trabajo.js — Lógica pura para "Nuestro trabajo" (Expandable Gallery 21st.dev + Modal + Carta)
- * P7 Barber Master Studio · Sin dependencias externas
+ * Blessed Barber Studio · Sin dependencias externas
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = document.createElement('img');
       img.className = 'trabajo-dialog-img';
       img.src = src;
-      img.alt = `${title} — P7 Barber Master Studio`;
+      img.alt = `${title} — Blessed Barber Studio`;
       dialogMedia.appendChild(img);
     }
 
@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     4. Selector táctil + autoplay inteligente de "Cómo se trabaja en P7" en móvil
+     4. Selector táctil + autoplay inteligente de "Cómo se trabaja en Blessed" en móvil
      ------------------------------------------------------------------------ */
   const showcaseRoot = document.querySelector('.trabajo-showcase');
   const showcaseDots = Array.from(document.querySelectorAll('[data-showcase-dot]'));
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     5. Animación al scroll de la tarjeta Booksy (estrellas 1->5 + conteo 1->296 + 0,0->5,0)
+     5. Animación al scroll de la tarjeta de valoración/reserva (estrellas 1->5 + puntuación)
      ------------------------------------------------------------------------ */
   const formatBooksyScore = (num) => {
     const lang = window.P7I18n?.getLang ? window.P7I18n.getLang() : 'es';

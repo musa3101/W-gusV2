@@ -1,6 +1,6 @@
 /**
- * galeria.js — Staircase Carousel INFINITO (bucle sin fin) + Videos en bucle + Swipe vertical/horizontal
- * P7 Barber Master Studio · HTML + CSS + JS puro (0 dependencias externas)
+ * galeria.js — Staircase Carousel INFINITO (bucle sin fin) + Swipe vertical/horizontal
+ * Blessed Barber Studio · HTML + CSS + JS puro (0 dependencias externas)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,11 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (item.type === 'video') {
       return window.P7I18n
         ? window.P7I18n.t('gallery.clipAlt', { title })
-        : (item.alt || `${title} — clip en bucle P7 Barber Master Studio`);
+        : (item.alt || `${title} — clip en bucle Blessed Barber Studio`);
     }
     return window.P7I18n
       ? window.P7I18n.t('gallery.photoAlt', { title })
-      : (item.alt || `${title} — P7 Barber Master Studio`);
+      : (item.alt || `${title} — Blessed Barber Studio`);
   }
 
   function getSlideAria(realIndex, item) {
