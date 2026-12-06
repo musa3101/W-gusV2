@@ -1,6 +1,6 @@
 /**
  * sobre-carousel.js — Galería 1 infinita interactiva (Autoplay + Dedo en móvil + Ratón en PC)
- * P7 Barber Master Studio · JS puro 60fps
+ * Blessed Barber Studio · JS puro 60fps
  */
 document.addEventListener('DOMContentLoaded', () => {
   const marquee = document.querySelector('.galeria-marquee');

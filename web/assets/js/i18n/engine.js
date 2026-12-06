@@ -1,5 +1,5 @@
 /**
- * P7 Barber Master Studio — Motor i18n (ES / EN / DE)
+ * Blessed Barber Studio — Motor i18n (ES / EN / DE)
  * - Persiste idioma en localStorage ('p7_lang') y soporta ?lang=es|en|de
  * - Traduce data-i18n (textContent), data-i18n-html (innerHTML),
  *   data-i18n-attr="attr:key;attr2:key2", y data-i18n-raw (BlurredStagger)

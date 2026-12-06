@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>P7 Barber Master Studio | Barbería de lujo en Palma de Mallorca</title>
-  <meta name="description" content="Barbería artesanal en C/ Miguel Ángel Riera, 2, Palma de Mallorca. Desde 2023. 5,0 en Booksy (296 reseñas verificadas). Reserva tu cita.">
+  <title>Blessed Barber Studio | Barbería en Palma de Mallorca</title>
+  <meta name="description" content="Blessed Barber Studio en Carrer Miquel Marquès, 12, 07005 Palma. Cortes fade, barba, cejas y color por Gus y Deiby. Horario L-S 10:00–20:00. Reserva online en Setmore.">
+  <link rel="canonical" href="https://blessedstudio.pages.dev/">
   <meta name="theme-color" content="#0b0b0c">
 
   <!-- Geo / SEO Local Palma de Mallorca -->
@@ -15,18 +16,24 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blessedstudio.pages.dev/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="P7 Barber Master Studio | Barbería artesanal en Palma de Mallorca">
-  <meta property="og:description" content="Precisión, trato uno a uno y sesiones de una hora en C/ Miguel Ángel Riera, 2, Palma. 5,0 en Booksy (296 reseñas verificadas).">
-  <meta property="og:image" content="./assets/video/hero-poster.jpg?v=20261124">
+  <meta property="og:title" content="Blessed Barber Studio | Barbería en Palma de Mallorca">
+  <meta property="og:description" content="Cortes fade, barba, cejas y color en Carrer Miquel Marquès, 12, Palma. Horario L–S 10:00–20:00. Reserva online en Setmore.">
+  <meta property="og:image" content="https://blessedstudio.pages.dev/assets/img/opt/blessed/logo-blessed-og.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blessed Barber Studio | Barbería en Palma de Mallorca">
+  <meta name="twitter:description" content="Cortes fade, barba, cejas y color en Carrer Miquel Marquès, 12, Palma. Horario L–S 10:00–20:00. Reserva online en Setmore.">
+  <meta name="twitter:image" content="https://blessedstudio.pages.dev/assets/img/opt/blessed/logo-blessed-og.png">
 
   <link rel="icon" type="image/png" href="./assets/img/favicon.png">
 
-  <!-- Precarga LCP del póster del Hero según dispositivo (Móvil/Tablet vs Ordenador) -->
-  <link rel="preload" as="image" href="./assets/video/hero-poster-desktop.avif?v=20261124" type="image/avif" media="(min-width: 1025px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./assets/video/hero-poster-mobile.avif?v=20261124" type="image/avif" media="(max-width: 1024.98px)" fetchpriority="high">
+  <!-- Precarga LCP del póster del Hero (para volver a Color, cambia "hero-bn" por "hero-color") -->
+  <link rel="preload" as="image" href="./assets/video/blessed/hero-bn-poster.avif" type="image/avif" fetchpriority="high">
 
-  <!-- Preconexión y fuentes oficiales P7 (Fraunces + IBM Plex Mono + Switzer) -->
+  <!-- Preconexión y fuentes oficiales (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -35,6 +42,7 @@
 
   <!-- Hojas de estilo -->
   <link rel="stylesheet" href="./assets/css/site.css?v=20261124j">
+  <link rel="stylesheet" href="./assets/css/hero-triptico.css?v=20261206">
   <link rel="stylesheet" href="./assets/css/sections.css?v=20261123e">
   <link rel="stylesheet" href="./assets/css/header.css?v=20261124e">
   <link rel="stylesheet" href="./assets/css/cinta.css?v=20261123e">
@@ -47,41 +55,40 @@
   {
     "@context": "https://schema.org",
     "@type": "BarberShop",
-    "name": "P7 Barber Master Studio",
-    "description": "Barbería artesanal dirigida por Manu desde 2023 en Palma de Mallorca. Precisión colombiana, trato 1 a 1 y ritual de toalla caliente.",
-    "foundingDate": "2023",
+    "name": "Blessed Barber Studio",
+    "url": "https://blessedstudio.pages.dev/",
+    "image": "https://blessedstudio.pages.dev/assets/img/opt/blessed/logo-blessed-og.png",
+    "description": "Barbería en Palma de Mallorca dirigida por Gustavo Coyo Quiñónez (Gus) junto a Deiby Gómez. Cortes fade, barba, cejas y color bajo cita previa en Setmore.",
+    "telephone": "+34 631 93 54 39",
+    "email": "blessedbarberstudio12@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "C/ Miguel Ángel Riera, 2",
+      "streetAddress": "Carrer Miquel Marquès, 12",
       "addressLocality": "Palma de Mallorca",
-      "postalCode": "07004",
+      "postalCode": "07005",
       "addressRegion": "Illes Balears",
       "addressCountry": "ES"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "296"
-    }
+    "openingHours": "Mo-Sa 10:00-20:00",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "20:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/blessed.barberstudiooo"
+    ]
   }
-  </script>
-  <!-- Microsoft Clarity (excluye localhost y dispositivos marcados con ?soy=musa) -->
-  <script>
-    (function () {
-      try {
-        var h = location.hostname;
-        if (h === 'localhost' || h === '127.0.0.1' || /^192\.168\./.test(h)) return;
-        var p = new URLSearchParams(location.search);
-        if (p.get('soy') === 'musa') localStorage.setItem('p7_ignore_clarity', '1');
-        if (p.get('soy') === 'off') localStorage.removeItem('p7_ignore_clarity');
-        if (localStorage.getItem('p7_ignore_clarity') === '1') return;
-      } catch (e) {}
-      (function (c, l, a, r, i, t, y) {
-        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'zitsask6k9');
-    })();
   </script>
 </head>
 <body>
@@ -89,15 +96,15 @@
 <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
 
 <!-- =========================================================================
-     HEADER P7 BARBER MASTER STUDIO (Transparente -> Cristal Carbono)
+     HEADER BLESSED BARBER STUDIO (Transparente -> Cristal Carbono)
      ========================================================================= -->
 <header id="p7-header" class="p7-header" data-scrolled="false">
   <div class="p7-header-inner">
-    <a href="#inicio" class="p7-brand" aria-label="P7 Barber Master Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+    <a href="#inicio" class="p7-brand" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
       <span class="p7-brand-crest">
         <img
-          src="./assets/img/opt/logo-p7-256w.webp"
-          alt="Escudo P7 Barber Master Studio"
+          src="./assets/img/opt/blessed/logo-blessed-256w.webp"
+          alt="Logo Blessed Barber Studio"
           data-i18n-attr="alt:a11y.logoAlt"
           width="36"
           height="36"
@@ -105,7 +112,7 @@
         >
       </span>
       <span class="p7-brand-text">
-        <span class="p7-brand-name">P7 Barber Studio</span>
+        <span class="p7-brand-name">Blessed Barber Studio</span>
       </span>
     </a>
 
@@ -162,18 +169,18 @@
 
   <div class="p7-drawer-sheet" data-scroll-allow>
     <div class="p7-drawer-top">
-      <a href="#inicio" class="p7-brand p7-drawer-brand" data-drawer-close aria-label="P7 Barber Master Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+      <a href="#inicio" class="p7-brand p7-drawer-brand" data-drawer-close aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
         <span class="p7-brand-crest">
           <img
-            src="./assets/img/opt/logo-p7-256w.webp"
-            alt="Escudo P7 Barber Master Studio"
+            src="./assets/img/opt/blessed/logo-blessed-256w.webp"
+            alt="Logo Blessed Barber Studio"
             data-i18n-attr="alt:a11y.logoAlt"
             width="32"
             height="32"
             decoding="async"
           >
         </span>
-        <span class="p7-brand-name">P7 Barber Studio</span>
+        <span class="p7-brand-name">Blessed Barber Studio</span>
       </a>
 
       <button
@@ -237,12 +244,11 @@
 
       <div class="p7-sm-socials">
         <a
-          href="https://www.instagram.com/p7barbers/"
+          href="https://www.instagram.com/blessed.barberstudiooo"
           target="_blank"
           rel="noopener noreferrer"
           class="p7-sm-social-link"
-          data-relleno="instagram"
-          aria-label="Instagram de P7 Barber Master Studio"
+          aria-label="Instagram de Blessed Barber Studio"
           data-i18n-attr="aria-label:a11y.instagram"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -326,7 +332,7 @@
         <a href="#reserva" class="p7-curved-cta" data-curved-close>
           <span data-i18n="nav.book">Reservar cita</span>
         </a>
-        <p class="p7-curved-meta" data-i18n="nav.curvedMeta">C/ Miguel Ángel Riera, 2 · Palma · ★ 5,0 en Booksy</p>
+        <p class="p7-curved-meta" data-i18n="nav.curvedMeta">Carrer Miquel Marquès, 12 · Palma · L–S 10:00–20:00</p>
       </div>
     </div>
   </aside>
@@ -334,66 +340,120 @@
 
 <main id="main-content" class="page-shell">
 
-<section id="inicio" class="hero" aria-label="P7 Barber Master Studio">
-  <div class="hero-media">
-    <picture class="hero-poster-picture">
-      <source media="(min-width: 1025px)" srcset="./assets/video/hero-poster-desktop.avif?v=20261124" type="image/avif">
-      <source media="(min-width: 1025px)" srcset="./assets/video/hero-poster-desktop.webp?v=20261124" type="image/webp">
-      <source media="(min-width: 1025px)" srcset="./assets/video/hero-poster-desktop.jpg?v=20261124" type="image/jpeg">
-      <source srcset="./assets/video/hero-poster-mobile.avif?v=20261124" type="image/avif">
-      <source srcset="./assets/video/hero-poster-mobile.webp?v=20261124" type="image/webp">
-      <img
-        src="./assets/video/hero-poster-mobile.jpg?v=20261124"
-        alt="Interior de P7 Barber Master Studio en Palma de Mallorca"
-        data-i18n-attr="alt:hero.posterAlt"
-        class="hero-poster-media is-ken-burns"
-        width="1080"
-        height="1920"
-        fetchpriority="high"
-        decoding="async"
-      >
-    </picture>
+<section id="inicio" class="hero" aria-label="Blessed Barber Studio">
+  <!-- Para volver a Color, sustituye "hero-bn" por "hero-color" en las URLs de póster y vídeo -->
+  <div class="hero-media hero-triptico">
+    <!-- Panel izquierdo (solo ordenador >= 1024px · desfase 6.7s) -->
+    <div class="hero-triptico-panel hero-triptico-panel--side hero-triptico-panel--left" aria-hidden="true">
+      <picture class="hero-poster-picture">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
+        <img
+          src="./assets/video/blessed/hero-bn-poster.jpg"
+          alt=""
+          class="hero-poster-media is-ken-burns"
+          width="720"
+          height="1280"
+          decoding="async"
+        >
+      </picture>
+      <video
+        id="hero-video-left"
+        class="hero-video hero-video--side"
+        data-offset="6.7"
+        loop
+        muted
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="none"
+        width="720"
+        height="1280"
+        aria-hidden="true"
+      ></video>
+    </div>
 
-    <video
-      id="hero-video"
-      class="hero-video"
-      autoplay
-      loop
-      muted
-      playsinline
-      webkit-playsinline
-      disablepictureinpicture
-      disableremoteplayback
-      preload="auto"
-      width="1080"
-      height="1920"
-      aria-hidden="true"
-      data-desktop-mp4="./assets/video/hero-ordenador.mp4?v=20261124"
-      data-desktop-webm="./assets/video/hero-ordenador.webm?v=20261124"
-      data-mobile-mp4="./assets/video/hero-movil-tablet.mp4?v=20261124"
-      data-mobile-webm="./assets/video/hero-movil-tablet.webm?v=20261124"
-    ></video>
+    <!-- Panel central (móvil/tablet pantalla completa · ordenador centro del tríptico) -->
+    <div class="hero-triptico-panel hero-triptico-panel--center">
+      <picture class="hero-poster-picture">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
+        <img
+          src="./assets/video/blessed/hero-bn-poster.jpg"
+          alt="Interior de Blessed Barber Studio en Palma de Mallorca"
+          data-i18n-attr="alt:hero.posterAlt"
+          class="hero-poster-media is-ken-burns"
+          width="720"
+          height="1280"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+
+      <video
+        id="hero-video"
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="auto"
+        width="720"
+        height="1280"
+        aria-hidden="true"
+        data-webm="./assets/video/blessed/hero-bn.webm"
+        data-mp4="./assets/video/blessed/hero-bn.mp4"
+      ></video>
+    </div>
+
+    <!-- Panel derecho (solo ordenador >= 1024px · desfase 13.4s) -->
+    <div class="hero-triptico-panel hero-triptico-panel--side hero-triptico-panel--right" aria-hidden="true">
+      <picture class="hero-poster-picture">
+        <source srcset="./assets/video/blessed/hero-bn-poster.avif" type="image/avif">
+        <source srcset="./assets/video/blessed/hero-bn-poster.webp" type="image/webp">
+        <img
+          src="./assets/video/blessed/hero-bn-poster.jpg"
+          alt=""
+          class="hero-poster-media is-ken-burns"
+          width="720"
+          height="1280"
+          decoding="async"
+        >
+      </picture>
+      <video
+        id="hero-video-right"
+        class="hero-video hero-video--side"
+        data-offset="13.4"
+        loop
+        muted
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="none"
+        width="720"
+        height="1280"
+        aria-hidden="true"
+      ></video>
+    </div>
+
     <script>
       (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var v = document.getElementById('hero-video');
         if (!v) return;
-        var isDesktop = window.matchMedia('(min-width: 1025px)').matches;
-        v.dataset.heroMode = isDesktop ? 'desktop' : 'mobile';
         v.muted = true;
         v.defaultMuted = true;
         v.loop = true;
         v.playsInline = true;
-        v.width = isDesktop ? 1920 : 1080;
-        v.height = isDesktop ? 1080 : 1920;
-        var list = isDesktop
-          ? [
-              { src: v.dataset.desktopMp4, type: 'video/mp4' },
-              { src: v.dataset.desktopWebm, type: 'video/webm' }
-            ]
-          : [
-              { src: v.dataset.mobileMp4, type: 'video/mp4' },
-              { src: v.dataset.mobileWebm, type: 'video/webm' }
-            ];
+        var list = [
+          { src: v.dataset.webm, type: 'video/webm' },
+          { src: v.dataset.mp4, type: 'video/mp4' }
+        ];
         list.forEach(function (item) {
           if (!item.src) return;
           var s = document.createElement('source');
@@ -461,22 +521,22 @@
 <div class="colombia-divider" aria-hidden="true"></div>
 
 <!-- ==========================================================================
-     MINI SECCIÓN · CINTA EDITORIAL RECTA P7 (Negro Carbono + Letras Blancas)
+     MINI SECCIÓN · CINTA EDITORIAL RECTA BLESSED (Negro Carbono + Letras Blancas)
      Puente limpio entre el Hero y Sobre nosotros
      ========================================================================== -->
-<section id="p7-ribbon-section" class="p7-ribbon-section" aria-label="P7 Barber Master Studio — Palma de Mallorca" data-i18n-attr="aria-label:ribbon.aria">
+<section id="p7-ribbon-section" class="p7-ribbon-section" aria-label="Blessed Barber Studio — Palma de Mallorca" data-i18n-attr="aria-label:ribbon.aria">
   <div class="p7-ribbon-viewport">
     <div class="p7-ribbon-track">
       <div class="p7-ribbon-group">
-        <span class="p7-ribbon-item">P7 MASTER STUDIO</span>
+        <span class="p7-ribbon-item">BLESSED BARBER STUDIO</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
         <span class="p7-ribbon-item">PALMA DE MALLORCA</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
-        <span class="p7-ribbon-item" data-i18n="ribbon.rating">5,0 ★ BOOKSY</span>
+        <span class="p7-ribbon-item" data-i18n="ribbon.rating">FADE &amp; ESTILO</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
         <span class="p7-ribbon-item" data-i18n="ribbon.cutBeard">CORTE &amp; BARBA</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
-        <span class="p7-ribbon-item" data-i18n="ribbon.since">DESDE 2023</span>
+        <span class="p7-ribbon-item" data-i18n="ribbon.since">L–S 10:00–20:00</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
       </div>
     </div>
@@ -500,121 +560,65 @@
         <h2 id="sobre-titulo" class="sobre-v2-h2" data-i18n="about.title">Sobre nosotros</h2>
 
         <p class="sobre-v2-lead" data-i18n="about.lead">
-          P7 Barber Master Studio nace de la pasión por la barbería y de una
-          forma propia de entender este oficio. Detrás del estudio está Manuel,
-          conocido profesionalmente como ManuCuts, cuya identidad y trayectoria
-          personal dan vida a un espacio donde cada detalle importa.
+          Blessed Barber Studio nace de la pasión por la barbería y de una
+          forma propia de entender este oficio. Al frente del estudio está Gus
+          (Gustavo Coyo Quiñónez) junto a Deiby Gómez, creando un espacio en
+          Palma donde cada corte y cada detalle importan.
         </p>
       </div>
 
-      <!-- 2. Galería 1: Auto-slider infinito responsive (fotos y clips reales del estudio) -->
+      <!-- 2. Galería 1: Auto-slider infinito responsive (5 fotografías reales de Blessed) -->
       <div
         class="galeria-marquee"
         data-gallery-slug="galeria-1"
         role="region"
-        aria-label="Galería 1: fotografías y clips del estudio P7"
+        aria-label="Galería 1: fotografías de Blessed Barber Studio"
         data-i18n-attr="aria-label:about.galleryAria"
       >
         <div class="galeria-marquee-track">
-          <!-- Grupo principal (6 piezas reales: 2 fotos + 4 clips en bucle) -->
+          <!-- Grupo principal (5 piezas reales de Blessed) -->
           <div class="galeria-marquee-group">
             <figure
               class="galeria-card"
               role="button"
               tabindex="0"
               data-lightbox-type="image"
-              data-lightbox-src="./assets/img/opt/galeria1/g1-foto-01-900w.webp"
-              data-lightbox-title="P7 Barber Master Studio · Palma"
-              data-lightbox-cat="Estudio"
-              aria-label="Ampliar fotografía del estudio P7"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-01-1400w.webp"
+              data-lightbox-title="Fade al 0 Moderno · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              aria-label="Ampliar fotografía 1 de Blessed Barber Studio"
               data-i18n-attr="data-lightbox-title:about.g1.t1;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a1"
             >
               <picture>
                 <source
                   type="image/avif"
                   srcset="
-                    ./assets/img/opt/galeria1/g1-foto-01-480w.avif 480w,
-                    ./assets/img/opt/galeria1/g1-foto-01-900w.avif 900w
+                    ./assets/img/opt/blessed/trabajo-01-480w.avif 480w,
+                    ./assets/img/opt/blessed/trabajo-01-900w.avif 900w,
+                    ./assets/img/opt/blessed/trabajo-01-1400w.avif 1400w
                   "
                   sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
                 />
                 <source
                   type="image/webp"
                   srcset="
-                    ./assets/img/opt/galeria1/g1-foto-01-480w.webp 480w,
-                    ./assets/img/opt/galeria1/g1-foto-01-900w.webp 900w
+                    ./assets/img/opt/blessed/trabajo-01-480w.webp 480w,
+                    ./assets/img/opt/blessed/trabajo-01-900w.webp 900w,
+                    ./assets/img/opt/blessed/trabajo-01-1400w.webp 1400w
                   "
                   sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
                 />
                 <img
-                  src="./assets/img/opt/galeria1/g1-foto-01-900w.webp"
-                  alt="Interior de P7 Barber Master Studio en Palma de Mallorca"
+                  src="./assets/img/opt/blessed/trabajo-01-900w.webp"
+                  alt="Corte fade al 0 moderno en Blessed Barber Studio, Palma de Mallorca"
                   data-i18n-attr="alt:about.g1.alt1"
                   width="600"
-                  height="600"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                   class="galeria-card-img"
                 />
               </picture>
-            </figure>
-
-            <figure
-              class="galeria-card"
-              role="button"
-              tabindex="0"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-01.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-01-poster.webp"
-              data-lightbox-title="Sesión en P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              aria-label="Ampliar clip de vídeo del estudio P7"
-              data-i18n-attr="data-lightbox-title:about.g1.t2;data-lightbox-cat:about.g1.catClip;aria-label:about.g1.a2"
-            >
-              <video
-                class="galeria-card-video"
-                loop
-                muted
-                playsinline
-                webkit-playsinline
-                disablepictureinpicture
-                disableremoteplayback
-                preload="none"
-                data-lazy-video
-                poster="./assets/video/galeria1/g1-clip-01-poster.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/video/galeria1/g1-clip-01.mp4" type="video/mp4" />
-              </video>
-            </figure>
-
-            <figure
-              class="galeria-card"
-              role="button"
-              tabindex="0"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-04.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-04-poster.webp"
-              data-lightbox-title="El local · P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              aria-label="Ampliar clip de vídeo del local P7"
-              data-i18n-attr="data-lightbox-title:about.g1.t3;data-lightbox-cat:about.g1.catClip;aria-label:about.g1.a3"
-            >
-              <video
-                class="galeria-card-video"
-                loop
-                muted
-                playsinline
-                webkit-playsinline
-                disablepictureinpicture
-                disableremoteplayback
-                preload="none"
-                data-lazy-video
-                poster="./assets/video/galeria1/g1-clip-04-poster.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/video/galeria1/g1-clip-04.mp4" type="video/mp4" />
-              </video>
             </figure>
 
             <figure
@@ -622,35 +626,37 @@
               role="button"
               tabindex="0"
               data-lightbox-type="image"
-              data-lightbox-src="./assets/img/opt/galeria1/g1-foto-02-900w.webp"
-              data-lightbox-title="Detalle de trabajo · P7 Barber"
-              data-lightbox-cat="Estudio"
-              aria-label="Ampliar fotografía de detalle en P7"
-              data-i18n-attr="data-lightbox-title:about.g1.t4;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a4"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-02-1400w.webp"
+              data-lightbox-title="Corte + Barba · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              aria-label="Ampliar fotografía 2 de Blessed Barber Studio"
+              data-i18n-attr="data-lightbox-title:about.g1.t2;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a2"
             >
               <picture>
                 <source
                   type="image/avif"
                   srcset="
-                    ./assets/img/opt/galeria1/g1-foto-02-480w.avif 480w,
-                    ./assets/img/opt/galeria1/g1-foto-02-900w.avif 900w
+                    ./assets/img/opt/blessed/trabajo-02-480w.avif 480w,
+                    ./assets/img/opt/blessed/trabajo-02-900w.avif 900w,
+                    ./assets/img/opt/blessed/trabajo-02-1400w.avif 1400w
                   "
                   sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
                 />
                 <source
                   type="image/webp"
                   srcset="
-                    ./assets/img/opt/galeria1/g1-foto-02-480w.webp 480w,
-                    ./assets/img/opt/galeria1/g1-foto-02-900w.webp 900w
+                    ./assets/img/opt/blessed/trabajo-02-480w.webp 480w,
+                    ./assets/img/opt/blessed/trabajo-02-900w.webp 900w,
+                    ./assets/img/opt/blessed/trabajo-02-1400w.webp 1400w
                   "
                   sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
                 />
                 <img
-                  src="./assets/img/opt/galeria1/g1-foto-02-900w.webp"
-                  alt="Trabajo artesanal en P7 Barber Master Studio"
-                  data-i18n-attr="alt:about.g1.alt4"
+                  src="./assets/img/opt/blessed/trabajo-02-900w.webp"
+                  alt="Corte completo y arreglo de barba en Blessed Barber Studio"
+                  data-i18n-attr="alt:about.g1.alt2"
                   width="600"
-                  height="600"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                   class="galeria-card-img"
@@ -662,58 +668,129 @@
               class="galeria-card"
               role="button"
               tabindex="0"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-02.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-02-poster.webp"
-              data-lightbox-title="Precisión y acabado · P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              aria-label="Ampliar clip de vídeo de corte en P7"
-              data-i18n-attr="data-lightbox-title:about.g1.t5;data-lightbox-cat:about.g1.catClip;aria-label:about.g1.a5"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-03-1400w.webp"
+              data-lightbox-title="Perfilado y Detalle · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              aria-label="Ampliar fotografía 3 de Blessed Barber Studio"
+              data-i18n-attr="data-lightbox-title:about.g1.t3;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a3"
             >
-              <video
-                class="galeria-card-video"
-                loop
-                muted
-                playsinline
-                webkit-playsinline
-                disablepictureinpicture
-                disableremoteplayback
-                preload="none"
-                data-lazy-video
-                poster="./assets/video/galeria1/g1-clip-02-poster.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/video/galeria1/g1-clip-02.mp4" type="video/mp4" />
-              </video>
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-03-480w.avif 480w,
+                    ./assets/img/opt/blessed/trabajo-03-900w.avif 900w,
+                    ./assets/img/opt/blessed/trabajo-03-1400w.avif 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-03-480w.webp 480w,
+                    ./assets/img/opt/blessed/trabajo-03-900w.webp 900w,
+                    ./assets/img/opt/blessed/trabajo-03-1400w.webp 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <img
+                  src="./assets/img/opt/blessed/trabajo-03-900w.webp"
+                  alt="Degradado limpio y perfilado en Blessed Barber Studio"
+                  data-i18n-attr="alt:about.g1.alt3"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="galeria-card-img"
+                />
+              </picture>
             </figure>
 
             <figure
               class="galeria-card"
               role="button"
               tabindex="0"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-03.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-03-poster.webp"
-              data-lightbox-title="Ritual P7 Master Studio"
-              data-lightbox-cat="Clip en bucle"
-              aria-label="Ampliar clip de vídeo del ritual P7"
-              data-i18n-attr="data-lightbox-title:about.g1.t6;data-lightbox-cat:about.g1.catClip;aria-label:about.g1.a6"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-04-1400w.webp"
+              data-lightbox-title="Estilo y Textura · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              aria-label="Ampliar fotografía 4 de Blessed Barber Studio"
+              data-i18n-attr="data-lightbox-title:about.g1.t4;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a4"
             >
-              <video
-                class="galeria-card-video"
-                loop
-                muted
-                playsinline
-                webkit-playsinline
-                disablepictureinpicture
-                disableremoteplayback
-                preload="none"
-                data-lazy-video
-                poster="./assets/video/galeria1/g1-clip-03-poster.webp"
-                aria-hidden="true"
-              >
-                <source src="./assets/video/galeria1/g1-clip-03.mp4" type="video/mp4" />
-              </video>
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-04-480w.avif 480w,
+                    ./assets/img/opt/blessed/trabajo-04-900w.avif 900w,
+                    ./assets/img/opt/blessed/trabajo-04-1400w.avif 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-04-480w.webp 480w,
+                    ./assets/img/opt/blessed/trabajo-04-900w.webp 900w,
+                    ./assets/img/opt/blessed/trabajo-04-1400w.webp 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <img
+                  src="./assets/img/opt/blessed/trabajo-04-900w.webp"
+                  alt="Corte texturizado y degradado en Blessed Barber Studio"
+                  data-i18n-attr="alt:about.g1.alt4"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="galeria-card-img"
+                />
+              </picture>
+            </figure>
+
+            <figure
+              class="galeria-card"
+              role="button"
+              tabindex="0"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-05-1400w.webp"
+              data-lightbox-title="Acabado Blessed · Palma"
+              data-lightbox-cat="Corte"
+              aria-label="Ampliar fotografía 5 de Blessed Barber Studio"
+              data-i18n-attr="data-lightbox-title:about.g1.t5;data-lightbox-cat:about.g1.catStudio;aria-label:about.g1.a5"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-05-480w.avif 480w,
+                    ./assets/img/opt/blessed/trabajo-05-900w.avif 900w,
+                    ./assets/img/opt/blessed/trabajo-05-1400w.avif 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    ./assets/img/opt/blessed/trabajo-05-480w.webp 480w,
+                    ./assets/img/opt/blessed/trabajo-05-900w.webp 900w,
+                    ./assets/img/opt/blessed/trabajo-05-1400w.webp 1400w
+                  "
+                  sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px"
+                />
+                <img
+                  src="./assets/img/opt/blessed/trabajo-05-900w.webp"
+                  alt="Acabado profesional en Blessed Barber Studio, Palma"
+                  data-i18n-attr="alt:about.g1.alt5"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="galeria-card-img"
+                />
+              </picture>
             </figure>
           </div>
 
@@ -722,87 +799,76 @@
             <div
               class="galeria-card"
               data-lightbox-type="image"
-              data-lightbox-src="./assets/img/opt/galeria1/g1-foto-01-900w.webp"
-              data-lightbox-title="P7 Barber Master Studio · Palma"
-              data-lightbox-cat="Estudio"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-01-1400w.webp"
+              data-lightbox-title="Fade al 0 Moderno · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
               data-i18n-attr="data-lightbox-title:about.g1.t1;data-lightbox-cat:about.g1.catStudio"
             >
               <picture>
-                <source type="image/avif" srcset="./assets/img/opt/galeria1/g1-foto-01-480w.avif 480w, ./assets/img/opt/galeria1/g1-foto-01-900w.avif 900w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
-                <source type="image/webp" srcset="./assets/img/opt/galeria1/g1-foto-01-480w.webp 480w, ./assets/img/opt/galeria1/g1-foto-01-900w.webp 900w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
-                <img src="./assets/img/opt/galeria1/g1-foto-01-900w.webp" alt="" width="600" height="600" loading="lazy" decoding="async" class="galeria-card-img" />
+                <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-01-480w.avif 480w, ./assets/img/opt/blessed/trabajo-01-900w.avif 900w, ./assets/img/opt/blessed/trabajo-01-1400w.avif 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-01-480w.webp 480w, ./assets/img/opt/blessed/trabajo-01-900w.webp 900w, ./assets/img/opt/blessed/trabajo-01-1400w.webp 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <img src="./assets/img/opt/blessed/trabajo-01-900w.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="galeria-card-img" />
               </picture>
-            </div>
-
-            <div
-              class="galeria-card"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-01.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-01-poster.webp"
-              data-lightbox-title="Sesión en P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              data-i18n-attr="data-lightbox-title:about.g1.t2;data-lightbox-cat:about.g1.catClip"
-            >
-              <video class="galeria-card-video" loop muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-lazy-video poster="./assets/video/galeria1/g1-clip-01-poster.webp">
-                <source src="./assets/video/galeria1/g1-clip-01.mp4" type="video/mp4" />
-              </video>
-            </div>
-
-            <div
-              class="galeria-card"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-04.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-04-poster.webp"
-              data-lightbox-title="El local · P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              data-i18n-attr="data-lightbox-title:about.g1.t3;data-lightbox-cat:about.g1.catClip"
-            >
-              <video class="galeria-card-video" loop muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-lazy-video poster="./assets/video/galeria1/g1-clip-04-poster.webp">
-                <source src="./assets/video/galeria1/g1-clip-04.mp4" type="video/mp4" />
-              </video>
             </div>
 
             <div
               class="galeria-card"
               data-lightbox-type="image"
-              data-lightbox-src="./assets/img/opt/galeria1/g1-foto-02-900w.webp"
-              data-lightbox-title="Detalle de trabajo · P7 Barber"
-              data-lightbox-cat="Estudio"
-              data-i18n-attr="data-lightbox-title:about.g1.t4;data-lightbox-cat:about.g1.catStudio"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-02-1400w.webp"
+              data-lightbox-title="Corte + Barba · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              data-i18n-attr="data-lightbox-title:about.g1.t2;data-lightbox-cat:about.g1.catStudio"
             >
               <picture>
-                <source type="image/avif" srcset="./assets/img/opt/galeria1/g1-foto-02-480w.avif 480w, ./assets/img/opt/galeria1/g1-foto-02-900w.avif 900w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
-                <source type="image/webp" srcset="./assets/img/opt/galeria1/g1-foto-02-480w.webp 480w, ./assets/img/opt/galeria1/g1-foto-02-900w.webp 900w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
-                <img src="./assets/img/opt/galeria1/g1-foto-02-900w.webp" alt="" width="600" height="600" loading="lazy" decoding="async" class="galeria-card-img" />
+                <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-02-480w.avif 480w, ./assets/img/opt/blessed/trabajo-02-900w.avif 900w, ./assets/img/opt/blessed/trabajo-02-1400w.avif 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-02-480w.webp 480w, ./assets/img/opt/blessed/trabajo-02-900w.webp 900w, ./assets/img/opt/blessed/trabajo-02-1400w.webp 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <img src="./assets/img/opt/blessed/trabajo-02-900w.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="galeria-card-img" />
               </picture>
             </div>
 
             <div
               class="galeria-card"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-02.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-02-poster.webp"
-              data-lightbox-title="Precisión y acabado · P7 Barber"
-              data-lightbox-cat="Clip en bucle"
-              data-i18n-attr="data-lightbox-title:about.g1.t5;data-lightbox-cat:about.g1.catClip"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-03-1400w.webp"
+              data-lightbox-title="Perfilado y Detalle · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              data-i18n-attr="data-lightbox-title:about.g1.t3;data-lightbox-cat:about.g1.catStudio"
             >
-              <video class="galeria-card-video" loop muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-lazy-video poster="./assets/video/galeria1/g1-clip-02-poster.webp">
-                <source src="./assets/video/galeria1/g1-clip-02.mp4" type="video/mp4" />
-              </video>
+              <picture>
+                <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-03-480w.avif 480w, ./assets/img/opt/blessed/trabajo-03-900w.avif 900w, ./assets/img/opt/blessed/trabajo-03-1400w.avif 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-03-480w.webp 480w, ./assets/img/opt/blessed/trabajo-03-900w.webp 900w, ./assets/img/opt/blessed/trabajo-03-1400w.webp 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <img src="./assets/img/opt/blessed/trabajo-03-900w.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="galeria-card-img" />
+              </picture>
             </div>
 
             <div
               class="galeria-card"
-              data-lightbox-type="video"
-              data-lightbox-src="./assets/video/galeria1/g1-clip-03.mp4"
-              data-lightbox-poster="./assets/video/galeria1/g1-clip-03-poster.webp"
-              data-lightbox-title="Ritual P7 Master Studio"
-              data-lightbox-cat="Clip en bucle"
-              data-i18n-attr="data-lightbox-title:about.g1.t6;data-lightbox-cat:about.g1.catClip"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-04-1400w.webp"
+              data-lightbox-title="Estilo y Textura · Blessed Barber Studio"
+              data-lightbox-cat="Corte"
+              data-i18n-attr="data-lightbox-title:about.g1.t4;data-lightbox-cat:about.g1.catStudio"
             >
-              <video class="galeria-card-video" loop muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-lazy-video poster="./assets/video/galeria1/g1-clip-03-poster.webp">
-                <source src="./assets/video/galeria1/g1-clip-03.mp4" type="video/mp4" />
-              </video>
+              <picture>
+                <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-04-480w.avif 480w, ./assets/img/opt/blessed/trabajo-04-900w.avif 900w, ./assets/img/opt/blessed/trabajo-04-1400w.avif 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-04-480w.webp 480w, ./assets/img/opt/blessed/trabajo-04-900w.webp 900w, ./assets/img/opt/blessed/trabajo-04-1400w.webp 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <img src="./assets/img/opt/blessed/trabajo-04-900w.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="galeria-card-img" />
+              </picture>
+            </div>
+
+            <div
+              class="galeria-card"
+              data-lightbox-type="image"
+              data-lightbox-src="./assets/img/opt/blessed/trabajo-05-1400w.webp"
+              data-lightbox-title="Acabado Blessed · Palma"
+              data-lightbox-cat="Corte"
+              data-i18n-attr="data-lightbox-title:about.g1.t5;data-lightbox-cat:about.g1.catStudio"
+            >
+              <picture>
+                <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-05-480w.avif 480w, ./assets/img/opt/blessed/trabajo-05-900w.avif 900w, ./assets/img/opt/blessed/trabajo-05-1400w.avif 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-05-480w.webp 480w, ./assets/img/opt/blessed/trabajo-05-900w.webp 900w, ./assets/img/opt/blessed/trabajo-05-1400w.webp 1400w" sizes="(max-width: 639px) 192px, (max-width: 1023px) 240px, 288px" />
+                <img src="./assets/img/opt/blessed/trabajo-05-900w.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="galeria-card-img" />
+              </picture>
             </div>
           </div>
         </div>
@@ -878,11 +944,11 @@
       <h2 id="titulo-nuestro-trabajo" class="trabajo-v2-h2" data-i18n="work.title">Nuestro trabajo</h2>
       <p class="trabajo-v2-lead" data-i18n="work.lead">
         Cada corte refleja una forma de trabajar, una atención especial al detalle y una búsqueda constante de estilo y personalidad.
-        En P7 entendemos la barbería como algo más que un corte: es dedicación, creatividad y pasión por hacer las cosas bien.
+        En Blessed Barber Studio entendemos la barbería como algo más que un corte: es dedicación, creatividad y pasión por hacer las cosas bien.
       </p>
     </header>
 
-    <!-- 2. Galería 2: Expandable Gallery (6 piezas reales · 5 WebP + 1 minivideoclip en bucle) -->
+    <!-- 2. Galería 2: Expandable Gallery (5 fotografías reales de Blessed Barber Studio) -->
     <div class="exp-gallery-stage">
       <span class="exp-side-label exp-side-label--left" aria-hidden="true" data-i18n="work.sideHint">
         Toca una imagen para ampliarla
@@ -893,39 +959,29 @@
         id="exp-gallery"
         data-gallery-slug="galeria-2"
         role="region"
-        aria-label="Galería 2: muestra de cortes y trabajos reales de P7 Barber Master Studio"
+        aria-label="Galería 2: muestra de cortes y trabajos reales de Blessed Barber Studio"
         data-i18n-attr="aria-label:work.galleryAria"
       >
-        <!-- 1. Minivideoclip en bucle: Sesión con Lyano -->
+        <!-- 1. Fade al 0 Moderno -->
         <button
           type="button"
           class="exp-panel"
           data-index="0"
-          data-type="video"
-          data-title="Sesión con Lyano"
-          data-full-src="./assets/media/galeria-2/sesion-lyano.mp4"
-          data-poster="./assets/media/galeria-2/sesion-lyano-poster.webp"
-          aria-label="Sesión con Lyano (vídeo) — pulsar para expandir o ampliar"
+          data-type="image"
+          data-title="Fade al 0 Moderno"
+          data-full-src="./assets/img/opt/blessed/trabajo-01-1400w.webp"
+          aria-label="Fade al 0 Moderno — pulsar para expandir o ampliar"
           data-i18n-attr="data-title:work.p1.title;aria-label:work.p1.aria"
           aria-expanded="false"
         >
-          <video
-            class="exp-video"
-            muted
-            loop
-            playsinline
-            webkit-playsinline
-            disablepictureinpicture
-            disableremoteplayback
-            preload="none"
-            data-lazy-video
-            poster="./assets/media/galeria-2/sesion-lyano-poster.webp"
-          >
-            <source src="./assets/media/galeria-2/sesion-lyano.mp4" type="video/mp4" />
-          </video>
+          <picture class="exp-picture">
+            <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-01-480w.avif 480w, ./assets/img/opt/blessed/trabajo-01-900w.avif 900w, ./assets/img/opt/blessed/trabajo-01-1400w.avif 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-01-480w.webp 480w, ./assets/img/opt/blessed/trabajo-01-900w.webp 900w, ./assets/img/opt/blessed/trabajo-01-1400w.webp 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <img src="./assets/img/opt/blessed/trabajo-01-900w.webp" alt="Corte fade al 0 moderno en Blessed Barber Studio" data-i18n-attr="alt:work.p1.alt" class="exp-img" loading="eager" decoding="async" />
+          </picture>
           <span class="exp-scrim" aria-hidden="true"></span>
           <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p1.title">Sesión con Lyano</span>
+            <span class="exp-title" data-i18n="work.p1.title">Fade al 0 Moderno</span>
           </span>
           <span class="exp-expand-hint" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -937,22 +993,26 @@
           </span>
         </button>
 
-        <!-- 2. Lyano · P7 -->
+        <!-- 2. Corte + Barba -->
         <button
           type="button"
           class="exp-panel"
           data-index="1"
           data-type="image"
-          data-title="Lyano · P7"
-          data-full-src="./assets/media/galeria-2/lyano-p7.webp"
-          aria-label="Lyano · P7 — pulsar para expandir o ampliar"
+          data-title="Corte + Barba"
+          data-full-src="./assets/img/opt/blessed/trabajo-02-1400w.webp"
+          aria-label="Corte + Barba — pulsar para expandir o ampliar"
           data-i18n-attr="data-title:work.p2.title;aria-label:work.p2.aria"
           aria-expanded="false"
         >
-          <img src="./assets/media/galeria-2/lyano-p7.webp" alt="Sesión con Lyano en P7 Barber Master Studio" data-i18n-attr="alt:work.p2.alt" class="exp-img" loading="eager" decoding="async" />
+          <picture class="exp-picture">
+            <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-02-480w.avif 480w, ./assets/img/opt/blessed/trabajo-02-900w.avif 900w, ./assets/img/opt/blessed/trabajo-02-1400w.avif 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-02-480w.webp 480w, ./assets/img/opt/blessed/trabajo-02-900w.webp 900w, ./assets/img/opt/blessed/trabajo-02-1400w.webp 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <img src="./assets/img/opt/blessed/trabajo-02-900w.webp" alt="Corte completo y arreglo de barba en Blessed Barber Studio" data-i18n-attr="alt:work.p2.alt" class="exp-img" loading="eager" decoding="async" />
+          </picture>
           <span class="exp-scrim" aria-hidden="true"></span>
           <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p2.title">Lyano · P7</span>
+            <span class="exp-title" data-i18n="work.p2.title">Corte + Barba</span>
           </span>
           <span class="exp-expand-hint" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -964,22 +1024,26 @@
           </span>
         </button>
 
-        <!-- 3. Sesión con Lunay -->
+        <!-- 3. Perfilado y Detalle -->
         <button
           type="button"
           class="exp-panel"
           data-index="2"
           data-type="image"
-          data-title="Sesión con Lunay"
-          data-full-src="./assets/media/galeria-2/sesion-lunay.webp"
-          aria-label="Sesión con Lunay — pulsar para expandir o ampliar"
+          data-title="Perfilado y Detalle"
+          data-full-src="./assets/img/opt/blessed/trabajo-03-1400w.webp"
+          aria-label="Perfilado y Detalle — pulsar para expandir o ampliar"
           data-i18n-attr="data-title:work.p3.title;aria-label:work.p3.aria"
           aria-expanded="false"
         >
-          <img src="./assets/media/galeria-2/sesion-lunay.webp" alt="Sesión con Lunay en P7 Barber Master Studio" data-i18n-attr="alt:work.p3.alt" class="exp-img" loading="eager" decoding="async" />
+          <picture class="exp-picture">
+            <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-03-480w.avif 480w, ./assets/img/opt/blessed/trabajo-03-900w.avif 900w, ./assets/img/opt/blessed/trabajo-03-1400w.avif 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-03-480w.webp 480w, ./assets/img/opt/blessed/trabajo-03-900w.webp 900w, ./assets/img/opt/blessed/trabajo-03-1400w.webp 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <img src="./assets/img/opt/blessed/trabajo-03-900w.webp" alt="Degradado limpio y perfilado en Blessed Barber Studio" data-i18n-attr="alt:work.p3.alt" class="exp-img" loading="eager" decoding="async" />
+          </picture>
           <span class="exp-scrim" aria-hidden="true"></span>
           <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p3.title">Sesión con Lunay</span>
+            <span class="exp-title" data-i18n="work.p3.title">Perfilado y Detalle</span>
           </span>
           <span class="exp-expand-hint" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -991,22 +1055,26 @@
           </span>
         </button>
 
-        <!-- 4. Arte Freestyle -->
+        <!-- 4. Estilo y Textura -->
         <button
           type="button"
           class="exp-panel"
           data-index="3"
           data-type="image"
-          data-title="Arte Freestyle"
-          data-full-src="./assets/media/galeria-2/arte-freestyle.webp"
-          aria-label="Arte Freestyle — pulsar para expandir o ampliar"
+          data-title="Estilo y Textura"
+          data-full-src="./assets/img/opt/blessed/trabajo-04-1400w.webp"
+          aria-label="Estilo y Textura — pulsar para expandir o ampliar"
           data-i18n-attr="data-title:work.p4.title;aria-label:work.p4.aria"
           aria-expanded="false"
         >
-          <img src="./assets/media/galeria-2/arte-freestyle.webp" alt="Diseño Arte Freestyle en P7 Barber Master Studio" data-i18n-attr="alt:work.p4.alt" class="exp-img" loading="eager" decoding="async" />
+          <picture class="exp-picture">
+            <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-04-480w.avif 480w, ./assets/img/opt/blessed/trabajo-04-900w.avif 900w, ./assets/img/opt/blessed/trabajo-04-1400w.avif 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-04-480w.webp 480w, ./assets/img/opt/blessed/trabajo-04-900w.webp 900w, ./assets/img/opt/blessed/trabajo-04-1400w.webp 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <img src="./assets/img/opt/blessed/trabajo-04-900w.webp" alt="Corte texturizado y degradado en Blessed Barber Studio" data-i18n-attr="alt:work.p4.alt" class="exp-img" loading="eager" decoding="async" />
+          </picture>
           <span class="exp-scrim" aria-hidden="true"></span>
           <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p4.title">Arte Freestyle</span>
+            <span class="exp-title" data-i18n="work.p4.title">Estilo y Textura</span>
           </span>
           <span class="exp-expand-hint" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1018,49 +1086,26 @@
           </span>
         </button>
 
-        <!-- 5. Freestyle a color -->
+        <!-- 5. Acabado Blessed -->
         <button
           type="button"
           class="exp-panel"
           data-index="4"
           data-type="image"
-          data-title="Freestyle a color"
-          data-full-src="./assets/media/galeria-2/freestyle-color.webp"
-          aria-label="Freestyle a color — pulsar para expandir o ampliar"
+          data-title="Acabado Blessed"
+          data-full-src="./assets/img/opt/blessed/trabajo-05-1400w.webp"
+          aria-label="Acabado Blessed — pulsar para expandir o ampliar"
           data-i18n-attr="data-title:work.p5.title;aria-label:work.p5.aria"
           aria-expanded="false"
         >
-          <img src="./assets/media/galeria-2/freestyle-color.webp" alt="Diseño Freestyle a color en P7 Barber Master Studio" data-i18n-attr="alt:work.p5.alt" class="exp-img" loading="eager" decoding="async" />
+          <picture class="exp-picture">
+            <source type="image/avif" srcset="./assets/img/opt/blessed/trabajo-05-480w.avif 480w, ./assets/img/opt/blessed/trabajo-05-900w.avif 900w, ./assets/img/opt/blessed/trabajo-05-1400w.avif 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <source type="image/webp" srcset="./assets/img/opt/blessed/trabajo-05-480w.webp 480w, ./assets/img/opt/blessed/trabajo-05-900w.webp 900w, ./assets/img/opt/blessed/trabajo-05-1400w.webp 1400w" sizes="(max-width: 767px) 80vw, 24vw" />
+            <img src="./assets/img/opt/blessed/trabajo-05-900w.webp" alt="Acabado profesional en Blessed Barber Studio, Palma" data-i18n-attr="alt:work.p5.alt" class="exp-img" loading="eager" decoding="async" />
+          </picture>
           <span class="exp-scrim" aria-hidden="true"></span>
           <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p5.title">Freestyle a color</span>
-          </span>
-          <span class="exp-expand-hint" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <polyline points="9 21 3 21 3 15"></polyline>
-              <line x1="21" y1="3" x2="14" y2="10"></line>
-              <line x1="3" y1="21" x2="10" y2="14"></line>
-            </svg>
-          </span>
-        </button>
-
-        <!-- 6. Firma P7 -->
-        <button
-          type="button"
-          class="exp-panel"
-          data-index="5"
-          data-type="image"
-          data-title="Firma P7"
-          data-full-src="./assets/media/galeria-2/firma-p7.webp"
-          aria-label="Firma P7 — pulsar para expandir o ampliar"
-          data-i18n-attr="data-title:work.p6.title;aria-label:work.p6.aria"
-          aria-expanded="false"
-        >
-          <img src="./assets/media/galeria-2/firma-p7.webp" alt="Diseño Firma P7 en P7 Barber Master Studio" data-i18n-attr="alt:work.p6.alt" class="exp-img" loading="eager" decoding="async" />
-          <span class="exp-scrim" aria-hidden="true"></span>
-          <span class="exp-overlay">
-            <span class="exp-title" data-i18n="work.p6.title">Firma P7</span>
+            <span class="exp-title" data-i18n="work.p5.title">Acabado Blessed</span>
           </span>
           <span class="exp-expand-hint" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1096,15 +1141,15 @@
       </a>
     </div>
 
-    <!-- 2.5 Showcase Editorial Full-Bleed: Cómo se trabaja en P7 (Banda Crema #EAE4D7 · Compacta y Editorial) -->
-    <div class="trabajo-showcase" aria-label="Cómo se trabaja en P7 Barber Master Studio" data-i18n-attr="aria-label:showcase.aria">
+    <!-- 2.5 Showcase Editorial Full-Bleed: Cómo se trabaja en Blessed (Banda Crema #EAE4D7 · Compacta y Editorial) -->
+    <div class="trabajo-showcase" aria-label="Cómo se trabaja en Blessed Barber Studio" data-i18n-attr="aria-label:showcase.aria">
       <div class="trabajo-showcase-inner">
         <!-- Columna Izquierda: Ancla Editorial + Escudo 3D redondo limpio a la derecha -->
         <div class="showcase-anchor">
           <div class="showcase-head-row">
             <header class="showcase-header">
               <span class="showcase-kicker" data-i18n="showcase.kicker">La experiencia en cabina</span>
-              <h3 class="showcase-title" data-i18n="showcase.title">Cómo se trabaja en P7</h3>
+              <h3 class="showcase-title" data-i18n="showcase.title">Cómo se trabaja en Blessed</h3>
             </header>
 
             <div class="showcase-emblem-wrap" aria-hidden="true">
@@ -1112,7 +1157,7 @@
                 <div class="coin-3d-mesh">
                   <div class="coin-face coin-front">
                     <img
-                      src="./assets/img/opt/logo-p7-crema-512w.webp"
+                      src="./assets/img/opt/blessed/logo-blessed-512w.webp"
                       alt=""
                       class="coin-img"
                       width="84"
@@ -1122,7 +1167,7 @@
                   </div>
                   <div class="coin-face coin-back">
                     <img
-                      src="./assets/img/opt/logo-p7-crema-512w.webp"
+                      src="./assets/img/opt/blessed/logo-blessed-512w.webp"
                       alt=""
                       class="coin-img"
                       width="84"
@@ -1136,13 +1181,13 @@
           </div>
 
           <p class="showcase-subtitle" data-i18n="showcase.subtitle">
-            Cortes precisos, ritmo pausado y oficio cuidado al milímetro en cada sesión.
+            Cortes precisos, degradados limpios y oficio cuidado al milímetro en cada sesión.
           </p>
         </div>
 
         <!-- Columna Derecha: Selector táctil (móvil) + Tarjetas editoriales marfil (desktop y móvil sin saltos) -->
         <div class="showcase-content">
-          <div class="showcase-tabs" role="tablist" aria-label="Fases de la experiencia en P7" data-i18n-attr="aria-label:showcase.tabsAria">
+          <div class="showcase-tabs" role="tablist" aria-label="Fases de la experiencia en Blessed Barber Studio" data-i18n-attr="aria-label:showcase.tabsAria">
             <button
               type="button"
               class="showcase-tab is-active"
@@ -1154,7 +1199,7 @@
             >
               <span class="showcase-tab-top">
                 <span class="showcase-tab-num">01</span>
-                <span class="showcase-tab-label" data-i18n="showcase.tab1">1 hora</span>
+                <span class="showcase-tab-label" data-i18n="showcase.tab1">Precisión</span>
               </span>
               <span class="showcase-tab-track" aria-hidden="true"><span></span></span>
             </button>
@@ -1202,10 +1247,10 @@
             >
               <span class="item-num" aria-hidden="true">01</span>
               <div class="item-body">
-                <span class="item-tag" data-i18n="showcase.item1.tag">Una hora completa</span>
-                <h4 class="item-title" data-i18n="showcase.item1.title">Sesiones sin prisas</h4>
+                <span class="item-tag" data-i18n="showcase.item1.tag">Atención dedicada</span>
+                <h4 class="item-title" data-i18n="showcase.item1.title">Cortes a tu medida</h4>
                 <p class="item-text" data-i18n="showcase.item1.text">
-                  Cada cita reserva sesenta minutos exclusivos para ti, con tiempo real para estudiar tu estilo y pulir cada detalle.
+                  Cada cita cuenta con el tiempo necesario para estudiar tu estilo, trabajar el degradado con calma y pulir cada detalle.
                 </p>
               </div>
             </article>
@@ -1219,10 +1264,10 @@
             >
               <span class="item-num" aria-hidden="true">02</span>
               <div class="item-body">
-                <span class="item-tag" data-i18n="showcase.item2.tag">Oficio y escenarios</span>
-                <h4 class="item-title" data-i18n="showcase.item2.title">ManuCuts: técnica y formación</h4>
+                <span class="item-tag" data-i18n="showcase.item2.tag">Gus &amp; Deiby</span>
+                <h4 class="item-title" data-i18n="showcase.item2.title">Técnica y estilo propio</h4>
                 <p class="item-text" data-i18n="showcase.item2.text">
-                  Manu compagina la cabina con masterclasses y escenarios del sector. Esa exigencia técnica es la que te llevas en cada corte.
+                  Degradados al cero, corte a tijera, barba, cejas y trabajos de color. Experiencia y constancia en cada sesión.
                 </p>
               </div>
             </article>
@@ -1237,9 +1282,9 @@
               <span class="item-num" aria-hidden="true">03</span>
               <div class="item-body">
                 <span class="item-tag" data-i18n="showcase.item3.tag">El toque de la casa</span>
-                <h4 class="item-title" data-i18n="showcase.item3.title">Higiene, ambiente y colonia</h4>
+                <h4 class="item-title" data-i18n="showcase.item3.title">Higiene, ambiente y acabado</h4>
                 <p class="item-text" data-i18n="showcase.item3.text">
-                  Herramientas esterilizadas, estudio impecable y cierre clásico con unas gotas de colonia en las manos al retirar la capa.
+                  Herramientas esterilizadas, estudio cuidado en Carrer Miquel Marquès y un acabado limpio para salir con tu mejor versión.
                 </p>
               </div>
             </article>
@@ -1247,11 +1292,11 @@
         </div>
       </div>
 
-      <!-- Tarjeta de reseñas verificadas en Booksy (movida bajo "Cómo se trabaja en P7" + animación al scroll) -->
+      <!-- Tarjeta de reserva online en Setmore -->
       <div class="showcase-booksy-block">
-        <p class="showcase-booksy-heading" data-i18n="booksy.heading">¿Y qué opinan nuestros clientes?</p>
+        <p class="showcase-booksy-heading" data-i18n="booksy.heading">¿Listo para tu próximo corte?</p>
 
-        <aside class="contacto-booksy-strip" data-booksy-animate aria-label="Valoración verificada en Booksy" data-i18n-attr="aria-label:booksy.aria">
+        <aside class="contacto-booksy-strip" data-booksy-animate aria-label="Reserva online en Setmore" data-i18n-attr="aria-label:booksy.aria">
           <div class="booksy-strip-main">
             <div class="booksy-score-group">
               <span class="booksy-score-num" data-booksy-score data-i18n="booksy.score">5,0</span>
@@ -1263,25 +1308,25 @@
                   <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.53 5.13 5.66.82-4.1 4 .97 5.64L10 14.53l-5.06 2.66.97-5.64-4.1-4 5.66-.82L10 1.6z"/></svg>
                   <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.53 5.13 5.66.82-4.1 4 .97 5.64L10 14.53l-5.06 2.66.97-5.64-4.1-4 5.66-.82L10 1.6z"/></svg>
                 </div>
-                <span class="booksy-platform" data-i18n="booksy.platform">Valoración en Booksy</span>
+                <span class="booksy-platform" data-i18n="booksy.platform">Reserva en Setmore</span>
               </div>
             </div>
 
             <span class="booksy-divider" aria-hidden="true"></span>
 
             <div class="booksy-copy">
-              <strong class="booksy-headline" data-i18n-html="booksy.reviewsHtml"><span data-booksy-count="296">296</span> reseñas verificadas</strong>
-              <span class="booksy-sub" data-i18n="booksy.sub">Clientes reales en Palma valoran cada sesión con la puntuación máxima.</span>
+              <strong class="booksy-headline" data-i18n-html="booksy.reviewsHtml">Cita online en segundos</strong>
+              <span class="booksy-sub" data-i18n="booksy.sub">Elige servicio, horario y barbero (Gus o Deiby) directamente desde Setmore.</span>
             </div>
           </div>
 
           <a
-            href="https://booksy.com/es-es/56670_p7-barber-master-studio_barberia_69069_palma-de-mallorca#ba_s=seo"
+            href="https://blessedbarberpalma.setmore.com"
             target="_blank"
             rel="noopener noreferrer"
             class="booksy-strip-link"
           >
-            <span data-i18n="booksy.cta">Ver reseñas</span>
+            <span data-i18n="booksy.cta">Reservar cita</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
@@ -1337,32 +1382,118 @@
 
             <div class="precios-poster-body">
               <header class="precios-poster-head">
-                <span class="precios-poster-brand">P7 BARBER</span>
-                <span class="precios-poster-meta">MASTER STUDIO · PALMA</span>
+                <span class="precios-poster-brand">BLESSED</span>
+                <span class="precios-poster-meta">BARBER STUDIO · PALMA</span>
               </header>
 
               <div class="precios-group">
-                <h3 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.officialTitle">Carta oficial</h3>
+                <h3 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.popularTitle">Servicios más populares</h3>
                 <ul class="precios-list">
                   <li class="precios-item">
                     <div class="precios-item-main">
                       <div class="precios-item-title">
                         <span class="precios-item-num" aria-hidden="true">01</span>
-                        <span class="precios-item-name" data-i18n="prices.s1.name">Corte de pelo</span>
+                        <span class="precios-item-name" data-i18n="prices.s1.name">Corte de Pelo (Fade al 0 Moderno)</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s1.price">25,00 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s1.price">14 €</span>
                     </div>
-                    <p class="precios-item-sub" data-i18n="prices.s1.sub">1 hora · Precisión adaptada a tu morfología y estilo.</p>
+                    <p class="precios-item-sub" data-i18n="prices.s1.sub">35 min · Degradado super candela + corte a tijera.</p>
                   </li>
                   <li class="precios-item">
                     <div class="precios-item-main">
                       <div class="precios-item-title">
                         <span class="precios-item-num" aria-hidden="true">02</span>
-                        <span class="precios-item-name" data-i18n="prices.s2.name">Corte + barba</span>
+                        <span class="precios-item-name" data-i18n="prices.s2.name">Corte + Cejas</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s2.price">30,00 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s2.price">15 €</span>
                     </div>
-                    <p class="precios-item-sub" data-i18n="prices.s2.sub">1 hora · Estilismo capilar integral y perfilado de barba.</p>
+                    <p class="precios-item-sub" data-i18n="prices.s2.sub">40 min · Degradado bien afeitado + perfilado de cejas.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">03</span>
+                        <span class="precios-item-name" data-i18n="prices.s3.name">Corte + Barba</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s3.price">18 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s3.sub">50 min · El combo de siempre. Corte completo + arreglo de barba.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="precios-group">
+                <h4 class="precios-group-title" data-i18n="prices.otherTitle">Otros servicios</h4>
+                <ul class="precios-list">
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">04</span>
+                        <span class="precios-item-name" data-i18n="prices.s4.name">Corte + Barba + Cejas</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s4.price">20 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s4.sub">50 min · El pack completo.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">05</span>
+                        <span class="precios-item-name" data-i18n="prices.s5.name">Corte Niño</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s5.price">desde 12 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s5.sub">30 min · Para los pequeños. Hasta los 10 años.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">06</span>
+                        <span class="precios-item-name" data-i18n="prices.s6.name">Barba Moderna</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s6.price">8 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s6.sub">20 min · Degradado de barba con perfilado.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">07</span>
+                        <span class="precios-item-name" data-i18n="prices.s7.name">Cejas</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s7.price">3 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s7.sub">5 min · Perfilado con cuchilla o portanavajas.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">08</span>
+                        <span class="precios-item-name" data-i18n="prices.s8.name">Mechas Rubias</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s8.price">30 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s8.sub">50 min · Mechas con acabado natural.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">09</span>
+                        <span class="precios-item-name" data-i18n="prices.s9.name">Mechas + Tinte</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s9.price">35 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s9.sub">1 h · Mechas estructuradas tirando al blanco.</p>
+                  </li>
+                  <li class="precios-item">
+                    <div class="precios-item-main">
+                      <div class="precios-item-title">
+                        <span class="precios-item-num" aria-hidden="true">10</span>
+                        <span class="precios-item-name" data-i18n="prices.s10.name">Decoloración + Corte</span>
+                      </div>
+                      <span class="precios-item-price" data-i18n="prices.s10.price">50 €</span>
+                    </div>
+                    <p class="precios-item-sub" data-i18n="prices.s10.sub">1 h · Decoloración completa + corte.</p>
                   </li>
                 </ul>
               </div>
@@ -1372,8 +1503,8 @@
                 <ul class="precios-list precios-list--compact">
                   <li class="precios-item">
                     <div class="precios-item-main">
-                      <span class="precios-item-name" data-i18n="prices.e1.name">Sesión individual</span>
-                      <span class="precios-item-meta" data-i18n="prices.e1.meta">60 min</span>
+                      <span class="precios-item-name" data-i18n="prices.e1.name">Horario</span>
+                      <span class="precios-item-meta" data-i18n="prices.e1.meta">L–S · 10:00–20:00</span>
                     </div>
                   </li>
                   <li class="precios-item">
@@ -1385,7 +1516,7 @@
                   <li class="precios-item">
                     <div class="precios-item-main">
                       <span class="precios-item-name" data-i18n="prices.e3.name">Cita previa</span>
-                      <span class="precios-item-meta" data-i18n="prices.e3.meta">Booksy · Online</span>
+                      <span class="precios-item-meta" data-i18n="prices.e3.meta">Setmore · Online</span>
                     </div>
                   </li>
                 </ul>
@@ -1441,12 +1572,12 @@
      Integrado desde web/seccion de contacto/ + web/seccion sobre nosotros/faq.*
      ========================================================================== -->
 
-<!-- 1. Banda Crema (#EAE4D7): Contacto (Datos y Horario compactos | Reserva | Mini apartado Booksy 5,0 ★) -->
+<!-- 1. Banda Crema (#EAE4D7): Contacto (Datos y Horario compactos | Reserva Setmore) -->
 <section id="contacto" class="contacto-v2" aria-labelledby="contacto-titulo">
   <div class="contacto-shell">
     <div class="contacto-block-wrap">
       <header class="contacto-head">
-        <span class="contacto-kicker">P7 Barber Master Studio · Palma</span>
+        <span class="contacto-kicker">Blessed Barber Studio · Palma</span>
         <h2 id="contacto-titulo" class="contacto-h2" data-i18n="contact.title">Contacto</h2>
       </header>
 
@@ -1457,23 +1588,23 @@
             <span class="info-kicker" data-i18n="contact.infoKicker">Información del local</span>
             <dl class="local-directory">
               <div class="dir-item">
-                <dt class="dir-label" data-i18n="contact.barberLabel">Maestro barbero</dt>
-                <dd class="dir-value">Manuel</dd>
+                <dt class="dir-label" data-i18n="contact.barberLabel">Propietario</dt>
+                <dd class="dir-value">Gus (Gustavo Quiñónez)</dd>
               </div>
               <div class="dir-item">
                 <dt class="dir-label" data-i18n="contact.phoneLabel">Teléfono</dt>
                 <dd class="dir-value">
-                  <a href="tel:+34600000000" data-relleno="telefono">+34 600 000 000</a>
+                  <a href="tel:+34631935439">+34 631 93 54 39</a>
                 </dd>
               </div>
               <div class="dir-item">
                 <dt class="dir-label" data-i18n="contact.addressLabel">Dirección</dt>
-                <dd class="dir-value">Calle Miguel Ángel Riera, 2</dd>
+                <dd class="dir-value">Carrer Miquel Marquès, 12, 07005 Palma</dd>
               </div>
               <div class="dir-item">
                 <dt class="dir-label" data-i18n="contact.emailLabel">Email</dt>
                 <dd class="dir-value">
-                  <a href="mailto:p7barberstudio@gmail.com" data-relleno="email">p7barberstudio@gmail.com</a>
+                  <a href="mailto:blessedbarberstudio12@gmail.com">blessedbarberstudio12@gmail.com</a>
                 </dd>
               </div>
             </dl>
@@ -1483,16 +1614,8 @@
             <span class="info-hours-label" data-i18n="contact.hoursLabel">Horario</span>
             <div class="local-hours">
               <div class="hours-cell">
-                <span class="hours-day" data-i18n="contact.dayMon">Lun</span>
-                <strong class="hours-time">10:00 – 19:00</strong>
-              </div>
-              <div class="hours-cell">
-                <span class="hours-day" data-i18n="contact.dayTueThu">Mar – Jue</span>
+                <span class="hours-day" data-i18n="contact.dayMonSat">Lun – Sáb</span>
                 <strong class="hours-time">10:00 – 20:00</strong>
-              </div>
-              <div class="hours-cell">
-                <span class="hours-day" data-i18n="contact.dayFriSat">Vie – Sáb</span>
-                <strong class="hours-time">08:00 – 19:00</strong>
               </div>
               <div class="hours-cell hours-cell--closed">
                 <span class="hours-day" data-i18n="contact.daySun">Domingo</span>
@@ -1567,13 +1690,13 @@
             <span class="reserva-kicker" data-i18n="booking.kicker">Cita previa</span>
             <h3 class="reserva-title" data-i18n="booking.title">Reserva tu hora.</h3>
             <p class="reserva-desc" data-i18n="booking.desc">
-              Cada cita reserva una hora completa dedicada exclusivamente a ti. Elige cómo prefieres agendar:
+              Elige tu servicio y agenda en segundos con Gus o Deiby a través de Setmore:
             </p>
           </div>
 
           <div class="reserva-actions">
             <a
-              href="https://p7barbers.booksy.com/a/"
+              href="https://blessedbarberpalma.setmore.com"
               target="_blank"
               rel="noopener noreferrer"
               class="liquid-glass-btn liquid-glass-btn--dark liquid-glass-btn--yellow"
@@ -1581,20 +1704,18 @@
               <span class="liquid-glass-surface" aria-hidden="true"></span>
               <span class="liquid-glass-blur" aria-hidden="true"></span>
               <span class="liquid-glass-label">
-                <span data-i18n="booking.booksy">Reservar en Booksy</span>
+                <span data-i18n="booking.booksy">Reservar en Setmore</span>
               </span>
             </a>
 
             <a
-              href="https://p7studio.setmore.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./equipo.html"
               class="liquid-glass-btn liquid-glass-btn--dark"
             >
               <span class="liquid-glass-surface" aria-hidden="true"></span>
               <span class="liquid-glass-blur" aria-hidden="true"></span>
               <span class="liquid-glass-label">
-                <span data-i18n="booking.online">Reserva online</span>
+                <span data-i18n="booking.online">Elegir barbero</span>
               </span>
             </a>
           </div>
@@ -1602,9 +1723,9 @@
           <div class="reserva-proof">
             <span class="reserva-proof-score">
               <span class="reserva-proof-stars" aria-hidden="true"><span class="reserva-star" style="--star-i:0">★</span><span class="reserva-star" style="--star-i:1">★</span><span class="reserva-star" style="--star-i:2">★</span><span class="reserva-star" style="--star-i:3">★</span><span class="reserva-star" style="--star-i:4">★</span></span>
-              <span data-i18n="booking.proofScore">5,0 en Booksy</span>
+              <span data-i18n="booking.proofScore">Reserva en Setmore</span>
             </span>
-            <span class="reserva-proof-count" data-i18n="booking.proofCount">296 reseñas verificadas</span>
+            <span class="reserva-proof-count" data-i18n="booking.proofCount">Confirmación inmediata</span>
           </div>
         </div>
       </div>
@@ -1623,16 +1744,16 @@
       <div class="mapa-frame-wrap">
         <iframe
           class="mapa-iframe"
-          title="Ubicación de P7 Barber Master Studio en Calle Miguel Ángel Riera, 2, Palma"
+          title="Ubicación de Blessed Barber Studio en Carrer Miquel Marquès, 12, 07005 Palma"
           data-i18n-attr="title:map.iframeTitle"
-          src="https://maps.google.com/maps?q=Calle%20Miguel%20angel%20riera%2C%202%2C%2007004%2C%20Palma&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=Carrer%20Miquel%20Marqu%C3%A8s%2C%2012%2C%2007005%2C%20Palma&t=&z=16&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
 
       <a
-        href="https://www.google.com/maps/search/?api=1&query=Calle+Miguel+angel+riera,+2,+07004,+Palma"
+        href="https://maps.app.goo.gl/FdfcFGQGWnxBKLm57?g_st=ic"
         target="_blank"
         rel="noopener noreferrer"
         class="mapa-link"
@@ -1645,12 +1766,12 @@
       </a>
     </div>
 
-    <!-- PREGUNTAS FRECUENTES (Adaptación 21st.dev Ruixen UI · BlurredStagger del chat en paralelo) -->
+    <!-- PREGUNTAS FRECUENTES (Adaptación 21st.dev Ruixen UI · BlurredStagger) -->
     <div id="preguntas-frecuentes" class="faq-grid" aria-labelledby="faq-main-heading">
       <div class="faq-intro-col">
         <h2 id="faq-main-heading" class="faq-heading" data-i18n="faq.title">Preguntas frecuentes</h2>
         <p class="faq-description" data-i18n="faq.desc">
-          Todo lo que necesitas saber antes de tu cita en P7 Barber Master Studio.
+          Todo lo que necesitas saber antes de tu cita en Blessed Barber Studio.
         </p>
       </div>
 
@@ -1674,9 +1795,9 @@
               <p
                 class="faq-answer blurred-stagger"
                 data-i18n-raw="faq.a1"
-                data-raw-text="Sí. Trabajamos con cita previa para garantizar una atención individual y sin esperas. Puedes reservar en segundos desde Booksy o directamente con el botón de reserva online."
+                data-raw-text="Sí. Trabajamos con cita previa para garantizar una atención individual y sin esperas. Puedes reservar en segundos online a través de Setmore eligiendo tu barbero."
               >
-                Sí. Trabajamos con cita previa para garantizar una atención individual y sin esperas. Puedes reservar en segundos desde Booksy o directamente con el botón de reserva online.
+                Sí. Trabajamos con cita previa para garantizar una atención individual y sin esperas. Puedes reservar en segundos online a través de Setmore eligiendo tu barbero.
               </p>
             </div>
           </div>
@@ -1701,9 +1822,9 @@
               <p
                 class="faq-answer blurred-stagger"
                 data-i18n-raw="faq.a2"
-                data-raw-text="Tanto el corte de pelo (25,00 €) como el servicio de corte + barba (30,00 €) tienen reservada una hora completa de sesenta minutos para trabajar con calma y precisión."
+                data-raw-text="La duración depende del servicio: desde 5 min para perfilado de cejas, 35 min para corte fade (14 €) o 50 min para corte + barba (18 €), hasta 1 hora en trabajos de color y decoloración."
               >
-                Tanto el corte de pelo (25,00 €) como el servicio de corte + barba (30,00 €) tienen reservada una hora completa de sesenta minutos para trabajar con calma y precisión.
+                La duración depende del servicio: desde 5 min para perfilado de cejas, 35 min para corte fade (14 €) o 50 min para corte + barba (18 €), hasta 1 hora en trabajos de color y decoloración.
               </p>
             </div>
           </div>
@@ -1728,9 +1849,9 @@
               <p
                 class="faq-answer blurred-stagger"
                 data-i18n-raw="faq.a3"
-                data-raw-text="Puedes gestionarlo directamente desde tu confirmación de Booksy o avisándonos con antelación para que podamos liberar ese hueco para otro cliente."
+                data-raw-text="Puedes gestionarlo directamente desde tu confirmación de Setmore o avisándonos con antelación por teléfono o WhatsApp para liberar ese hueco."
               >
-                Puedes gestionarlo directamente desde tu confirmación de Booksy o avisándonos con antelación para que podamos liberar ese hueco para otro cliente.
+                Puedes gestionarlo directamente desde tu confirmación de Setmore o avisándonos con antelación por teléfono o WhatsApp para liberar ese hueco.
               </p>
             </div>
           </div>
@@ -1782,9 +1903,9 @@
               <p
                 class="faq-answer blurred-stagger"
                 data-i18n-raw="faq.a5"
-                data-raw-text="Estamos en Calle Miguel Ángel Riera, 2 (07004 Palma de Mallorca), a pocos minutos del centro. Dispones de mapa interactivo y botón directo para abrir la ruta en Google Maps."
+                data-raw-text="Estamos en Carrer Miquel Marquès, 12 (07005 Palma de Mallorca). Dispones de mapa interactivo y botón directo para abrir la ruta en Google Maps."
               >
-                Estamos en Calle Miguel Ángel Riera, 2 (07004 Palma de Mallorca), a pocos minutos del centro. Dispones de mapa interactivo y botón directo para abrir la ruta en Google Maps.
+                Estamos en Carrer Miquel Marquès, 12 (07005 Palma de Mallorca). Dispones de mapa interactivo y botón directo para abrir la ruta en Google Maps.
               </p>
             </div>
           </div>
@@ -1815,7 +1936,7 @@
               </p>
               <div class="faq-extra-action">
                 <a
-                  href="https://wa.me/34689020087"
+                  href="https://wa.me/34631935439"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="liquid-glass-btn liquid-glass-btn--dark liquid-glass-btn--sm"
@@ -1847,24 +1968,24 @@
 </main>
 
 <!-- =========================================================================
-     FOOTER P7 BARBER MASTER STUDIO (Halftone Wordmark · 21st.dev)
+     FOOTER BLESSED BARBER STUDIO (Halftone Wordmark · 21st.dev)
      ========================================================================= -->
 <footer
   id="p7-halftone-footer"
   class="hwf-root"
-  data-wordmark="P7 barber"
+  data-wordmark="Blessed"
   aria-label="Pie de página"
   data-i18n-attr="aria-label:a11y.footer"
 >
   <canvas id="p7-halftone-canvas" aria-hidden="true"></canvas>
-  <span class="hwf-sr">P7 Barber Master Studio</span>
+  <span class="hwf-sr">Blessed Barber Studio</span>
 
   <div class="hwf-top">
     <div class="hwf-brand">
-      <a href="#inicio" class="hwf-logo-link" aria-label="P7 Barber Master Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+      <a href="#inicio" class="hwf-logo-link" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
         <img
-          src="./assets/img/opt/logo-p7-512w.webp"
-          alt="Escudo P7 Barber Master Studio"
+          src="./assets/img/opt/blessed/logo-blessed-512w.webp"
+          alt="Logo Blessed Barber Studio"
           data-i18n-attr="alt:a11y.logoAlt"
           class="hwf-logo-img"
           width="124"
@@ -1903,7 +2024,7 @@
       rel="noopener noreferrer"
       class="hwf-credit-link"
     >
-      Hecho con mucho amor por <strong>MYNEXT</strong> · Espero que te guste, Manu.
+      Hecho con mucho amor por <strong>MYNEXT</strong>.
     </a>
   </div>
 

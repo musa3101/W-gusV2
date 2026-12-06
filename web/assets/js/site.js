@@ -1,5 +1,5 @@
 /**
- * P7 Barber Master Studio — Interactividad Ligera (v1)
+ * Blessed Barber Studio — Interactividad Ligera (v1)
  * Cero dependencias pesadas. Respeta prefers-reduced-motion y WCAG 2.2.2.
  */
 (() => {
@@ -127,10 +127,12 @@
   updateScrollUI();
 
   /* ------------------------------------------------------------------------
-     2. Vídeo Hero (Autoplay infinito blindado para iOS Safari) + Vídeos Lazy
+     2. Vídeo Hero (Autoplay infinito blindado + Tríptico >= 1024px) + Vídeos Lazy
      ------------------------------------------------------------------------ */
   const heroVideo = document.getElementById('hero-video');
-  const heroPoster = document.querySelector('.hero-poster-media');
+  const heroSideVideos = Array.from(document.querySelectorAll('.hero-video--side'));
+  const heroPosters = Array.from(document.querySelectorAll('.hero-poster-media'));
+  const heroDesktopMQ = window.matchMedia('(min-width: 1024px)');
   const videoToggle = document.getElementById('hero-video-toggle');
   let userPaused = false;
   let videoAvailable = false;
@@ -145,19 +147,78 @@
       : (isPlaying ? 'Pausar ambiente' : 'Reproducir ambiente');
   };
 
+  const enforceVideoAttrs = (v) => {
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+  };
+
   const enforceHeroAttrs = () => {
-    if (!heroVideo) return;
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.loop = true;
-    heroVideo.playsInline = true;
-    heroVideo.setAttribute('muted', '');
-    heroVideo.setAttribute('playsinline', '');
-    heroVideo.setAttribute('webkit-playsinline', '');
+    enforceVideoAttrs(heroVideo);
+  };
+
+  const syncTripticoSideVideos = () => {
+    if (!heroSideVideos.length) return;
+    const shouldRunSides = heroDesktopMQ.matches && !userPaused && !prefersReducedMotion() && document.visibilityState !== 'hidden';
+    const mp4 = heroVideo?.dataset.mp4 || '';
+    const webm = heroVideo?.dataset.webm || '';
+
+    heroSideVideos.forEach((v) => {
+      enforceVideoAttrs(v);
+      if (!shouldRunSides) {
+        if (!v.paused) v.pause();
+        return;
+      }
+
+      if (v.querySelectorAll('source').length === 0 && (mp4 || webm)) {
+        [
+          { src: webm, type: 'video/webm' },
+          { src: mp4, type: 'video/mp4' }
+        ].forEach((item) => {
+          if (!item.src) return;
+          const s = document.createElement('source');
+          s.src = item.src;
+          s.type = item.type;
+          v.appendChild(s);
+        });
+
+        const offsetSec = parseFloat(v.dataset.offset || '0') || 0;
+        const applyOffset = () => {
+          if (v.dataset.offsetApplied === '1') return;
+          const dur = v.duration;
+          if (dur && Number.isFinite(dur) && dur > 1 && offsetSec > 0) {
+            try {
+              v.currentTime = offsetSec % dur;
+              v.dataset.offsetApplied = '1';
+            } catch (_) {}
+          }
+        };
+
+        v.addEventListener('loadedmetadata', applyOffset);
+        v.addEventListener('ended', () => {
+          if (userPaused || prefersReducedMotion() || !heroDesktopMQ.matches) return;
+          v.currentTime = 0;
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
+
+        v.load();
+      }
+
+      if (v.paused) {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
   };
 
   const applyMediaMotionState = () => {
-    const shouldPlay = !userPaused;
+    const shouldPlay = !userPaused && !prefersReducedMotion();
 
     if (heroVideo) {
       enforceHeroAttrs();
@@ -171,9 +232,11 @@
       }
     }
 
-    if (heroPoster) {
-      heroPoster.classList.toggle('is-ken-burns', shouldPlay && !prefersReducedMotion());
-    }
+    syncTripticoSideVideos();
+
+    heroPosters.forEach((poster) => {
+      poster.classList.toggle('is-ken-burns', shouldPlay);
+    });
 
     syncToggleUI(shouldPlay);
   };
@@ -224,7 +287,7 @@
     };
 
     const ensurePlay = (force = false) => {
-      if (userPaused || document.visibilityState === 'hidden' || heroVideo.classList.contains('is-unavailable')) {
+      if (userPaused || prefersReducedMotion() || document.visibilityState === 'hidden' || heroVideo.classList.contains('is-unavailable')) {
         return;
       }
       enforceHeroAttrs();
@@ -269,6 +332,7 @@
     };
     const unlock = () => {
       ensurePlay(true);
+      syncTripticoSideVideos();
     };
     unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
 
@@ -316,38 +380,44 @@
       }
     });
 
-    // Volver desde bfcache (recarga/atrás en Safari): comprueba variante y relanza sin congelar
+    // Volver desde bfcache (recarga/atrás en Safari): relanza sin congelar
     window.addEventListener('pageshow', (event) => {
       playAttemptId += 1;
       clearInFlight();
       retryCount = 0;
-      if (event.persisted) {
-        syncHeroVariant(false);
-        if (heroVideo.readyState < 2) {
-          heroVideo.load();
-        }
+      if (event.persisted && heroVideo.readyState < 2) {
+        heroVideo.load();
       }
       ensurePlay(true);
+      syncTripticoSideVideos();
     });
 
     window.addEventListener('focus', () => {
-      if (isHeroVisible()) ensurePlay();
+      if (isHeroVisible()) {
+        ensurePlay();
+        syncTripticoSideVideos();
+      }
     });
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         retryCount = 0;
-        if (isHeroVisible()) ensurePlay();
+        if (isHeroVisible()) {
+          ensurePlay();
+          syncTripticoSideVideos();
+        }
       } else {
         playAttemptId += 1;
         clearInFlight();
+        syncTripticoSideVideos();
       }
     });
 
     // Vigilante ligero: si está visible y parado sin motivo, relanzar
     window.setInterval(() => {
-      if (!userPaused && heroVideo.paused && document.visibilityState === 'visible' && isHeroVisible()) {
-        ensurePlay();
+      if (!userPaused && !prefersReducedMotion() && document.visibilityState === 'visible' && isHeroVisible()) {
+        if (heroVideo.paused) ensurePlay();
+        syncTripticoSideVideos();
       }
     }, 1500);
 
@@ -368,39 +438,15 @@
       });
     };
 
-    // Cambio dinámico limpio entre vídeo Móvil/Tablet (<=1024px) y Ordenador (>=1025px)
-    const heroDesktopMQ = window.matchMedia('(min-width: 1025px)');
-    const syncHeroVariant = (forceReload = false) => {
-      const targetMode = heroDesktopMQ.matches ? 'desktop' : 'mobile';
-      const hasSources = heroVideo.querySelectorAll('source').length > 0;
-      if (!forceReload && heroVideo.dataset.heroMode === targetMode && hasSources) {
-        return false;
-      }
-
-      const isDesktop = targetMode === 'desktop';
-      const mp4 = isDesktop ? heroVideo.dataset.desktopMp4 : heroVideo.dataset.mobileMp4;
-      const webm = isDesktop ? heroVideo.dataset.desktopWebm : heroVideo.dataset.mobileWebm;
+    const ensureHeroSources = () => {
+      if (heroVideo.querySelectorAll('source').length > 0) return false;
+      const mp4 = heroVideo.dataset.mp4;
+      const webm = heroVideo.dataset.webm;
       if (!mp4 && !webm) return false;
 
-      heroVideo.dataset.heroMode = targetMode;
-      heroVideo.classList.remove('is-unavailable');
-      videoAvailable = false;
-      playAttemptId += 1;
-      clearInFlight();
-      retryCount = 0;
-      if (retryTimer) {
-        clearTimeout(retryTimer);
-        retryTimer = null;
-      }
-
-      heroVideo.pause();
-      heroVideo.width = isDesktop ? 1920 : 1080;
-      heroVideo.height = isDesktop ? 1080 : 1920;
-
-      heroVideo.innerHTML = '';
       [
-        { src: mp4, type: 'video/mp4' },
-        { src: webm, type: 'video/webm' }
+        { src: webm, type: 'video/webm' },
+        { src: mp4, type: 'video/mp4' }
       ].forEach((item) => {
         if (!item.src) return;
         const s = document.createElement('source');
@@ -416,8 +462,8 @@
       return true;
     };
 
-    const swapped = syncHeroVariant(false);
-    if (!swapped) {
+    const initialized = ensureHeroSources();
+    if (!initialized) {
       bindSourceErrorGuards();
       if (heroVideo.error) {
         markVideoUnavailable();
@@ -429,9 +475,9 @@
     }
 
     if (typeof heroDesktopMQ.addEventListener === 'function') {
-      heroDesktopMQ.addEventListener('change', () => syncHeroVariant(true));
+      heroDesktopMQ.addEventListener('change', syncTripticoSideVideos);
     } else if (typeof heroDesktopMQ.addListener === 'function') {
-      heroDesktopMQ.addListener(() => syncHeroVariant(true));
+      heroDesktopMQ.addListener(syncTripticoSideVideos);
     }
 
     if (heroVideo.readyState >= 2) {
@@ -813,13 +859,13 @@
       titleKey: 'legalDialog.avisoTitle',
       bodyKey: 'legalDialog.avisoBody',
       title: 'Aviso Legal',
-      body: '<p><strong>P7 Barber Master Studio</strong><br>Dirección: C/ Miguel Ángel Riera, 2 — 07004 Palma de Mallorca, Illes Balears.<br>Actividad: Servicios de barbería artesanal y cuidado masculino bajo cita previa.</p>'
+      body: '<p><strong>Blessed Barber Studio</strong><br>Titular: Gustavo Coyo Quiñónez<br>Dirección: Carrer Miquel Marquès, 12 — 07005 Palma de Mallorca, Illes Balears.<br>Actividad: Servicios de barbería y cuidado masculino bajo cita previa.</p>'
     },
     privacidad: {
       titleKey: 'legalDialog.privacidadTitle',
       bodyKey: 'legalDialog.privacidadBody',
       title: 'Política de Privacidad',
-      body: '<p>Esta web informativa no recopila datos personales mediante formularios propios. Las reservas se gestionan directamente en las plataformas externas autorizadas (Booksy y Setmore) bajo sus respectivas políticas de privacidad.</p>'
+      body: '<p>Esta web informativa no recopila datos personales mediante formularios propios. Las reservas se gestionan directamente en Setmore bajo su respectiva política de privacidad.</p>'
     },
     cookies: {
       titleKey: 'legalDialog.cookiesTitle',

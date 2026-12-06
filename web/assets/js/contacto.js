@@ -1,5 +1,5 @@
 /**
- * P7 Barber Master Studio · Contacto & FAQs (Adaptación 21st.dev Ruixen UI)
+ * Blessed Barber Studio · Contacto & FAQs (Adaptación 21st.dev Ruixen UI)
  * Acordeón colapsable + Efecto BlurredStagger por caracteres
  */
 

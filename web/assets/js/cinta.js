@@ -1,5 +1,5 @@
 /* =========================================================================
-   P7 BARBER MASTER STUDIO — Controlador Cinta Recta (GPU translate3d)
+   BLESSED BARBER STUDIO — Controlador Cinta Recta (GPU translate3d)
    - Bucle infinito sin saltos ni solapes en móvil, tablet y desktop
    - Aceleración suave reactiva al scroll vertical
    - Pausado automáticamente con IntersectionObserver cuando no está visible

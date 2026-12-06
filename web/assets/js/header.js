@@ -1,5 +1,5 @@
 /**
- * header.js — Comportamiento del Header P7 Barber Master Studio
+ * header.js — Comportamiento del Header Blessed Barber Studio
  * - Transparente sobre Hero -> Cristal Carbono Oscuro a mitad del Hero (50%)
  * - Móvil y Tablet (< 1024px): StaggeredMenu lateral en capas (React Bits adaptado)
  * - Escritorio (>= 1024px): Curved Menu (21st.dev) con curva SVG elástica y letras escalonadas

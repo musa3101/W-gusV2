@@ -1,7 +1,6 @@
 /**
- * Contrato de datos local para "Sobre nosotros" (Galería 1 + Equipo de 3 barberos).
- * Preparado para sustituir únicamente esta fuente por una consulta a InsForge
- * (Database + Storage) en la fase de backend sin modificar el HTML ni el CSS.
+ * Contrato de datos local para "Sobre nosotros" (Galería 1 + Equipo de 2 barberos).
+ * Blessed Barber Studio · Palma de Mallorca
  */
 
 export const GALERIA_1 = [
@@ -9,98 +8,99 @@ export const GALERIA_1 = [
     id: 'gal1-01',
     gallerySlug: 'galeria-1',
     order: 1,
-    isPlaceholder: true,
-    src: './assets/img/opt/salon-mediterraneo-900w.webp',
+    isPlaceholder: false,
+    src: './assets/img/opt/blessed/trabajo-01-900w.webp',
     srcsetAvif:
-      './assets/img/opt/salon-mediterraneo-480w.avif 480w, ./assets/img/opt/salon-mediterraneo-900w.avif 900w, ./assets/img/opt/salon-mediterraneo-1400w.avif 1400w',
+      './assets/img/opt/blessed/trabajo-01-480w.avif 480w, ./assets/img/opt/blessed/trabajo-01-900w.avif 900w, ./assets/img/opt/blessed/trabajo-01-1400w.avif 1400w',
     srcsetWebp:
-      './assets/img/opt/salon-mediterraneo-480w.webp 480w, ./assets/img/opt/salon-mediterraneo-900w.webp 900w, ./assets/img/opt/salon-mediterraneo-1400w.webp 1400w',
-    alt: 'Interior del estudio P7 Barber Master Studio en Palma de Mallorca con sillón de barbero clásico y luz natural',
+      './assets/img/opt/blessed/trabajo-01-480w.webp 480w, ./assets/img/opt/blessed/trabajo-01-900w.webp 900w, ./assets/img/opt/blessed/trabajo-01-1400w.webp 1400w',
+    alt: 'Corte fade al 0 moderno en Blessed Barber Studio, Palma de Mallorca',
   },
   {
     id: 'gal1-02',
     gallerySlug: 'galeria-1',
     order: 2,
-    isPlaceholder: true,
-    src: './assets/img/opt/hero-atelier-900w.webp',
+    isPlaceholder: false,
+    src: './assets/img/opt/blessed/trabajo-02-900w.webp',
     srcsetAvif:
-      './assets/img/opt/hero-atelier-480w.avif 480w, ./assets/img/opt/hero-atelier-900w.avif 900w, ./assets/img/opt/hero-atelier-1400w.avif 1400w',
+      './assets/img/opt/blessed/trabajo-02-480w.avif 480w, ./assets/img/opt/blessed/trabajo-02-900w.avif 900w, ./assets/img/opt/blessed/trabajo-02-1400w.avif 1400w',
     srcsetWebp:
-      './assets/img/opt/hero-atelier-480w.webp 480w, ./assets/img/opt/hero-atelier-900w.webp 900w, ./assets/img/opt/hero-atelier-1400w.webp 1400w',
-    alt: 'Atmósfera privada de P7 Barber Master Studio con madera oscura, iluminación cálida y tocadores individuales',
+      './assets/img/opt/blessed/trabajo-02-480w.webp 480w, ./assets/img/opt/blessed/trabajo-02-900w.webp 900w, ./assets/img/opt/blessed/trabajo-02-1400w.webp 1400w',
+    alt: 'Corte completo y arreglo de barba en Blessed Barber Studio',
   },
   {
     id: 'gal1-03',
     gallerySlug: 'galeria-1',
     order: 3,
-    isPlaceholder: true,
-    src: './assets/img/opt/corte-navaja-oro-900w.webp',
+    isPlaceholder: false,
+    src: './assets/img/opt/blessed/trabajo-03-900w.webp',
     srcsetAvif:
-      './assets/img/opt/corte-navaja-oro-480w.avif 480w, ./assets/img/opt/corte-navaja-oro-900w.avif 900w, ./assets/img/opt/corte-navaja-oro-1400w.avif 1400w',
+      './assets/img/opt/blessed/trabajo-03-480w.avif 480w, ./assets/img/opt/blessed/trabajo-03-900w.avif 900w, ./assets/img/opt/blessed/trabajo-03-1400w.avif 1400w',
     srcsetWebp:
-      './assets/img/opt/corte-navaja-oro-480w.webp 480w, ./assets/img/opt/corte-navaja-oro-900w.webp 900w, ./assets/img/opt/corte-navaja-oro-1400w.webp 1400w',
-    alt: 'Estación de trabajo artesanal con navaja clásica, tijeras de precisión y ritual de toalla caliente',
+      './assets/img/opt/blessed/trabajo-03-480w.webp 480w, ./assets/img/opt/blessed/trabajo-03-900w.webp 900w, ./assets/img/opt/blessed/trabajo-03-1400w.webp 1400w',
+    alt: 'Degradado limpio y perfilado en Blessed Barber Studio',
   },
   {
     id: 'gal1-04',
     gallerySlug: 'galeria-1',
     order: 4,
-    isPlaceholder: true,
-    src: './assets/img/opt/salon-lounge-900w.webp',
+    isPlaceholder: false,
+    src: './assets/img/opt/blessed/trabajo-04-900w.webp',
     srcsetAvif:
-      './assets/img/opt/salon-lounge-480w.avif 480w, ./assets/img/opt/salon-lounge-900w.avif 900w',
+      './assets/img/opt/blessed/trabajo-04-480w.avif 480w, ./assets/img/opt/blessed/trabajo-04-900w.avif 900w, ./assets/img/opt/blessed/trabajo-04-1400w.avif 1400w',
     srcsetWebp:
-      './assets/img/opt/salon-lounge-480w.webp 480w, ./assets/img/opt/salon-lounge-900w.webp 900w',
-    alt: 'Zona de espera del estudio con sillón de cuero esmeralda, estantería de madera y luz cálida',
+      './assets/img/opt/blessed/trabajo-04-480w.webp 480w, ./assets/img/opt/blessed/trabajo-04-900w.webp 900w, ./assets/img/opt/blessed/trabajo-04-1400w.webp 1400w',
+    alt: 'Corte texturizado y degradado en Blessed Barber Studio',
+  },
+  {
+    id: 'gal1-05',
+    gallerySlug: 'galeria-1',
+    order: 5,
+    isPlaceholder: false,
+    src: './assets/img/opt/blessed/trabajo-05-900w.webp',
+    srcsetAvif:
+      './assets/img/opt/blessed/trabajo-05-480w.avif 480w, ./assets/img/opt/blessed/trabajo-05-900w.avif 900w, ./assets/img/opt/blessed/trabajo-05-1400w.avif 1400w',
+    srcsetWebp:
+      './assets/img/opt/blessed/trabajo-05-480w.webp 480w, ./assets/img/opt/blessed/trabajo-05-900w.webp 900w, ./assets/img/opt/blessed/trabajo-05-1400w.webp 1400w',
+    alt: 'Acabado profesional en Blessed Barber Studio, Palma',
   },
 ];
 
 export const EQUIPO = [
   {
     id: 'barbero-01',
-    name: 'Manu',
-    role: 'Fundador y Maestro Barbero',
-    bio: 'Dirige P7 desde 2023. Especialista en degradados milimétricos, arquitectura de corte a tijera y ritual clásico de barba con navaja y toalla caliente.',
+    name: 'Gus',
+    fullName: 'Gustavo Coyo Quiñónez',
+    role: 'Dueño y Barbero',
+    instagram: 'https://www.instagram.com/gus_barbr04',
+    bookingUrl: 'https://blessedbarberpalma.setmore.com/team/30359d69-58ee-4105-a3a2-b28deb2cb682',
+    bio: 'Al frente de Blessed Barber Studio en Palma. Especialista en degradados al cero modernos, corte a tijera, barba y trabajos de coloración.',
     photo: {
-      src: './assets/img/opt/manu-portrait-900w.webp',
+      src: './assets/img/opt/blessed/gus-900w.webp',
       srcsetAvif:
-        './assets/img/opt/manu-portrait-480w.avif 480w, ./assets/img/opt/manu-portrait-900w.avif 900w, ./assets/img/opt/manu-portrait-1400w.avif 1400w',
+        './assets/img/opt/blessed/gus-480w.avif 480w, ./assets/img/opt/blessed/gus-900w.avif 900w',
       srcsetWebp:
-        './assets/img/opt/manu-portrait-480w.webp 480w, ./assets/img/opt/manu-portrait-900w.webp 900w, ./assets/img/opt/manu-portrait-1400w.webp 1400w',
-      alt: 'Retrato de Manu, fundador y maestro barbero de P7 Barber Master Studio',
+        './assets/img/opt/blessed/gus-480w.webp 480w, ./assets/img/opt/blessed/gus-900w.webp 900w',
+      alt: 'Retrato de Gus, dueño y barbero de Blessed Barber Studio',
     },
     isPlaceholder: false,
   },
   {
     id: 'barbero-02',
-    name: 'Carlos Vega',
-    role: 'Barbero especialista',
-    bio: 'Especializado en degradados a cero, perfilado limpio a navaja, diseño de contornos y trabajos de coloración masculina, desde mechas sutiles hasta tintes completos.',
-    specialties: ['Skin fade', 'Color y tintes', 'Perfilado a navaja'],
+    name: 'Deiby Gómez',
+    fullName: 'Deiby Gómez',
+    role: 'Barbero',
+    instagram: 'https://www.instagram.com/deiby_gomez_23',
+    bookingUrl: 'https://blessedbarberpalma.setmore.com/team/dScUTz2WI0rnIGGHDjkTJr5L9fe6Ahhl',
+    bio: 'Especializado en degradados limpios, perfilado de cejas y barba, y cortes modernos adaptados a cada estilo.',
     photo: {
-      src: './assets/img/opt/corte-navaja-oro-900w.webp',
+      src: './assets/img/opt/blessed/deiby-900w.webp',
       srcsetAvif:
-        './assets/img/opt/corte-navaja-oro-480w.avif 480w, ./assets/img/opt/corte-navaja-oro-900w.avif 900w',
+        './assets/img/opt/blessed/deiby-480w.avif 480w, ./assets/img/opt/blessed/deiby-900w.avif 900w',
       srcsetWebp:
-        './assets/img/opt/corte-navaja-oro-480w.webp 480w, ./assets/img/opt/corte-navaja-oro-900w.webp 900w',
-      alt: 'Retrato de Carlos Vega, especialista en fade, perfilado y color en P7 Barber Master Studio',
+        './assets/img/opt/blessed/deiby-480w.webp 480w, ./assets/img/opt/blessed/deiby-900w.webp 900w',
+      alt: 'Retrato de Deiby Gómez, barbero de Blessed Barber Studio',
     },
-    isPlaceholder: true,
-  },
-  {
-    id: 'barbero-03',
-    name: 'Mateo Ruiz',
-    role: 'Barbero especialista',
-    bio: 'Enfocado en cortes clásicos a tijera, cabellos medios y largos con caída natural y arreglo integral de barba con vapor, aceites esenciales y toalla caliente.',
-    specialties: ['Tijera clásica', 'Cabello medio y largo', 'Ritual de barba'],
-    photo: {
-      src: './assets/img/opt/hero-atelier-900w.webp',
-      srcsetAvif:
-        './assets/img/opt/hero-atelier-480w.avif 480w, ./assets/img/opt/hero-atelier-900w.avif 900w',
-      srcsetWebp:
-        './assets/img/opt/hero-atelier-480w.webp 480w, ./assets/img/opt/hero-atelier-900w.webp 900w',
-      alt: 'Retrato de Mateo Ruiz, especialista en corte clásico a tijera y ritual de barba en P7 Barber Master Studio',
-    },
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
