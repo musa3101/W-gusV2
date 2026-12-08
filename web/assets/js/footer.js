@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!ctx) return;
 
   const config = {
-    wordmark: root.dataset.wordmark || 'blessed',
+    wordmark: root.dataset.wordmark || 'B.B.Studio',
     background: '#0A0909',
     ink: '#FDFDFC',
     warm: '#AC986C',
@@ -95,9 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const getResponsiveCrop = (width) => (width < 480 ? 0.04 : config.crop);
 
   const getResponsiveScaleY = (width) => {
-    if (width < 480) return 1.38;
-    if (width < 768) return 1.15;
-    return 1;
+    if (width < 480) return 1.55;
+    if (width < 768) return 1.35;
+    return 1.22;
   };
 
   const getResponsiveRadius = (width) => (width < 640 ? 64 : 84);
@@ -130,7 +130,22 @@ document.addEventListener('DOMContentLoaded', () => {
     m.save();
     m.translate(0, h + cap * scaleY * c);
     m.scale(1, scaleY);
-    m.fillText(word, (w - box.width) / 2, 0);
+    const startX = (w - box.width) / 2;
+    m.fillText(word, startX, 0);
+    if (word.includes('.') || word.includes('i')) {
+      m.globalCompositeOperation = 'source-atop';
+      m.fillStyle = '#f00';
+      for (let i = 0; i < word.length; i++) {
+        if (word[i] === '.') {
+          const offsetX = m.measureText(word.slice(0, i)).width;
+          m.fillText('.', startX + offsetX, 0);
+        } else if (word[i] === 'i') {
+          const offsetX = m.measureText(word.slice(0, i)).width;
+          const iWidth = m.measureText('i').width;
+          m.fillRect(startX + offsetX, -cap * 1.15, iWidth, cap * 0.42);
+        }
+      }
+    }
     m.restore();
     const img = m.getImageData(0, 0, w, h).data;
 
@@ -142,23 +157,27 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let gy = 0; gy < rows; gy++) {
       for (let gx = 0; gx < cols; gx++) {
         let sum = 0;
+        let rSum = 0;
         for (let sy = 0; sy < 3; sy++) {
           for (let sx = 0; sx < 3; sx++) {
             const sxPos = Math.min(w - 1, Math.floor(gx * gap + ((sx + 0.5) * gap) / 3));
             const syPos = Math.min(h - 1, Math.floor(gy * gap + ((sy + 0.5) * gap) / 3));
-            sum += img[(syPos * w + sxPos) * 4 + 3];
+            const idx = (syPos * w + sxPos) * 4;
+            sum += img[idx + 3];
+            rSum += img[idx];
           }
         }
         const cov = sum / (9 * 255);
         if (cov < 0.06) continue;
+        const isRed = sum > 0 && rSum / sum > 0.45 ? 1 : 0;
         const hx = gx * gap + gap / 2;
         const hy = gy * gap + gap / 2;
-        tmp.push(hx, hy, 0, 0, hx, hy, dotRadius(cov, gap));
+        tmp.push(hx, hy, 0, 0, hx, hy, dotRadius(cov, gap), isRed);
       }
     }
 
     dots = new Float32Array(tmp);
-    count = tmp.length / 7;
+    count = tmp.length / 8;
 
     if (!grainTile) {
       grainTile = document.createElement('canvas');
@@ -190,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let moving = false;
 
     for (let i = 0; i < count; i++) {
-      const j = i * 7;
+      const j = i * 8;
       let x = dots[j];
       let y = dots[j + 1];
       let vx = dots[j + 2];
@@ -230,12 +249,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const k = dotWarmth(x, y, hx, hy, 28);
-      ctx.fillStyle =
-        k > 0.02
-          ? `rgb(${Math.round(ink[0] + (warm[0] - ink[0]) * k)},${Math.round(
-              ink[1] + (warm[1] - ink[1]) * k
-            )},${Math.round(ink[2] + (warm[2] - ink[2]) * k)})`
-          : config.ink;
+      if (dots[j + 7] > 0.5) {
+        ctx.fillStyle = '#E11D48';
+      } else {
+        ctx.fillStyle =
+          k > 0.02
+            ? `rgb(${Math.round(ink[0] + (warm[0] - ink[0]) * k)},${Math.round(
+                ink[1] + (warm[1] - ink[1]) * k
+              )},${Math.round(ink[2] + (warm[2] - ink[2]) * k)})`
+            : config.ink;
+      }
       ctx.beginPath();
       ctx.arc(x, y, dots[j + 6], 0, 6.2832);
       ctx.fill();

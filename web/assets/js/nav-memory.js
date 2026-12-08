@@ -9,7 +9,7 @@
   const ORIGIN_KEY = 'p7_nav_origin';
   const RESTORE_KEY = 'p7_nav_restore';
   const SUBPAGE_KEY = 'p7_nav_in_subpage';
-  const SUBPAGES = ['galeria.html', 'equipo.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html'];
+  const SUBPAGES = ['galeria.html', 'equipo.html', 'app.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html'];
 
   const currentFile = () => {
     const seg = window.location.pathname.split('/').pop();

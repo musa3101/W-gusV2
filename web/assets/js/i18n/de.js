@@ -68,7 +68,9 @@
 
     /* Über uns + Galerie 1 */
     'about.title': 'Über uns',
-    'about.lead': 'Blessed Barber Studio entstand aus der Leidenschaft für das Barber-Handwerk und einer eigenen Handschrift. Geführt von Gus (Gustavo Coyo Quiñónez) gemeinsam mit Deiby Gómez entsteht in Palma ein Raum, in dem jeder Schnitt und jedes Detail zählen.',
+    'about.subtitle': 'Ein Projekt mit eigener Persönlichkeit.',
+    'about.lead': 'Blessed Studio öffnete 2020 mit einer klaren Idee seine Türen: einen Ort zu schaffen, an dem handwerkliche Qualität und persönlicher Umgang immer an erster Stelle stehen. Wir achten auf jedes Detail, passen uns dem individuellen Stil jedes Einzelnen an und sorgen dafür, dass jeder Besuch ein Genuss ist. Von den klassischsten Styles bis hin zu den aktuellsten Trends hat jede Arbeit ihre eigene Persönlichkeit. Gute Atmosphäre, gute Musik und ein Team, das liebt, was es tut.',
+    'about.slogan': 'Blessed Studio. Ein eigener Stil, ganz nach deiner Art.',
     'about.galleryAria': 'Galerie 1: Fotos von Schnitten und Arbeiten im Blessed Barber Studio',
     'about.g1.catStudio': 'Schnitt',
     'about.g1.catClip': 'Schnitt',
@@ -201,7 +203,7 @@
     'booking.title': 'Buche deinen Termin.',
     'booking.desc': 'Wähle Service und Barber (Gus oder Deiby) und buche deinen Termin sofort online:',
     'booking.booksy': 'Auf Setmore buchen',
-    'booking.online': 'Barber wählen',
+    'booking.online': 'Über Booksy buchen',
     'booking.proofScore': 'Buchung auf Setmore',
     'booking.proofCount': 'Sofortige Bestätigung',
     'map.title': 'Wo du uns findest',

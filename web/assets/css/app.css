@@ -1,0 +1,560 @@
+/* =========================================================================
+   BLESSED BARBER STUDIO — Mini sección App (index) + Página guía app.html
+   Mantiene la estética editorial (Negro #0A0909 · Crema #EAE4D7 · Rojo #C1091E · Oro #FCD116)
+   ========================================================================= */
+
+/* --------------------------------------------------------------------------
+   1. MINI SECCIÓN EN PORTADA (#descarga-app) — Opción A
+   -------------------------------------------------------------------------- */
+.app-band {
+  position: relative;
+  width: 100%;
+  background-color: #EAE4D7;
+  color: #0A0909;
+  padding: clamp(44px, 6vw, 72px) var(--gutter, clamp(20px, 5vw, 80px));
+  overflow-x: clip;
+}
+
+.app-band-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.app-band-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 48px);
+  background: #0A0909;
+  color: #F2EFE9;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(10, 9, 9, 0.22);
+  overflow: hidden;
+}
+
+.app-band-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E30613 0% 25%, #FFD100 25% 75%, #E30613 75% 100%);
+}
+
+.app-band-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 58ch;
+}
+
+.app-band-kicker {
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p7-colombia-yellow, #FCD116);
+}
+
+.app-band-title {
+  margin: 0;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.app-band-text {
+  margin: 0;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.55;
+  color: rgba(232, 229, 223, 0.84);
+}
+
+.app-band-cta {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .app-band-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. MINI ENLACE DENTRO DE "RESERVA TU HORA." (#reserva) — Opción B
+   -------------------------------------------------------------------------- */
+.reserva-proof--app {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.reserva-app-question {
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgba(232, 229, 223, 0.78);
+}
+
+.reserva-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  color: var(--p7-colombia-yellow, #FCD116);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(252, 209, 22, 0.55);
+  text-underline-offset: 4px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.reserva-app-link:hover {
+  color: #FFFFFF;
+  text-decoration-color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   3. PÁGINA DEDICADA app.html
+   -------------------------------------------------------------------------- */
+.app-page {
+  background-color: #0A0909;
+  color: #F2EFE9;
+}
+
+.app-main {
+  padding-top: calc(var(--p7-hdr-height, 64px) + clamp(36px, 6vw, 68px));
+  padding-bottom: clamp(48px, 7vw, 84px);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 52px);
+}
+
+.app-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 68ch;
+}
+
+.app-kicker {
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p7-colombia-yellow, #FCD116);
+}
+
+.app-h1 {
+  margin: 0;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(2.15rem, 5.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.app-lead {
+  margin: 0;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.6;
+  color: rgba(232, 229, 223, 0.84);
+}
+
+.app-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EAE4D7;
+}
+
+.app-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p7-hdr-red, #C1091E);
+}
+
+/* Tabs iPhone / Android */
+.app-os-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: #141313;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.app-os-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(232, 229, 223, 0.72);
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.app-os-tab.is-active {
+  background: #EAE4D7;
+  color: #0A0909;
+}
+
+/* Rejilla de pasos (3 pasos visuales estilo iOS/Android limpio sin Setmore) */
+.app-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(18px, 3vw, 24px);
+}
+
+.app-steps-grid[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .app-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.app-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 26px);
+  background: #141313;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.app-step-card:hover {
+  border-color: rgba(252, 209, 22, 0.36);
+  transform: translateY(-2px);
+}
+
+.app-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-step-num {
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p7-colombia-yellow, #FCD116);
+}
+
+.app-step-title {
+  margin: 0;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.app-step-desc {
+  margin: 0;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(232, 229, 223, 0.8);
+}
+
+/* Maqueta nítida iOS/Android extraída de las capturas */
+.app-ui-mock {
+  position: relative;
+  width: 100%;
+  min-height: 172px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #111112;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-mock-url {
+  margin-inline: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #F4F4F5;
+  color: #52525B;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.app-mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  color: #A1A1AA;
+}
+
+.app-mock-circle-focus {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #0A0909;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 5px #F4F4F5, 0 0 0 6.5px #E4E4E7, 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.app-mock-hand {
+  position: absolute;
+  right: -8px;
+  bottom: -10px;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+}
+
+.app-mock-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: start;
+  text-align: center;
+}
+
+.app-mock-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #A1A1AA;
+}
+
+.app-mock-action--active {
+  color: #0A0909;
+  font-weight: 600;
+}
+
+.app-mock-action-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #F4F4F5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #A1A1AA;
+}
+
+.app-mock-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.78rem;
+  color: #A1A1AA;
+  background: #FAFAFA;
+}
+
+.app-mock-row--active {
+  color: #0A0909;
+  font-weight: 600;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px #0A0909, 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.app-mock-home-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0A0909;
+  color: #FFFFFF;
+  margin-inline: auto;
+}
+
+.app-mock-home-badge img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.app-mock-home-badge strong {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.app-mock-home-badge span {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Caja final crema CTA para abrir la reserva y probar */
+.app-cta-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 38px);
+  background: #EAE4D7;
+  color: #0A0909;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .app-cta-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.app-cta-banner h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #0A0909;
+}
+
+.app-cta-banner p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(10, 9, 9, 0.78);
+  max-width: 52ch;
+}
+
+.app-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background-color: #0A0909;
+  color: #FFFFFF;
+  border: 1.5px solid #C1091E;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(10, 9, 9, 0.22);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.app-cta-btn:hover {
+  transform: translateY(-1px);
+  background-color: #1A1818;
+  box-shadow: 0 10px 24px rgba(193, 9, 30, 0.28);
+}
+
+/* Vista previa final del icono de la app en el móvil */
+.app-preview-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.app-preview-caption {
+  margin: 0;
+  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 229, 223, 0.7);
+}
+
+.app-preview-frame {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  background: #0F0E0E;
+}
+
+.app-preview-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

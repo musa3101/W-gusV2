@@ -537,8 +537,8 @@
 /* Escudo 3D libre a la derecha (sin fondo negro ni círculo contenedor) */
 .showcase-emblem-wrap {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: 98px;
+  height: 98px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -553,8 +553,8 @@
 .coin-3d-pedestal {
   perspective: 900px;
   -webkit-perspective: 900px;
-  width: 74px;
-  height: 74px;
+  width: 96px;
+  height: 96px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -563,8 +563,8 @@
 
 .coin-3d-mesh {
   position: relative;
-  width: 72px;
-  height: 72px;
+  width: 94px;
+  height: 94px;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   animation: coinSpin360Smooth 14s linear infinite;
@@ -680,20 +680,20 @@
 
   .showcase-emblem-wrap {
     order: 3;
-    width: 124px;
-    height: 124px;
+    width: 148px;
+    height: 148px;
     margin-top: 10px;
     align-self: flex-start;
   }
 
   .coin-3d-pedestal {
-    width: 120px;
-    height: 120px;
+    width: 144px;
+    height: 144px;
   }
 
   .coin-3d-mesh {
-    width: 118px;
-    height: 118px;
+    width: 140px;
+    height: 140px;
   }
 }
 
@@ -1181,10 +1181,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
   width: 100%;
+  margin-top: clamp(20px, 3vw, 32px);
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+#precios-toggle-btn {
+  min-height: 44px;
+  padding: 0 24px;
+  font-size: 0.875rem;
+}
+
+.precios-intro-title {
+  margin: 0;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--p7-snow, #FDFDFC);
+  text-align: center;
 }
 
 .liquid-glass-chevron {
@@ -1227,7 +1246,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   width: 100%;
   min-height: auto;
-  background-color: #C3B9A0;
+  background-color: #EAE4D7;
   background-image: none;
   color: #0A0909;
   border-radius: 0;
@@ -1260,7 +1279,7 @@
   font-size: clamp(2.4rem, 7.5vw, 3.4rem);
   font-weight: 700;
   line-height: 0.84;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.22em;
   color: #0A0909;
   writing-mode: vertical-rl;
   text-orientation: mixed;
