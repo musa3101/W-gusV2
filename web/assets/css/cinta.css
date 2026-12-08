@@ -7,11 +7,11 @@
 .p7-ribbon-section {
   position: relative;
   width: 100%;
-  background: #0A0909;
+  background: var(--p7-hdr-red, #C1091E);
   color: #ffffff;
   overflow: hidden;
   overflow-x: clip;
-  padding: clamp(18px, 2.3vw, 26px) 0;
+  padding: clamp(10px, 1.4vw, 15px) 0;
   border-bottom: 1px solid rgba(195, 185, 160, 0.14);
   user-select: none;
   contain: layout style paint;
@@ -31,12 +31,12 @@
 
 .p7-ribbon-section::before {
   left: 0;
-  background: linear-gradient(90deg, #0A0909 0%, rgba(10, 9, 9, 0) 100%);
+  background: linear-gradient(90deg, var(--p7-hdr-red, #C1091E) 0%, rgba(193, 9, 30, 0) 100%);
 }
 
 .p7-ribbon-section::after {
   right: 0;
-  background: linear-gradient(270deg, #0A0909 0%, rgba(10, 9, 9, 0) 100%);
+  background: linear-gradient(270deg, var(--p7-hdr-red, #C1091E) 0%, rgba(193, 9, 30, 0) 100%);
 }
 
 .p7-ribbon-viewport {
@@ -62,7 +62,7 @@
 .p7-ribbon-item {
   font-family: var(--font-accent, 'IBM Plex Mono', monospace);
   font-weight: 500;
-  font-size: clamp(0.95rem, 1.55vw, 1.22rem);
+  font-size: clamp(0.82rem, 1.25vw, 1.02rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
@@ -71,8 +71,8 @@
 }
 
 .p7-ribbon-sep {
-  color: rgba(252, 209, 22, 0.78);
-  font-size: clamp(0.72rem, 1vw, 0.85rem);
+  color: rgba(253, 224, 71, 0.95);
+  font-size: clamp(0.64rem, 0.85vw, 0.76rem);
   line-height: 1;
   flex-shrink: 0;
 }

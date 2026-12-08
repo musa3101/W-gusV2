@@ -108,7 +108,7 @@ export const SERVICIOS_OFICIALES = [
     nombre: 'Cejas',
     precio: '3 €',
     duracion: '5 min',
-    descripcion: 'Perfilado con cuchilla o portanavajas.'
+    descripcion: 'Perfilado y definición de cejas.'
   },
   {
     id: 'mechas-rubias',

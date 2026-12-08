@@ -835,12 +835,12 @@
 }
 
 .p7-sm-prelayer--gold {
-  background: var(--p7-colombia-yellow, #FCD116);
+  background: var(--p7-hdr-red, #C1091E);
   transition-delay: 135ms;
 }
 
 .p7-sm-prelayer--blue {
-  background: var(--p7-colombia-blue, #003893);
+  background: var(--p7-colombia-yellow, #FCD116);
   transition-delay: 90ms;
 }
 
@@ -1013,6 +1013,13 @@
   text-transform: uppercase;
 }
 
+.p7-drawer-link--sub .p7-drawer-label {
+  font-size: clamp(0.88rem, 3.5vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(242, 239, 233, 0.72);
+}
+
 .p7-drawer-num {
   font-family: var(--font-accent, 'IBM Plex Mono', monospace);
   font-size: 0.9375rem;
@@ -1081,17 +1088,13 @@
   transition: color 200ms ease, opacity 200ms ease, transform 180ms ease, text-shadow 200ms ease;
 }
 
-/* Bandera de Colombia: ES (Amarillo) · EN (Azul) · DE (Rojo) */
+/* Bandera de España: ES (Amarillo) · EN (Rojo) */
 .p7-sm-lang[data-lang="es"] {
-  color: var(--p7-colombia-yellow, #FCD116);
+  color: #FFD100;
 }
 
 .p7-sm-lang[data-lang="en"] {
-  color: #3B82F6;
-}
-
-.p7-sm-lang[data-lang="de"] {
-  color: #E11D38;
+  color: #E30613;
 }
 
 .p7-sm-lang.is-active,
@@ -1105,17 +1108,12 @@
 
 .p7-sm-lang[data-lang="es"].is-active,
 .p7-sm-lang[data-lang="es"][aria-current="true"] {
-  text-shadow: 0 0 14px rgba(252, 209, 22, 0.35);
+  text-shadow: 0 0 14px rgba(255, 209, 0, 0.38);
 }
 
 .p7-sm-lang[data-lang="en"].is-active,
 .p7-sm-lang[data-lang="en"][aria-current="true"] {
-  text-shadow: 0 0 14px rgba(59, 130, 246, 0.42);
-}
-
-.p7-sm-lang[data-lang="de"].is-active,
-.p7-sm-lang[data-lang="de"][aria-current="true"] {
-  text-shadow: 0 0 14px rgba(225, 29, 56, 0.4);
+  text-shadow: 0 0 14px rgba(227, 6, 19, 0.42);
 }
 
 .p7-sm-lang:hover {
@@ -1170,7 +1168,7 @@
 }
 
 
-/* Separador fino bandera de Colombia entre secciones (proporción sastrería 2:1:1) */
+/* Separador fino bandera de España entre secciones (rojo · amarillo · rojo) */
 .colombia-divider {
   display: block;
   width: 100%;
@@ -1179,12 +1177,12 @@
   margin: 0;
   background: linear-gradient(
     90deg,
-    var(--p7-colombia-yellow) 0%,
-    var(--p7-colombia-yellow) 50%,
-    var(--p7-colombia-blue) 50%,
-    var(--p7-colombia-blue) 75%,
-    var(--p7-colombia-red) 75%,
-    var(--p7-colombia-red) 100%
+    #E30613 0%,
+    #E30613 25%,
+    #FFD100 25%,
+    #FFD100 75%,
+    #E30613 75%,
+    #E30613 100%
   );
   opacity: 1;
 }
