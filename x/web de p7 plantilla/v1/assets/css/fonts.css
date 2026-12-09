@@ -1,0 +1,59 @@
+/* ==========================================================================
+   P7 BARBER MASTER STUDIO — SISTEMA TIPOGRÁFICO OFICIAL (v2)
+   Fuentes Oficiales (cargadas vía <link> en <head> — cero @import bloqueantes):
+   - Display / Títulos: Fraunces (Google Fonts: 600, 700, 800)
+   - Acento / Cifras / Etiquetas: IBM Plex Mono (Google Fonts: 500, 600)
+   - Cuerpo / UI / Navegación / Legales: Switzer (Fontshare: 400, 500, 600, 700)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-accent: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.heading-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.heading-editorial {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.price-tabular {
+  font-family: var(--font-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FDFDFC 0%, #C3B9A0 30%, #AC986C 68%, #786540 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gold-subtle {
+  border-color: rgba(172, 152, 108, 0.3);
+}

@@ -865,7 +865,7 @@
       titleKey: 'legalDialog.privacidadTitle',
       bodyKey: 'legalDialog.privacidadBody',
       title: 'Política de Privacidad',
-      body: '<p>Esta web informativa no recopila datos personales mediante formularios propios. Las reservas se gestionan directamente en Setmore bajo su respectiva política de privacidad.</p>'
+      body: '<p>Esta web informativa no recopila datos personales mediante formularios propios. Las reservas se gestionan directamente mediante reserva online bajo su respectiva política de privacidad.</p>'
     },
     cookies: {
       titleKey: 'legalDialog.cookiesTitle',

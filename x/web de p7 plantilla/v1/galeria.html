@@ -3,22 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Galería · Blessed Barber Studio</title>
-  <meta name="description" content="Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca." />
+  <title>Galería · P7 Barber Master Studio</title>
+  <meta name="description" content="Galería completa de cortes, diseños freestyle y sesiones en P7 Barber Master Studio, Palma de Mallorca." />
   <meta name="theme-color" content="#0b0b0c" />
-  <link rel="canonical" href="https://blessedstudio.pages.dev/galeria.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:site_name" content="Blessed Barber Studio" />
-  <meta property="og:title" content="Galería · Blessed Barber Studio" />
-  <meta property="og:description" content="Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca." />
-  <meta property="og:url" content="https://blessedstudio.pages.dev/galeria.html" />
-  <meta property="og:image" content="https://blessedstudio.pages.dev/assets/img/opt/blessed/logo-blessed-og.png" />
-  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
+  <!-- Preconexión y fuentes oficiales P7 (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -29,19 +18,37 @@
   <link rel="stylesheet" href="./assets/css/header.css?v=20261124e" />
   <link rel="stylesheet" href="./assets/css/galeria.css?v=20261124j" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=20261124h" />
+  <!-- Microsoft Clarity (excluye localhost y dispositivos marcados con ?soy=musa) -->
+  <script>
+    (function () {
+      try {
+        var h = location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1' || /^192\.168\./.test(h)) return;
+        var p = new URLSearchParams(location.search);
+        if (p.get('soy') === 'musa') localStorage.setItem('p7_ignore_clarity', '1');
+        if (p.get('soy') === 'off') localStorage.removeItem('p7_ignore_clarity');
+        if (localStorage.getItem('p7_ignore_clarity') === '1') return;
+      } catch (e) {}
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', 'zitsask6k9');
+    })();
+  </script>
 </head>
 <body>
 
   <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
 
-  <!-- 1. HEADER UNIFICADO BLESSED BARBER STUDIO -->
+  <!-- 1. HEADER UNIFICADO P7 BARBER MASTER STUDIO -->
   <header id="p7-header" class="p7-header" data-scrolled="true" data-always-scrolled="true">
     <div class="p7-header-inner">
-      <a href="./index.html#inicio" class="p7-brand" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+      <a href="./index.html#inicio" class="p7-brand" aria-label="P7 Barber Master Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
         <span class="p7-brand-crest">
           <img
-            src="./assets/img/opt/blessed/logo-blessed-256w.webp"
-            alt="Logo Blessed Barber Studio"
+            src="./assets/img/opt/logo-p7-256w.webp"
+            alt="Escudo P7 Barber Master Studio"
             data-i18n-attr="alt:a11y.logoAlt"
             width="36"
             height="36"
@@ -49,7 +56,7 @@
           />
         </span>
         <span class="p7-brand-text">
-          <span class="p7-brand-name">Blessed Barber Studio</span>
+          <span class="p7-brand-name">P7 Barber Studio</span>
         </span>
       </a>
 
@@ -71,9 +78,9 @@
       <div class="p7-drawer-top">
         <a href="./index.html#inicio" class="p7-brand p7-drawer-brand" data-drawer-close>
           <span class="p7-brand-crest">
-            <img src="./assets/img/opt/blessed/logo-blessed-256w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" width="32" height="32" decoding="async" />
+            <img src="./assets/img/opt/logo-p7-256w.webp" alt="Escudo P7 Barber Master Studio" data-i18n-attr="alt:a11y.logoAlt" width="32" height="32" decoding="async" />
           </span>
-          <span class="p7-brand-name">Blessed Barber Studio</span>
+          <span class="p7-brand-name">P7 Barber Studio</span>
         </a>
         <button type="button" id="p7-menu-close" class="p7-menu-trigger" aria-label="Cerrar menú de navegación" data-i18n-attr="aria-label:a11y.closeMenu">
           <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -99,11 +106,13 @@
           <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
           <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
           <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+          <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+          <button type="button" class="p7-sm-lang" data-lang="de" aria-label="Deutsch">DE</button>
         </nav>
         <a href="./index.html#reserva" class="p7-drawer-cta" data-drawer-close><span data-i18n="nav.book">Reservar cita</span></a>
         <div class="p7-drawer-meta">
-          <span>Carrer Miquel Marquès, 12 · Palma</span>
-          <span class="p7-drawer-rating"><span data-i18n="booking.proofScore">Reserva online en Setmore</span></span>
+          <span>C/ Miguel Ángel Riera, 2 · Palma</span>
+          <span class="p7-drawer-rating">★ <span data-i18n="booking.proofScore">5,0 en Booksy</span></span>
         </div>
       </div>
     </div>
@@ -139,9 +148,11 @@
             <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
             <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
             <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+            <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+            <button type="button" class="p7-sm-lang" data-lang="de" aria-label="Deutsch">DE</button>
           </nav>
           <a href="./index.html#reserva" class="p7-curved-cta" data-curved-close><span data-i18n="nav.book">Reservar cita</span></a>
-          <p class="p7-curved-meta" data-i18n="nav.curvedMeta">Carrer Miquel Marquès, 12 · Palma · Reserva en Setmore</p>
+          <p class="p7-curved-meta" data-i18n="nav.curvedMeta">C/ Miguel Ángel Riera, 2 · Palma · ★ 5,0 en Booksy</p>
         </div>
       </div>
     </aside>
@@ -154,7 +165,7 @@
       class="stc-root"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galería completa de cortes de Blessed Barber Studio"
+      aria-label="Galería completa de cortes y clips de P7 Barber Master Studio"
       data-i18n-attr="aria-label:gallery.carouselAria"
       tabindex="0"
     >
@@ -187,14 +198,14 @@
   <div class="colombia-divider" aria-hidden="true"></div>
 
   <!-- 3. FOOTER UNIFICADO (Halftone Wordmark · 21st.dev) -->
-  <footer id="p7-halftone-footer" class="hwf-root" data-wordmark="B.B.Studio" aria-label="Pie de página" data-i18n-attr="aria-label:a11y.footer">
+  <footer id="p7-halftone-footer" class="hwf-root" data-wordmark="P7 barber" aria-label="Pie de página" data-i18n-attr="aria-label:a11y.footer">
     <canvas id="p7-halftone-canvas" aria-hidden="true"></canvas>
-    <span class="hwf-sr">Blessed Barber Studio</span>
+    <span class="hwf-sr">P7 Barber Master Studio</span>
 
     <div class="hwf-top">
       <div class="hwf-brand">
-        <a href="./index.html#inicio" class="hwf-logo-link" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
-          <img src="./assets/img/opt/blessed/logo-blessed-512w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="lazy" decoding="async" />
+        <a href="./index.html#inicio" class="hwf-logo-link" aria-label="P7 Barber Master Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+          <img src="./assets/img/opt/logo-p7-512w.webp" alt="Escudo P7 Barber Master Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="lazy" decoding="async" />
         </a>
       <p class="hwf-slogan" data-i18n="footer.slogan">Pasión por el oficio. Respeto por el detalle en cada corte.</p>
       </div>
@@ -220,7 +231,9 @@
     </div>
 
     <div class="hwf-credits">
-      <span class="hwf-credit-text">by <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="hwf-credit-link"><strong>Mynext</strong></a></span>
+      <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="hwf-credit-link">
+        Hecho con mucho amor por <strong>MYNEXT</strong> · Espero que te guste, Manu.
+      </a>
     </div>
 
     <div class="hwf-rule">

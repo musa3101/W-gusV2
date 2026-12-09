@@ -894,61 +894,59 @@
   flex-shrink: 0;
 }
 
-/* Botón Close × estilo StaggeredMenu */
+/* Botón Close × animado (port vanilla de Lucide Animated XIcon) */
 .p7-sm-close {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 4px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--p7-hdr-cream);
-  font-family: var(--p7-hdr-font-sans);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  color: #E30613;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 200ms ease, transform 200ms ease;
+  transition: transform 200ms ease, opacity 200ms ease;
 }
 
 .p7-sm-close:hover {
-  color: var(--p7-hdr-red);
+  opacity: 0.9;
 }
 
 .p7-sm-close:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 
-.p7-sm-close-icon {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  display: inline-block;
-  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+.p7-x {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: #E30613;
 }
 
-.p7-sm-close:hover .p7-sm-close-icon {
-  transform: rotate(90deg);
+.p7-x path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
 
-.p7-sm-close-icon span {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1.8px;
-  background: currentColor;
-  border-radius: 2px;
+.p7-x.is-drawing path {
+  animation: p7-x-draw 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.p7-sm-close-icon span:first-child {
-  transform: translateY(-50%) rotate(45deg);
+.p7-x.is-drawing path:nth-child(2) {
+  animation-delay: 200ms;
 }
 
-.p7-sm-close-icon span:last-child {
-  transform: translateY(-50%) rotate(-45deg);
+@keyframes p7-x-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 /* Enlaces grandes StaggeredMenu + superíndice 01–05 */
@@ -971,6 +969,9 @@
 
 .p7-drawer-item {
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .p7-drawer-link {
@@ -1005,19 +1006,65 @@
 }
 
 .p7-drawer-label {
-  font-family: var(--font-sans, 'Switzer', sans-serif);
-  font-size: clamp(1.75rem, 7.2vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-family: 'Cabinet Grotesk', var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(1.38rem, 5.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
+  color: #FFFFFF;
 }
 
-.p7-drawer-link--sub .p7-drawer-label {
-  font-size: clamp(0.88rem, 3.5vw, 1.1rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(242, 239, 233, 0.72);
+/* Subsecciones (Sentient editorial + gris apagado + flip 3D) */
+.p7-drawer-sub {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 36px;
+  padding: 4px 0 4px 2px;
+  text-decoration: none;
+  font-family: 'Sentient', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: rgba(242, 239, 233, 0.54);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 220ms ease;
+}
+
+.p7-drawer-sub:hover,
+.p7-drawer-sub:active {
+  color: var(--p7-hdr-red);
+}
+
+.p7-flip-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.p7-flip-piece {
+  display: inline-block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50% -0.5em;
+  opacity: 0;
+}
+
+.p7-drawer.is-flipping .p7-flip-piece {
+  animation: p7-flip 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+@keyframes p7-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg);
+  }
 }
 
 .p7-drawer-num {
@@ -1142,17 +1189,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--p7-hdr-cream);
+  width: 48px;
+  height: 48px;
+  color: #E1306C;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 220ms ease, transform 220ms ease;
+  transition: transform 220ms ease, opacity 220ms ease;
 }
 
 .p7-sm-social-link:hover {
-  color: var(--p7-hdr-red);
   transform: scale(1.08);
+  opacity: 0.92;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1164,6 +1211,20 @@
   .p7-drawer-foot,
   .p7-burger-line {
     transition: none !important;
+  }
+
+  .p7-flip-piece {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .p7-drawer-letter {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .p7-x path {
+    animation: none !important;
   }
 }
 

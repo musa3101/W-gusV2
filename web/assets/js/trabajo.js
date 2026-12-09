@@ -436,18 +436,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (booksyCard) {
     const scoreEl = booksyCard.querySelector('[data-booksy-score]');
     const initialCountEl = booksyCard.querySelector('[data-booksy-count]');
-    const targetCount = parseInt(initialCountEl?.getAttribute('data-booksy-count') || '296', 10) || 296;
+    const targetCount = parseInt(initialCountEl?.getAttribute('data-booksy-count') || '408', 10) || 408;
+    const targetScore = 4.8;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (scoreEl) {
-      scoreEl.textContent = formatBooksyScore(5);
+      scoreEl.textContent = formatBooksyScore(targetScore);
     }
 
     if (!prefersReduced && 'IntersectionObserver' in window) {
       booksyCard.classList.add('is-anim-ready');
 
       const animateBooksyStats = () => {
-        const duration = 1100;
+        const duration = 1200;
         const startTime = performance.now();
         const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -464,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           if (scoreEl) {
-            const currentScore = progress < 1 ? (5 * eased) : 5;
+            const currentScore = progress < 1 ? (targetScore * eased) : targetScore;
             scoreEl.textContent = formatBooksyScore(currentScore);
           }
 
@@ -503,8 +504,74 @@ document.addEventListener('DOMContentLoaded', () => {
     if (booksyCard) {
       const scoreEl = booksyCard.querySelector('[data-booksy-score]');
       if (scoreEl) {
-        scoreEl.textContent = formatBooksyScore(5);
+        scoreEl.textContent = formatBooksyScore(4.8);
       }
     }
   });
+
+  /* DiaText rotativo en "En Blessed buscamos [tiempo / técnica / cuidado]" */
+  const diaWrap = document.querySelector('.p7-dia-wrap');
+  if (diaWrap) {
+    const slot = diaWrap.querySelector('.p7-dia-slot');
+    const spacer = diaWrap.querySelector('.p7-dia-spacer');
+    const getWords = (lang) => {
+      const attr =
+        lang === 'en'
+          ? 'data-dia-words-en'
+          : lang === 'de'
+          ? 'data-dia-words-de'
+          : 'data-dia-words';
+      const raw = diaWrap.getAttribute(attr) || diaWrap.getAttribute('data-dia-words') || '';
+      return raw.split(',').map((s) => s.trim()).filter(Boolean);
+    };
+
+    let words = getWords(document.documentElement.lang || 'es');
+    let idx = 0;
+
+    const syncSpacer = () => {
+      if (!spacer || !words.length) return;
+      const longest = words.reduce((a, b) => (b.length > a.length ? b : a), words[0]);
+      spacer.textContent = longest;
+    };
+
+    const showWord = (text, animate) => {
+      if (!slot) return;
+      const prev = slot.querySelector('.p7-dia-word.is-active');
+      if (prev) {
+        prev.classList.remove('is-active', 'is-enter');
+        if (animate) {
+          prev.classList.add('is-exit');
+          window.setTimeout(() => prev.remove(), 280);
+        } else {
+          prev.remove();
+        }
+      }
+      const el = document.createElement('span');
+      el.className = 'p7-dia-word is-active' + (animate ? ' is-enter' : '');
+      const grad = document.createElement('span');
+      grad.className = 'p7-dia-grad';
+      grad.textContent = text;
+      el.appendChild(grad);
+      slot.appendChild(el);
+    };
+
+    syncSpacer();
+    if (words.length) showWord(words[0], false);
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion && words.length > 1) {
+      window.setInterval(() => {
+        idx = (idx + 1) % words.length;
+        showWord(words[idx], true);
+      }, 3000);
+    }
+
+    document.addEventListener('p7:langchange', (e) => {
+      const lang = e && e.detail ? e.detail.lang : document.documentElement.lang || 'es';
+      words = getWords(lang);
+      idx = 0;
+      syncSpacer();
+      if (words.length) showWord(words[0], true);
+    });
+  }
 });

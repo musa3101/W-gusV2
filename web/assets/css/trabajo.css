@@ -491,10 +491,21 @@
 }
 
 .showcase-head-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  text-align: center;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .showcase-head-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    text-align: left;
+    gap: 24px;
+  }
 }
 
 .showcase-header {
@@ -534,11 +545,12 @@
   text-wrap: pretty;
 }
 
-/* Escudo 3D libre a la derecha (sin fondo negro ni círculo contenedor) */
+/* Escudo 3D libre (centrado y más grande en móvil) */
 .showcase-emblem-wrap {
   position: relative;
-  width: 98px;
-  height: 98px;
+  width: 112px;
+  height: 112px;
+  margin-inline: auto;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -548,13 +560,11 @@
   box-shadow: none;
 }
 
-
-
 .coin-3d-pedestal {
   perspective: 900px;
   -webkit-perspective: 900px;
-  width: 96px;
-  height: 96px;
+  width: 110px;
+  height: 110px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -972,25 +982,154 @@
   }
 }
 
-/* Bloque de reseñas Booksy bajo "Cómo se trabaja en P7" + animación al scroll */
+/* Bloque de reseñas Booksy bajo "Cómo se trabaja en Blessed" */
 .showcase-booksy-block {
   width: 100%;
   max-width: 1140px;
   margin-inline: auto;
-  margin-top: clamp(28px, 4vw, 44px);
+  margin-top: clamp(56px, 9vw, 88px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .showcase-booksy-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: #0A0909;
+}
+
+/* Separador full-bleed justo en el borde inferior crema → negro */
+.trabajo-showcase {
+  position: relative;
+  border-bottom: 0;
+}
+
+.trabajo-showcase::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    #E30613 0%,
+    #E30613 25%,
+    #FFD100 25%,
+    #FFD100 75%,
+    #E30613 75%,
+    #E30613 100%
+  );
+  pointer-events: none;
+}
+
+/* Tarjeta rediseñada de Reseñas Booksy */
+.booksy-reviews-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 34px);
+}
+
+.booksy-card-top {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.booksy-brand-logo {
+  height: clamp(24px, 3.6vw, 31px);
+  width: auto;
+  object-fit: contain;
+  opacity: 0.92;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booksy-stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.booksy-star {
+  width: 20px;
+  height: 20px;
+  fill: #F5A623;
+  filter: drop-shadow(0 1px 3px rgba(245, 166, 35, 0.35));
+}
+
+.booksy-reviews-card.is-anim-ready .booksy-star {
+  opacity: 0;
+  transform: scale(0.45) translateY(4px);
+}
+
+.booksy-reviews-card.is-revealed .booksy-star {
+  animation: p7-star-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(140ms + var(--star-i, 0) * 140ms);
+}
+
+@keyframes p7-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.14) translateY(0);
+    filter: drop-shadow(0 0 6px rgba(245, 166, 35, 0.65));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 1px 3px rgba(245, 166, 35, 0.35));
+  }
+}
+
+.booksy-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid #E30613;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0A0909;
+  text-decoration: none;
+  transition: color 200ms ease, gap 200ms ease;
+}
+
+.booksy-editorial-link svg {
+  color: #E30613;
+  transition: transform 200ms ease;
+}
+
+.booksy-editorial-link:hover {
+  color: #E30613;
+  gap: 9px;
+}
+
+.booksy-editorial-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booksy-reviews-card.is-anim-ready .booksy-star {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .contacto-booksy-strip {
@@ -1176,6 +1315,14 @@
 /* --------------------------------------------------------------------------
    4. Botón Liquid Glass (base y --dark ya viven en sobre.css; aquí solo extras)
    -------------------------------------------------------------------------- */
+.exp-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(28px, 5vw, 44px);
+}
+
 #lista-precios.trabajo-v2-cta-wrap,
 .trabajo-v2-cta-wrap {
   display: flex;
@@ -1183,10 +1330,134 @@
   align-items: center;
   gap: 14px;
   width: 100%;
-  margin-top: clamp(20px, 3vw, 32px);
+  margin-top: clamp(44px, 7vw, 68px);
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+/* DiaText animado en "En Blessed buscamos [tiempo / técnica / cuidado]" */
+.showcase-dia-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.34em;
+  margin-top: clamp(12px, 3vw, 20px);
+  margin-bottom: clamp(10px, 2.5vw, 18px);
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.12rem, 4.4vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #2B2926;
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .showcase-dia-line {
+    justify-content: flex-start;
+  }
+}
+
+.p7-dia-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  min-width: 2ch;
+  vertical-align: bottom;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-style: italic;
+  font-weight: 700;
+  color: #0A0909;
+}
+
+.p7-dia-slot {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+}
+
+.p7-dia-word {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.p7-dia-word.is-enter {
+  animation: p7-dia-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.p7-dia-word.is-exit {
+  animation: p7-dia-out 260ms ease both;
+}
+
+.p7-dia-grad {
+  display: inline-block;
+  padding-bottom: 2px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, currentColor 50%, #2563EB 50%, #EA580C, #DB2777, #9333EA);
+  background-size: 250% 100%;
+  background-position: 0% 0%;
+}
+
+.p7-dia-word.is-enter .p7-dia-grad {
+  animation: p7-dia-sweep 800ms ease-in-out 100ms both;
+}
+
+.p7-dia-spacer {
+  visibility: hidden;
+  display: inline-block;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  padding-right: 0.6em;
+}
+
+@keyframes p7-dia-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes p7-dia-out {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes p7-dia-sweep {
+  from {
+    background-position: 100% 0%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p7-dia-word.is-enter,
+  .p7-dia-word.is-exit,
+  .p7-dia-word.is-enter .p7-dia-grad {
+    animation: none !important;
+  }
 }
 
 #precios-toggle-btn {

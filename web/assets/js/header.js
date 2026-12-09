@@ -202,6 +202,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* 6. Estado del menú móvil (< 1024px) */
   let isMobileOpen = false;
+  let flipTimer = null;
+  const closeXSvg = closeBtn ? closeBtn.querySelector('.p7-x') : null;
+
+  const replayXIcon = () => {
+    if (!closeXSvg) return;
+    closeXSvg.classList.remove('is-drawing');
+    void closeXSvg.getBoundingClientRect();
+    closeXSvg.classList.add('is-drawing');
+  };
+
+  const segmenter =
+    typeof Intl === 'object' && typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+      : null;
+
+  const toGraphemes = (str) => {
+    if (!segmenter) return Array.from(str);
+    const out = [];
+    for (const part of segmenter.segment(str)) out.push(part.segment);
+    return out;
+  };
+
+  const splitFlip = () => {
+    if (!drawer) return;
+    drawer.querySelectorAll('[data-flip]').forEach((el) => {
+      const raw = (el.textContent || '').trim();
+      if (!raw) return;
+      const parentLink = el.closest('a');
+      if (parentLink) parentLink.setAttribute('aria-label', raw);
+
+      const words = raw.split(/\s+/).filter(Boolean);
+      const pieces = [];
+      words.forEach((word) => {
+        toGraphemes(word).forEach((ch) => pieces.push(ch));
+      });
+      const total = pieces.length;
+      const center = Math.floor((total - 1) / 2);
+
+      el.textContent = '';
+      let idx = 0;
+      words.forEach((word, wIdx) => {
+        if (wIdx > 0) el.appendChild(document.createTextNode(' '));
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'p7-flip-word';
+        wordSpan.setAttribute('aria-hidden', 'true');
+        toGraphemes(word).forEach((ch) => {
+          const span = document.createElement('span');
+          span.className = 'p7-flip-piece';
+          span.style.setProperty('--i', String(Math.abs(center - idx)));
+          span.textContent = ch;
+          wordSpan.appendChild(span);
+          idx += 1;
+        });
+        el.appendChild(wordSpan);
+      });
+    });
+  };
+
+  splitFlip();
+  document.addEventListener('p7:langchange', () => {
+    window.requestAnimationFrame(splitFlip);
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('mouseenter', replayXIcon);
+    closeBtn.addEventListener('focus', replayXIcon);
+  }
 
   const setMobileState = (open) => {
     if (!drawer || !toggleBtn || isMobileOpen === open) return;
@@ -212,10 +279,23 @@ document.addEventListener('DOMContentLoaded', () => {
     lockBodyScroll(open);
     setDrawerThemeColor(open);
 
-    if (open && closeBtn) {
-      replayAlignIcon(closeBtn);
-      window.setTimeout(() => closeBtn.focus(), 120);
-    } else if (!open) {
+    if (flipTimer) {
+      window.clearTimeout(flipTimer);
+      flipTimer = null;
+    }
+
+    if (open) {
+      drawer.classList.remove('is-flipping');
+      replayXIcon();
+      flipTimer = window.setTimeout(() => {
+        if (isMobileOpen) drawer.classList.add('is-flipping');
+      }, 550);
+      if (closeBtn) {
+        window.setTimeout(() => closeBtn.focus(), 120);
+      }
+    } else {
+      drawer.classList.remove('is-flipping');
+      if (closeXSvg) closeXSvg.classList.remove('is-drawing');
       replayAlignIcon(toggleBtn);
       toggleBtn.focus();
     }

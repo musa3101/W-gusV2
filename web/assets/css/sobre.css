@@ -547,9 +547,9 @@
   height: 340px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 3px;
-  background-color: #141313;
-  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.8);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .tmc-media-veil {
@@ -758,20 +758,20 @@
 .tmc-circle-cta--brand {
   padding: 0;
   cursor: pointer;
-  color: #1A62D6;
+  color: #FFD100;
 }
 
 .tmc-circle-arrow--blue {
-  color: #1A62D6;
+  color: #FFD100;
   pointer-events: none;
 }
 
 .tmc-circle-cta--brand:hover .tmc-circle-arrow--blue {
-  color: #3B82F6;
+  color: #FFE46B;
 }
 
 .tmc-circle-cta--brand:focus-visible {
-  outline: 2px solid #1A62D6;
+  outline: 2px solid #FFD100;
   outline-offset: 4px;
 }
 

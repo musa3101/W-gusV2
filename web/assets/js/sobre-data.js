@@ -69,7 +69,7 @@ export const GALERIA_1 = [
 export const EQUIPO = [
   {
     id: 'barbero-01',
-    name: 'Gus',
+    name: 'Gustavo Quiñónez',
     fullName: 'Gustavo Coyo Quiñónez',
     role: 'Dueño y Barbero',
     instagram: 'https://www.instagram.com/gus_barbr04',
@@ -81,7 +81,7 @@ export const EQUIPO = [
         './assets/img/opt/blessed/gus-480w.avif 480w, ./assets/img/opt/blessed/gus-900w.avif 900w',
       srcsetWebp:
         './assets/img/opt/blessed/gus-480w.webp 480w, ./assets/img/opt/blessed/gus-900w.webp 900w',
-      alt: 'Retrato de Gus, dueño y barbero de Blessed Barber Studio',
+      alt: 'Retrato de Gustavo Quiñónez, dueño y barbero de Blessed Barber Studio',
     },
     isPlaceholder: false,
   },

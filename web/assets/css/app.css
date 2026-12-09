@@ -11,13 +11,17 @@
   width: 100%;
   background-color: #EAE4D7;
   color: #0A0909;
-  padding: clamp(44px, 6vw, 72px) var(--gutter, clamp(20px, 5vw, 80px));
+  padding: clamp(48px, 7vw, 80px) var(--gutter, clamp(20px, 5vw, 80px));
   overflow-x: clip;
+  scroll-margin-top: 84px;
 }
 
 .app-band-inner {
   max-width: 1120px;
   margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 24px);
 }
 
 .app-band-card {
@@ -26,8 +30,9 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
-  padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 48px);
+  gap: 28px;
+  min-height: clamp(240px, 36vw, 310px);
+  padding: clamp(34px, 5.5vw, 52px) clamp(24px, 4.5vw, 52px);
   background: #0A0909;
   color: #F2EFE9;
   border-radius: 18px;
@@ -42,9 +47,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 28px;
   flex: 1;
-  max-width: calc(100% - 120px);
+  max-width: calc(100% - 135px);
 }
 
 .app-band-visual {
@@ -53,7 +59,7 @@
   right: 0;
   transform: translateY(-50%);
   z-index: 1;
-  width: clamp(135px, 21vw, 235px);
+  width: clamp(158px, 30vw, 275px);
   pointer-events: none;
   user-select: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%),
@@ -90,11 +96,11 @@
 .app-band-title {
   margin: 0;
   font-family: var(--font-display, 'Fraunces', Georgia, serif);
-  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  font-size: clamp(1.6rem, 4.8vw, 2.35rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: #0A0909;
 }
 
 .app-band-text {
@@ -126,7 +132,7 @@
 
 .app-band-link-arrow {
   display: block;
-  width: 72%;
+  width: 100%;
   height: 12px;
   color: #E30613;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -218,37 +224,7 @@
 /* --------------------------------------------------------------------------
    2. MINI ENLACE DENTRO DE "RESERVA TU HORA." (#reserva) — Opción B
    -------------------------------------------------------------------------- */
-.reserva-proof--app {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.reserva-app-question {
-  font-family: var(--font-sans, 'Switzer', sans-serif);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: rgba(232, 229, 223, 0.78);
-}
-
-.reserva-app-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.9375rem;
-  color: var(--p7-colombia-yellow, #FCD116);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(252, 209, 22, 0.55);
-  text-underline-offset: 4px;
-  transition: color 200ms ease, text-decoration-color 200ms ease;
-}
-
-.reserva-app-link:hover {
-  color: #FFFFFF;
-  text-decoration-color: #FFFFFF;
-}
+/* (Estilos de .reserva-proof--app centralizados en contacto.css) */
 
 /* --------------------------------------------------------------------------
    3. PÁGINA DEDICADA app.html
