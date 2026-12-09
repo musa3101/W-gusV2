@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de precios · Blessed Barber Studio</title>
+  <meta name="description" content="Consulta las tarifas y servicios oficiales de Blessed Barber Studio en Palma de Mallorca.">
+  <meta name="theme-color" content="#0A0909">
+
+  <link rel="icon" type="image/x-icon" href="../assets/favicons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261124a">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261204c">
+  <link rel="stylesheet" href="../assets/css/header.css?v=20261209a">
+  <link rel="stylesheet" href="../assets/css/trabajo.css?v=20261209a">
+  <link rel="stylesheet" href="../assets/css/footer.css?v=20261208a">
+  <link rel="stylesheet" href="../assets/css/app.css?v=20261209a">
+
+  <style>
+    .precios-page-main {
+      background: #0A0909;
+      color: #F4EFE6;
+      min-height: calc(100vh - 140px);
+      padding: clamp(92px, 12vw, 128px) clamp(16px, 4vw, 32px) clamp(64px, 8vw, 96px);
+    }
+    .precios-page-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .precios-page-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: clamp(20px, 3vw, 28px);
+    }
+    .precios-page-head {
+      margin-bottom: clamp(24px, 4vw, 36px);
+    }
+    .precios-page-kicker {
+      display: inline-block;
+      font-family: var(--font-accent);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFD100;
+      margin-bottom: 10px;
+    }
+    .precios-page-title {
+      margin: 0;
+      font-family: var(--font-display, 'Fraunces', Georgia, serif);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.08;
+      color: #F4EFE6;
+    }
+    .precios-page-wrap .precios-drawer-inner {
+      padding: 0;
+    }
+  </style>
+</head>
+<body data-i18n-page="prices">
+  <a href="#main" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <header id="p7-header" class="p7-header p7-header--solid" role="banner">
+    <div class="p7-header-inner">
+      <a href="../index.html#inicio" class="p7-brand" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+        <span class="p7-brand-crest">
+          <img
+            src="../assets/img/opt/blessed/logo-blessed-256w.webp"
+            alt="Logo Blessed Barber Studio"
+            data-i18n-attr="alt:a11y.logoAlt"
+            width="36"
+            height="36"
+            decoding="async"
+          >
+        </span>
+        <span class="p7-brand-name">Blessed Barber Studio</span>
+      </a>
+
+      <button
+        type="button"
+        id="p7-menu-trigger"
+        class="p7-menu-btn"
+        aria-label="Abrir menú de navegación"
+        data-i18n-attr="aria-label:a11y.openMenu"
+        aria-expanded="false"
+        aria-controls="p7-drawer"
+      >
+        <span class="p7-burger" aria-hidden="true">
+          <span class="p7-burger-line"></span>
+          <span class="p7-burger-line"></span>
+          <span class="p7-burger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div id="p7-drawer-backdrop" class="p7-drawer-backdrop" hidden></div>
+  <div id="p7-drawer-layers" class="p7-drawer-layers" aria-hidden="true">
+    <div class="p7-drawer-layer p7-drawer-layer--1"></div>
+    <div class="p7-drawer-layer p7-drawer-layer--2"></div>
+    <div class="p7-drawer-layer p7-drawer-layer--3"></div>
+  </div>
+  <aside id="p7-drawer" class="p7-drawer" aria-hidden="true" aria-label="Menú principal" data-i18n-attr="aria-label:a11y.mainMenu" hidden>
+    <div class="p7-drawer-head">
+      <a href="../index.html#inicio" class="p7-brand p7-brand--drawer" data-drawer-close>
+        <span class="p7-brand-crest">
+          <img
+            src="../assets/img/opt/blessed/logo-blessed-256w.webp"
+            alt="Logo Blessed Barber Studio"
+            data-i18n-attr="alt:a11y.logoAlt"
+            width="32"
+            height="32"
+            decoding="async"
+          >
+        </span>
+        <span class="p7-brand-name">Blessed Barber Studio</span>
+      </a>
+      <button type="button" id="p7-menu-close" class="p7-sm-close" aria-label="Cerrar menú de navegación" data-i18n-attr="aria-label:a11y.closeMenu">
+        <svg class="p7-x" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" pathLength="1"/>
+          <path d="m6 6 12 12" pathLength="1"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="p7-drawer-nav" aria-label="Navegación móvil" data-i18n-attr="aria-label:a11y.navMobile">
+      <ul class="p7-drawer-list">
+        <li class="p7-drawer-item" style="--stagger: 0;">
+          <a href="../index.html#sobre-nosotros" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.about">Sobre nosotros</span>
+            <span class="p7-drawer-num" aria-hidden="true">1</span>
+          </a>
+          <a href="./equipo.html" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.team">Nuestro equipo</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 1;">
+          <a href="../index.html#nuestro-trabajo" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.work">Nuestro trabajo</span>
+            <span class="p7-drawer-num" aria-hidden="true">2</span>
+          </a>
+          <a href="./precios.html" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.prices">Lista de precios</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 2;">
+          <a href="../index.html#contacto" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.contact">Contacto</span>
+            <span class="p7-drawer-num" aria-hidden="true">3</span>
+          </a>
+          <a href="./reservar.html" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.book">Reservar cita</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 3;">
+          <a href="./app.html" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.app">Descarga nuestra app</span>
+            <span class="p7-drawer-num" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="p7-drawer-foot">
+      <nav class="p7-sm-langs" aria-label="Selector de idioma" data-i18n-attr="aria-label:a11y.langSelector">
+        <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-current="true" aria-label="Español">ES</button>
+        <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+        <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+      </nav>
+    </div>
+  </aside>
+
+  <main id="main" class="precios-page-main">
+    <div class="precios-page-wrap">
+      <div class="precios-page-topbar">
+        <a href="../index.html#nuestro-trabajo" class="app-back-link" data-nav-back>
+          <span aria-hidden="true">←</span>
+          <span data-i18n="nav.backFull">Volver atrás</span>
+        </a>
+      </div>
+
+      <header class="precios-page-head">
+        <span class="precios-page-kicker">Blessed Barber Studio · Palma</span>
+        <h1 class="precios-page-title" data-i18n="prices.sectionTitle">Nuestra lista de precios</h1>
+      </header>
+
+      <div class="precios-drawer-inner">
+        <div class="precios-poster">
+          <div class="precios-poster-rail" aria-hidden="true">
+            <span class="precios-poster-word" data-i18n="prices.rail">SERVICIOS</span>
+          </div>
+
+          <div class="precios-poster-body">
+            <header class="precios-poster-head">
+              <span class="precios-poster-brand">BLESSED</span>
+              <span class="precios-poster-meta">BARBER STUDIO · PALMA</span>
+            </header>
+
+            <div class="precios-group">
+              <h2 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.popularTitle">Servicios más populares</h2>
+              <ul class="precios-list">
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">01</span>
+                      <span class="precios-item-name" data-i18n="prices.s1.name">Corte de Pelo (Fade al 0 Moderno)</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s1.price">14 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s1.sub">35 min · Degradado super candela + corte a tijera.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">02</span>
+                      <span class="precios-item-name" data-i18n="prices.s2.name">Corte + Cejas</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s2.price">15 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s2.sub">40 min · Degradado bien afeitado + perfilado de cejas.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">03</span>
+                      <span class="precios-item-name" data-i18n="prices.s3.name">Corte + Barba</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s3.price">18 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s3.sub">50 min · El combo de siempre. Corte completo + arreglo de barba.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="precios-group">
+              <h3 class="precios-group-title" data-i18n="prices.otherTitle">Otros servicios</h3>
+              <ul class="precios-list">
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">04</span>
+                      <span class="precios-item-name" data-i18n="prices.s4.name">Corte + Barba + Cejas</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s4.price">20 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s4.sub">50 min · El pack completo.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">05</span>
+                      <span class="precios-item-name" data-i18n="prices.s5.name">Corte Niño</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s5.price">desde 12 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s5.sub">30 min · Para los pequeños. Hasta los 10 años.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">06</span>
+                      <span class="precios-item-name" data-i18n="prices.s6.name">Barba Moderna</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s6.price">8 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s6.sub">20 min · Degradado de barba con perfilado.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">07</span>
+                      <span class="precios-item-name" data-i18n="prices.s7.name">Cejas</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s7.price">3 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s7.sub">5 min · Perfilado y definición de cejas.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">08</span>
+                      <span class="precios-item-name" data-i18n="prices.s8.name">Mechas Rubias</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s8.price">30 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s8.sub">50 min · Mechas con acabado natural.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">09</span>
+                      <span class="precios-item-name" data-i18n="prices.s9.name">Mechas + Tinte</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s9.price">35 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s9.sub">1 h · Mechas estructuradas tirando al blanco.</p>
+                </li>
+                <li class="precios-item">
+                  <div class="precios-item-main">
+                    <div class="precios-item-title">
+                      <span class="precios-item-num" aria-hidden="true">10</span>
+                      <span class="precios-item-name" data-i18n="prices.s10.name">Decoloración + Corte</span>
+                    </div>
+                    <span class="precios-item-price" data-i18n="prices.s10.price">50 €</span>
+                  </div>
+                  <p class="precios-item-sub" data-i18n="prices.s10.sub">1 h · Decoloración completa + corte.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="precios-cta-bottom" style="display:flex;justify-content:center;padding-top:16px;">
+              <a href="./reservar.html" data-i18n="prices.bookQuestion" style="font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:clamp(1.25rem,2.5vw,1.6rem);font-weight:700;font-style:italic;color:#0A0909;text-decoration:underline;text-decoration-color:#C1091E;text-underline-offset:6px;text-decoration-thickness:2px;letter-spacing:-0.01em;">
+                ¿Reservamos una cita?
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="colombia-divider" aria-hidden="true"></div>
+
+  <footer id="p7-halftone-footer" class="hwf-root" data-wordmark="B.B.Studio" aria-label="Pie de página" data-i18n-attr="aria-label:a11y.footer">
+    <canvas id="p7-halftone-canvas" aria-hidden="true"></canvas>
+    <span class="hwf-sr">Blessed Barber Studio</span>
+    <div class="hwf-top">
+      <div class="hwf-brand">
+        <a href="../index.html#inicio" class="hwf-logo-link" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+          <img src="../assets/img/opt/blessed/logo-blessed-512w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="lazy" decoding="async">
+        </a>
+        <p class="hwf-slogan" data-i18n="footer.slogan">Pasión por el oficio. Respeto por el detalle en cada corte.</p>
+      </div>
+      <nav class="hwf-col" aria-label="Navegación" data-i18n-attr="aria-label:footer.navTitle">
+        <h3 data-i18n="footer.navTitle">Navegación</h3>
+        <ul>
+          <li><a href="../index.html#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="../index.html#sobre-nosotros" data-i18n="nav.about">Sobre nosotros</a></li>
+          <li><a href="../index.html#nuestro-trabajo" data-i18n="nav.work">Nuestro trabajo</a></li>
+          <li><a href="../index.html#contacto" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+      <nav class="hwf-col hwf-col--legal" aria-label="Legal" data-i18n-attr="aria-label:footer.legalTitle">
+        <h3 data-i18n="footer.legalTitle">Legal</h3>
+        <ul>
+          <li><a href="./aviso-legal.html" data-i18n="footer.legalNotice">Aviso legal</a></li>
+          <li><a href="./privacidad.html" data-i18n="footer.privacy">Privacidad</a></li>
+          <li><a href="./cookies.html" data-i18n="footer.cookies">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hwf-credits">
+      <span class="hwf-credit-text">by <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="hwf-credit-link"><strong>Mynext</strong></a></span>
+    </div>
+    <div class="hwf-rule">
+      <div class="hwf-rule-inner">
+        <button type="button" id="p7-back-to-top" class="hwf-up" data-i18n="footer.backToTop">Volver arriba ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/nav-memory.js?v=20261209a"></script>
+  <script src="../assets/js/i18n/es.js?v=20261209a"></script>
+  <script src="../assets/js/i18n/en.js?v=20261209a"></script>
+  <script src="../assets/js/i18n/de.js?v=20261209a"></script>
+  <script src="../assets/js/i18n/engine.js?v=20261209a"></script>
+  <script src="../assets/js/header.js?v=20261209a"></script>
+  <script src="../assets/js/footer.js?v=20261208a"></script>
+</body>
+</html>

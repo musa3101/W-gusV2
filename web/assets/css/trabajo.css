@@ -1035,24 +1035,59 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
-  padding: clamp(24px, 4vw, 34px);
+  padding: clamp(20px, 4vw, 34px);
+  overflow: hidden;
 }
 
 .booksy-card-top {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
+}
+
+.booksy-card-top .booksy-score-group {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .booksy-brand-logo {
-  height: clamp(24px, 3.6vw, 31px);
+  height: clamp(20px, 3.2vw, 30px);
   width: auto;
+  max-width: clamp(78px, 24vw, 118px);
   object-fit: contain;
   opacity: 0.92;
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+  .booksy-reviews-card {
+    padding: 20px 18px;
+  }
+  .booksy-card-top {
+    gap: 8px;
+  }
+  .booksy-card-top .booksy-score-group {
+    gap: 10px;
+  }
+  .booksy-card-top .booksy-score-num {
+    font-size: 2.05rem;
+  }
+  .booksy-card-top .booksy-star {
+    width: 16px;
+    height: 16px;
+  }
+  .booksy-card-top .booksy-platform {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+  .booksy-brand-logo {
+    height: 19px;
+    max-width: 78px;
+  }
 }
 
 .booksy-stars-row {
