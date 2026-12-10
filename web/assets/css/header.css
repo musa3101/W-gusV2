@@ -900,7 +900,9 @@
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-inline: calc(clamp(24px, 6vw, 38px) * -1);
+  padding-inline: clamp(24px, 6vw, 38px);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
   padding-bottom: 14px;
 }
 
@@ -1034,11 +1036,11 @@
   text-decoration: none;
   font-family: 'Cabinet Grotesk', var(--font-sans, 'Switzer', sans-serif);
   font-style: normal;
-  font-size: clamp(0.84rem, 3.2vw, 0.98rem);
-  font-weight: 700;
+  font-size: clamp(1.02rem, 4vw, 1.2rem);
+  font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.25;
-  color: rgba(242, 239, 233, 0.46);
+  color: rgba(242, 239, 233, 0.56);
   -webkit-tap-highlight-color: transparent;
   transition: color 220ms ease;
 }
@@ -1213,8 +1215,10 @@
 }
 
 .p7-ig-svg {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
+  shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 92, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {

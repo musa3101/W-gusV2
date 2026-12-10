@@ -1623,8 +1623,9 @@ dialog::backdrop {
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* Lightbox limpio sin marcos ni píldoras + X roja arriba derecha */
+/* Lightbox limpio sin marcos ni píldoras + X amarilla en círculo rojo fuera de la imagen */
 #lightbox-dialog {
+  position: relative;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -1655,9 +1656,9 @@ dialog::backdrop {
 }
 
 .lightbox-close {
-  position: fixed;
-  top: max(16px, env(safe-area-inset-top, 16px));
-  right: 16px;
+  position: absolute;
+  top: -50px;
+  right: 0;
   z-index: 10;
   display: inline-flex;
   align-items: center;
@@ -1665,13 +1666,10 @@ dialog::backdrop {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1.5px solid rgba(252, 209, 22, 0.82);
+  border: 1.5px solid #E30613;
   border-radius: 9999px;
-  background: rgba(10, 9, 9, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  color: #FCD116;
+  background: transparent;
+  color: #FFD100;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -1680,8 +1678,8 @@ dialog::backdrop {
 
 .lightbox-close:hover {
   transform: scale(1.08);
-  background: rgba(252, 209, 22, 0.14);
-  border-color: #FCD116;
+  background: rgba(227, 6, 19, 0.14);
+  border-color: #E30613;
 }
 
 .lightbox-close:active {
@@ -1689,7 +1687,7 @@ dialog::backdrop {
 }
 
 .lightbox-close:focus-visible {
-  outline: 2px solid #FCD116;
+  outline: 2px solid #FFD100;
   outline-offset: 3px;
 }
 

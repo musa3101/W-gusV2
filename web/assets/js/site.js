@@ -819,6 +819,8 @@
         lbCat.hidden = !cat;
       }
       if (!lightboxDialog.open) {
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
         window.P7ScrollLock?.lock();
         lightboxDialog.showModal();
       }
@@ -830,6 +832,8 @@
         lbVideo.hidden = true;
         lbVideo.removeAttribute('src');
       }
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
       window.P7ScrollLock?.unlock();
     });
 
