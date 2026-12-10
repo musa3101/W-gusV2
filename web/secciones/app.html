@@ -22,19 +22,16 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=sentient@400,500,400i,500i&display=swap">
-    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/site.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/header.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210c" />
+    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/header.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210o" />
     <link rel="stylesheet" href="../assets/css/sobre.css" />
-    <link rel="stylesheet" href="../assets/css/app.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/footer.css?v=20261210c" />
+    <link rel="stylesheet" href="../assets/css/cinta.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/app.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/footer.css?v=20261210o" />
   </head>
   <body class="app-page">
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -245,7 +242,6 @@
       <div class="container">
         <div class="app-shell">
           <header class="app-hero">
-            <span class="app-kicker" data-i18n="appPage.kicker">Sin visitar la App Store · 3 simples toques</span>
             <h1 class="app-h1" data-i18n="appPage.h1">Consigue nuestra aplicación en 3 simples toques</h1>
             <p class="app-lead" data-i18n="appPage.lead">
               Lleva Blessed Barber Studio en tu pantalla de inicio y reserva tus citas con Gustavo Quiñónez o Deiby Gómez en un segundo, sin buscar enlaces.
@@ -423,7 +419,11 @@
 
           <div class="app-steps-nav" aria-label="Navegación entre pasos" data-i18n-attr="aria-label:appPage.navAria">
             <button type="button" class="app-steps-arrow" id="app-step-prev" aria-label="Paso anterior" data-i18n-attr="aria-label:appPage.prevStep">←</button>
-            <span class="app-steps-counter" id="app-step-counter">1 / 3</span>
+            <span class="app-steps-counter" id="app-step-counter">
+              <span class="app-step-num-val" id="app-step-current">1</span>
+              <span class="app-step-sep" aria-hidden="true">/</span>
+              <span class="app-step-num-val">3</span>
+            </span>
             <button type="button" class="app-steps-arrow" id="app-step-next" aria-label="Paso siguiente" data-i18n-attr="aria-label:appPage.nextStep">→</button>
           </div>
 
@@ -434,7 +434,7 @@
               var android = document.getElementById('steps-android');
               var prevBtn = document.getElementById('app-step-prev');
               var nextBtn = document.getElementById('app-step-next');
-              var counter = document.getElementById('app-step-counter');
+              var currentStepEl = document.getElementById('app-step-current');
 
               function getActiveGrid() {
                 return ios && !ios.hidden ? ios : android;
@@ -442,11 +442,11 @@
 
               function updateNav() {
                 var grid = getActiveGrid();
-                if (!grid || !counter || !prevBtn || !nextBtn) return;
+                if (!grid || !currentStepEl || !prevBtn || !nextBtn) return;
                 var w = grid.clientWidth || 1;
                 var idx = Math.round(grid.scrollLeft / w);
                 idx = Math.max(0, Math.min(2, idx));
-                counter.textContent = (idx + 1) + ' / 3';
+                currentStepEl.textContent = String(idx + 1);
                 prevBtn.disabled = idx === 0;
                 nextBtn.disabled = idx === 2;
               }
@@ -493,34 +493,52 @@
               updateNav();
             })();
           </script>
+          <section id="p7-ribbon-section" class="p7-ribbon-section" aria-label="Sin visitar la App Store · 3 simples toques" style="width:100vw;margin-left:calc(50% - 50vw);margin-bottom:28px;">
+            <div class="p7-ribbon-viewport">
+              <div class="p7-ribbon-track">
+                <div class="p7-ribbon-group">
+                  <span class="p7-ribbon-item">SIN VISITAR LA APP STORE</span>
+                  <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
+                  <span class="p7-ribbon-item">3 SIMPLES TOQUES</span>
+                  <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
+                  <span class="p7-ribbon-item">EN TU MÓVIL PARA TU PRÓXIMA RESERVA</span>
+                  <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <div class="app-cta-banner">
-            <div class="app-cta-content">
-              <div class="app-cta-copy">
-                <h2 data-i18n="appPage.cta.title">¿Listo para instalarla ahora?</h2>
-                <p data-i18n="appPage.cta.desc">Abre la plataforma de reserva online desde tu móvil y añade nuestra aplicación en menos de un minuto.</p>
-              </div>
-              <a
-                href="https://blessedbarberpalma.setmore.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="app-cta-link"
-              >
-                <span class="app-cta-link-text" data-i18n="appBand.cta">Descarga la app</span>
-                <svg class="app-cta-link-arrow" viewBox="0 0 130 12" fill="none" aria-hidden="true" preserveAspectRatio="none">
-                  <line x1="0" y1="6" x2="123" y2="6" stroke="currentColor" stroke-width="1.6" />
-                  <polyline points="117,2 124,6 117,10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+            <div class="app-cta-copy">
+              <h2 data-i18n="appPage.cta.title">¿Listo para instalarla ahora?</h2>
+              <p data-i18n="appPage.cta.desc">Abre la plataforma de reserva online desde tu móvil y añade nuestra aplicación en menos de un minuto.</p>
             </div>
+          </div>
+
+          <div class="app-cta-showcase">
             <div class="app-cta-visual" aria-hidden="true">
               <img
                 src="../assets/img/opt/blessed/app-icono-dock.webp"
                 alt=""
+                width="710"
+                height="900"
                 loading="lazy"
                 decoding="async"
               />
             </div>
+
+            <a
+              href="https://blessedbarberpalma.setmore.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="app-cta-link app-cta-link--dark"
+            >
+              <span class="app-cta-link-text" data-i18n="appBand.cta">Descarga la app</span>
+              <svg class="app-cta-link-arrow" viewBox="0 0 130 12" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                <line x1="0" y1="6" x2="123" y2="6" stroke="currentColor" stroke-width="1.6" />
+                <polyline points="117,2 124,6 117,10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           </div>
 
           <figure class="app-preview-showcase">
@@ -536,53 +554,65 @@
                 <div class="galeria-marquee-group">
                   <figure class="galeria-card">
                     <picture>
-                      <source type="image/avif" srcset="../assets/img/opt/blessed/app-icono-inicio.avif" />
-                      <img src="../assets/img/opt/blessed/app-icono-inicio.webp" alt="Icono Blessed en la pantalla de inicio" loading="lazy" decoding="async" />
+                      <img src="../assets/img/opt/blessed/app-mockup-bienvenida.webp" alt="Pantalla de bienvenida de la app Blessed Barber Studio" loading="eager" decoding="async" />
                     </picture>
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-bienvenida.webp" alt="Pantalla de bienvenida de Blessed Barber Studio" loading="lazy" decoding="async" />
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-servicios.webp" alt="Pantalla principal de servicios y reservas" loading="lazy" decoding="async" />
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-menu.webp" alt="Menú lateral de navegación de la app" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="galeria-card">
                     <picture>
-                      <source type="image/avif" srcset="../assets/img/opt/blessed/app-icono-dock.avif" />
-                      <img src="../assets/img/opt/blessed/app-icono-dock.webp" alt="Icono Blessed en el Dock con notificación" loading="lazy" decoding="async" />
+                      <img src="../assets/img/opt/blessed/app-icono-cita-izq.webp" alt="Acceso directo Blessed Cita en el móvil" loading="eager" decoding="async" />
                     </picture>
                   </figure>
                   <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-icono-cita-izq.webp" alt="Icono Blessed Cita en el iPhone" loading="lazy" decoding="async" />
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-mockup-servicios.webp" alt="Carta de servicios y reserva en la app Blessed" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-icono-inicio.webp" alt="Icono de Blessed Barber Studio en la pantalla de inicio" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-mockup-menu.webp" alt="Menú de navegación de la app Blessed" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-icono-cita-der.webp" alt="Vista del icono Blessed Cita en pantalla" loading="eager" decoding="async" />
+                    </picture>
                   </figure>
                 </div>
                 <div class="galeria-marquee-group" aria-hidden="true">
                   <figure class="galeria-card">
                     <picture>
-                      <source type="image/avif" srcset="../assets/img/opt/blessed/app-icono-inicio.avif" />
-                      <img src="../assets/img/opt/blessed/app-icono-inicio.webp" alt="" loading="lazy" decoding="async" />
+                      <img src="../assets/img/opt/blessed/app-mockup-bienvenida.webp" alt="" loading="eager" decoding="async" />
                     </picture>
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-bienvenida.webp" alt="" loading="lazy" decoding="async" />
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-servicios.webp" alt="" loading="lazy" decoding="async" />
-                  </figure>
-                  <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-mockup-menu.webp" alt="" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="galeria-card">
                     <picture>
-                      <source type="image/avif" srcset="../assets/img/opt/blessed/app-icono-dock.avif" />
-                      <img src="../assets/img/opt/blessed/app-icono-dock.webp" alt="" loading="lazy" decoding="async" />
+                      <img src="../assets/img/opt/blessed/app-icono-cita-izq.webp" alt="" loading="eager" decoding="async" />
                     </picture>
                   </figure>
                   <figure class="galeria-card">
-                    <img src="../assets/img/opt/blessed/app-icono-cita-izq.webp" alt="" loading="lazy" decoding="async" />
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-mockup-servicios.webp" alt="" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-icono-inicio.webp" alt="" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-mockup-menu.webp" alt="" loading="eager" decoding="async" />
+                    </picture>
+                  </figure>
+                  <figure class="galeria-card">
+                    <picture>
+                      <img src="../assets/img/opt/blessed/app-icono-cita-der.webp" alt="" loading="eager" decoding="async" />
+                    </picture>
                   </figure>
                 </div>
               </div>
@@ -610,7 +640,7 @@
       <div class="hwf-top">
         <div class="hwf-brand">
           <a href="../index.html#inicio" class="hwf-logo-link" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
-            <img src="../assets/img/opt/blessed/logo-blessed-512w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="lazy" decoding="async" />
+            <img src="../assets/img/opt/blessed/logo-blessed-512w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="eager" decoding="async" />
           </a>
           <p class="hwf-slogan" data-i18n="footer.slogan">Pasión por el oficio. Respeto por el detalle en cada corte.</p>
         </div>
@@ -622,6 +652,8 @@
             <li><a href="../index.html#sobre-nosotros" data-i18n="nav.about">Sobre nosotros</a></li>
             <li><a href="../index.html#nuestro-trabajo" data-i18n="nav.work">Nuestro trabajo</a></li>
             <li><a href="../index.html#contacto" data-i18n="nav.contact">Contacto</a></li>
+            <li><a href="./reservar.html" data-i18n="footer.book">Reservar</a></li>
+            <li><a href="./app.html" class="hwf-app-link" data-i18n="footer.app">Blessed App</a></li>
           </ul>
         </nav>
 
@@ -673,13 +705,37 @@
       </defs>
     </svg>
 
-    <script defer src="../assets/js/i18n/es.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/en.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/de.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/engine.js?v=20261210c"></script>
-    <script defer src="../assets/js/nav-memory.js?v=20261210c"></script>
-    <script defer src="../assets/js/header.js?v=20261210c"></script>
-    <script defer src="../assets/js/footer.js?v=20261210c"></script>
-    <script defer src="../assets/js/site.js?v=20261210c"></script>
+    <script defer src="../assets/js/i18n/es.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/en.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/de.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/engine.js?v=20261210o"></script>
+    <script defer src="../assets/js/nav-memory.js?v=20261210o"></script>
+    <script defer src="../assets/js/cinta.js?v=20261210o"></script>
+    <script defer src="../assets/js/header.js?v=20261210o"></script>
+    <script defer src="../assets/js/footer.js?v=20261210o"></script>
+    <script defer src="../assets/js/site.js?v=20261210o"></script>
+    <script>
+      (() => {
+        const showcase = document.querySelector(".app-cta-showcase");
+        if (!showcase) return;
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || !("IntersectionObserver" in window)) {
+          showcase.classList.add("is-revealed");
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                showcase.classList.add("is-revealed");
+                obs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.42 }
+        );
+        obs.observe(showcase);
+      })();
+    </script>
   </body>
 </html>
