@@ -76,6 +76,14 @@
     0 10px 30px -10px rgba(0, 0, 0, 0.52);
 }
 
+/* Subpáginas: fondo negro puro sólido sin translucidez grisácea */
+[data-i18n-page]:not([data-i18n-page="home"]) .p7-header,
+[data-i18n-page]:not([data-i18n-page="home"]) .p7-header[data-scrolled="true"] {
+  background-color: #0A0909;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .p7-header-inner {
   width: 100%;
   max-width: 1320px;
@@ -795,7 +803,7 @@
   }
 
   .p7-drawer-num {
-    font-size: 0.95rem;
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
   }
 
   .p7-drawer-foot {
@@ -892,6 +900,8 @@
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 14px;
 }
 
 /* Botón Close × animado (port vanilla de Lucide Animated XIcon) */
@@ -1015,20 +1025,20 @@
   color: #FFFFFF;
 }
 
-/* Subsecciones (Sentient editorial + gris apagado + flip 3D) */
+/* Subsecciones (misma fuente que 1–4 + gris apagado + flip 3D) */
 .p7-drawer-sub {
   display: inline-flex;
   align-items: baseline;
   min-height: 36px;
   padding: 4px 0 4px 2px;
   text-decoration: none;
-  font-family: 'Sentient', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
-  font-weight: 400;
+  font-family: 'Cabinet Grotesk', var(--font-sans, 'Switzer', sans-serif);
+  font-style: normal;
+  font-size: clamp(0.84rem, 3.2vw, 0.98rem);
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.25;
-  color: rgba(242, 239, 233, 0.54);
+  color: rgba(242, 239, 233, 0.46);
   -webkit-tap-highlight-color: transparent;
   transition: color 220ms ease;
 }
@@ -1068,13 +1078,13 @@
 }
 
 .p7-drawer-num {
-  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.38rem, 5.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.08;
   letter-spacing: 0.04em;
-  color: var(--p7-hdr-red);
-  margin-top: 4px;
+  color: #E30613;
+  margin-top: 0;
   opacity: 0;
   transition: opacity 380ms ease 0ms;
 }
@@ -1200,6 +1210,11 @@
 .p7-sm-social-link:hover {
   transform: scale(1.08);
   opacity: 0.92;
+}
+
+.p7-ig-svg {
+  width: 32px;
+  height: 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {
