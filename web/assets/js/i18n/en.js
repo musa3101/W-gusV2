@@ -230,7 +230,7 @@
     'appBand.title': 'Download our app',
     'appBand.kicker': 'Mobile app · Blessed Studio',
     'appBand.text': 'Keep Blessed Barber Studio on your home screen and book your appointments in one tap, without searching for links.',
-    'appBand.cta': 'Download our app',
+    'appBand.cta': 'Get the app',
     'appPage.kicker': 'No App Store needed · 3 simple taps',
     'appPage.h1': 'Get our app in 3 simple taps',
     'appPage.lead': 'Keep Blessed Barber Studio on your home screen and book your appointments with Gustavo Quiñónez or Deiby Gómez in a second, with no links to search.',

@@ -127,6 +127,20 @@ svg {
 
 img {
   height: auto;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Mantener interacción normal en galerías */
+#sobre-nosotros img,
+#nuestro-trabajo img,
+[data-i18n-page="galeria"] img {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  -webkit-user-drag: auto;
 }
 
 button,

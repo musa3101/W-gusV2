@@ -28,12 +28,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Rubik+Bubbles&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=sentient@400,500,400i,500i&display=swap">
-    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210a" />
-    <link rel="stylesheet" href="../assets/css/site.css?v=20261210a" />
-    <link rel="stylesheet" href="../assets/css/header.css?v=20261210a" />
-    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210a" />
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210b" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=20261210b" />
+    <link rel="stylesheet" href="../assets/css/header.css?v=20261210b" />
+    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210b" />
     <link rel="stylesheet" href="../assets/css/trabajo.css">
-  <link rel="stylesheet" href="../assets/css/footer.css?v=20261210a" />
+  <link rel="stylesheet" href="../assets/css/footer.css?v=20261210b" />
     <style>
       .equipo-main { padding-top: calc(var(--p7-hdr-height, 64px) + 32px); }
     </style>
@@ -79,7 +79,7 @@
     }
     .precios-page-sheet .precios-poster-word {
       writing-mode: vertical-rl;
-      transform: translateX(26%) scaleY(1.12);
+      transform: translateX(24%) scaleY(1.22);
       font-family: "Rubik Bubbles", system-ui, sans-serif;
       font-weight: 400;
       font-size: clamp(2.8rem, 8.5vw, 4.8rem);
@@ -87,9 +87,20 @@
       line-height: 0.85;
       color: #0A0909;
       -webkit-text-fill-color: #0A0909;
-      -webkit-text-stroke: 2.5px #E30613;
+      -webkit-text-stroke: 3.4px #E30613;
       paint-order: stroke fill;
       filter: drop-shadow(0 2px 6px rgba(10, 9, 9, 0.14));
+    }
+    .precios-page-sheet .precios-item-sub {
+      font-family: 'Sentient', var(--font-display, Georgia, serif);
+      font-size: 0.9rem;
+      color: #3D3B36;
+    }
+    .precios-page-sheet .precios-item-price {
+      font-family: var(--font-display, 'Fraunces', Georgia, serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
     }
     .precios-page-cta {
       margin-top: clamp(32px, 5vw, 48px);
@@ -272,7 +283,7 @@
           aria-label="Instagram de Blessed Barber Studio"
           data-i18n-attr="aria-label:a11y.instagram"
         >
-          <svg class="p7-ig-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg class="p7-ig-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="p7-ig-grad" x1="15%" y1="100%" x2="85%" y2="0%">
                 <stop offset="0%" stop-color="#FFB800"/>
@@ -351,7 +362,7 @@
                         <span class="precios-item-num" aria-hidden="true">01</span>
                         <span class="precios-item-name" data-i18n="prices.s1.name">Corte de Pelo (Fade al 0 Moderno)</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s1.price">14 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s1.price">14€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s1.sub">35 min · Degradado super candela + corte a tijera.</p>
                   </li>
@@ -361,7 +372,7 @@
                         <span class="precios-item-num" aria-hidden="true">02</span>
                         <span class="precios-item-name" data-i18n="prices.s2.name">Corte + Cejas</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s2.price">15 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s2.price">15€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s2.sub">40 min · Degradado bien afeitado + perfilado de cejas.</p>
                   </li>
@@ -371,7 +382,7 @@
                         <span class="precios-item-num" aria-hidden="true">03</span>
                         <span class="precios-item-name" data-i18n="prices.s3.name">Corte + Barba</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s3.price">18 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s3.price">18€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s3.sub">50 min · El combo de siempre. Corte completo + arreglo de barba.</p>
                   </li>
@@ -387,7 +398,7 @@
                         <span class="precios-item-num" aria-hidden="true">04</span>
                         <span class="precios-item-name" data-i18n="prices.s4.name">Corte + Barba + Cejas</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s4.price">20 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s4.price">20€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s4.sub">50 min · El pack completo.</p>
                   </li>
@@ -397,7 +408,7 @@
                         <span class="precios-item-num" aria-hidden="true">05</span>
                         <span class="precios-item-name" data-i18n="prices.s5.name">Corte Niño</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s5.price">desde 12 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s5.price">desde 12€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s5.sub">30 min · Para los pequeños. Hasta los 10 años.</p>
                   </li>
@@ -407,7 +418,7 @@
                         <span class="precios-item-num" aria-hidden="true">06</span>
                         <span class="precios-item-name" data-i18n="prices.s6.name">Barba Moderna</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s6.price">8 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s6.price">8€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s6.sub">20 min · Degradado de barba con perfilado.</p>
                   </li>
@@ -417,7 +428,7 @@
                         <span class="precios-item-num" aria-hidden="true">07</span>
                         <span class="precios-item-name" data-i18n="prices.s7.name">Cejas</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s7.price">3 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s7.price">3€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s7.sub">5 min · Perfilado y definición de cejas.</p>
                   </li>
@@ -427,7 +438,7 @@
                         <span class="precios-item-num" aria-hidden="true">08</span>
                         <span class="precios-item-name" data-i18n="prices.s8.name">Mechas Rubias</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s8.price">30 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s8.price">30€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s8.sub">50 min · Mechas con acabado natural.</p>
                   </li>
@@ -437,7 +448,7 @@
                         <span class="precios-item-num" aria-hidden="true">09</span>
                         <span class="precios-item-name" data-i18n="prices.s9.name">Mechas + Tinte</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s9.price">35 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s9.price">35€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s9.sub">1 h · Mechas estructuradas tirando al blanco.</p>
                   </li>
@@ -447,7 +458,7 @@
                         <span class="precios-item-num" aria-hidden="true">10</span>
                         <span class="precios-item-name" data-i18n="prices.s10.name">Decoloración + Corte</span>
                       </div>
-                      <span class="precios-item-price" data-i18n="prices.s10.price">50 €</span>
+                      <span class="precios-item-price" data-i18n="prices.s10.price">50€</span>
                     </div>
                     <p class="precios-item-sub" data-i18n="prices.s10.sub">1 h · Decoloración completa + corte.</p>
                   </li>
@@ -552,14 +563,14 @@
       </defs>
     </svg>
 
-    <script defer src="../assets/js/i18n/es.js?v=20261210a"></script>
-    <script defer src="../assets/js/i18n/en.js?v=20261210a"></script>
-    <script defer src="../assets/js/i18n/de.js?v=20261210a"></script>
-    <script defer src="../assets/js/i18n/engine.js?v=20261210a"></script>
-    <script defer src="../assets/js/equipo.js?v=20261210a"></script>
-    <script defer src="../assets/js/nav-memory.js?v=20261210a"></script>
-    <script defer src="../assets/js/header.js?v=20261210a"></script>
-    <script defer src="../assets/js/footer.js?v=20261210a"></script>
-    <script defer src="../assets/js/site.js?v=20261210a"></script>
+    <script defer src="../assets/js/i18n/es.js?v=20261210b"></script>
+    <script defer src="../assets/js/i18n/en.js?v=20261210b"></script>
+    <script defer src="../assets/js/i18n/de.js?v=20261210b"></script>
+    <script defer src="../assets/js/i18n/engine.js?v=20261210b"></script>
+    <script defer src="../assets/js/equipo.js?v=20261210b"></script>
+    <script defer src="../assets/js/nav-memory.js?v=20261210b"></script>
+    <script defer src="../assets/js/header.js?v=20261210b"></script>
+    <script defer src="../assets/js/footer.js?v=20261210b"></script>
+    <script defer src="../assets/js/site.js?v=20261210b"></script>
   </body>
 </html>
