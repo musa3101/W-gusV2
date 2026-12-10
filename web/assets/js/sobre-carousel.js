@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     touchActive = true;
     touchDirectionLocked = false;
     isHorizontalDrag = false;
+    marquee.dataset.wasDragged = '0';
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
     lastX = startX;
@@ -152,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (isHorizontalDrag) {
       e.preventDefault();
+      marquee.dataset.wasDragged = '1';
       pausedByUser = true;
       const now = performance.now();
       const dx = tx - lastX;
@@ -173,10 +175,61 @@ document.addEventListener('DOMContentLoaded', () => {
     resumeTimer = window.setTimeout(() => {
       pausedByUser = false;
     }, 900);
+    window.setTimeout(() => {
+      marquee.dataset.wasDragged = '0';
+    }, 80);
   };
 
   marquee.addEventListener('touchend', endTouch, { passive: true });
   marquee.addEventListener('touchcancel', endTouch, { passive: true });
+
+  /* Clips tipo Reel en bucle silencioso: solo activos cuando el usuario pasa por Sobre nosotros */
+  const reelVideos = Array.from(marquee.querySelectorAll('.galeria-card-video'));
+  if (reelVideos.length) {
+    let isSectionInView = false;
+
+    const syncReelsPlayback = (shouldPlay) => {
+      reelVideos.forEach((video) => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+
+        if (shouldPlay && !document.hidden) {
+          if (video.paused) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const reelObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isSectionInView = entry.isIntersecting;
+            syncReelsPlayback(isSectionInView);
+          });
+        },
+        { threshold: 0.05, rootMargin: '260px 0px' }
+      );
+      reelObserver.observe(marquee);
+    } else {
+      isSectionInView = true;
+      syncReelsPlayback(true);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      syncReelsPlayback(isSectionInView);
+    });
+  }
 
   /* Bucle 60fps: inercia al soltar + autoplay continuo */
   let lastFrame = performance.now();

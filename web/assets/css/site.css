@@ -1623,6 +1623,14 @@ dialog::backdrop {
   -webkit-backdrop-filter: blur(8px);
 }
 
+/* Bloqueo de scroll cuando cualquier lightbox nativo está abierto */
+html:has(#lightbox-dialog[open]),
+html:has(#trabajo-dialog[open]),
+html:has(#gal-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 /* Lightbox limpio sin marcos ni píldoras + X amarilla en círculo rojo fuera de la imagen */
 #lightbox-dialog {
   position: relative;
@@ -1630,7 +1638,9 @@ dialog::backdrop {
   background: transparent;
   box-shadow: none;
   max-width: 94vw;
-  max-height: 88dvh;
+  max-height: 86dvh;
+  margin: auto;
+  padding: 58px 0 12px;
   overflow: visible;
 }
 
@@ -1645,9 +1655,9 @@ dialog::backdrop {
   width: auto;
   height: auto;
   max-width: 92vw;
-  max-height: 80dvh;
+  max-height: 72dvh;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
 
@@ -1657,18 +1667,18 @@ dialog::backdrop {
 
 .lightbox-close {
   position: absolute;
-  top: -50px;
+  top: 4px;
   right: 0;
   z-index: 10;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 1.5px solid #E30613;
   border-radius: 9999px;
-  background: transparent;
+  background: rgba(10, 10, 12, 0.72);
   color: #FFD100;
   cursor: pointer;
   outline: none;
@@ -1678,7 +1688,7 @@ dialog::backdrop {
 
 .lightbox-close:hover {
   transform: scale(1.08);
-  background: rgba(227, 6, 19, 0.14);
+  background: rgba(227, 6, 19, 0.16);
   border-color: #E30613;
 }
 
@@ -1686,9 +1696,10 @@ dialog::backdrop {
   transform: scale(0.92);
 }
 
+.lightbox-close:focus,
 .lightbox-close:focus-visible {
-  outline: 2px solid #FFD100;
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: none;
 }
 
 .dialog-head {

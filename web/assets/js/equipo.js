@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const pad = (num) => (num < 10 ? '0' + num : String(num));
   let current = 0;
   let timer = null;
-  const INTERVAL_MS = 6500;
+  let userEngaged = false;
+  const INTERVAL_MS = 7000;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const updateCount = (index) => {
@@ -53,23 +54,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const pauseForUser = () => {
+    userEngaged = true;
+    stopAuto();
+  };
+
   const startAuto = () => {
     stopAuto();
-    if (reducedMotion) return;
-    timer = window.setInterval(() => showSlide(current + 1), INTERVAL_MS);
+    if (reducedMotion || userEngaged || window.scrollY > 40) return;
+    timer = window.setInterval(() => {
+      if (userEngaged || window.scrollY > 40 || document.hidden) {
+        stopAuto();
+        return;
+      }
+      showSlide(current + 1);
+    }, INTERVAL_MS);
   };
 
   prevBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       showSlide(current - 1);
-      startAuto();
+      pauseForUser();
     });
   });
 
   nextBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       showSlide(current + 1);
-      startAuto();
+      pauseForUser();
     });
   });
 
@@ -78,16 +90,33 @@ document.addEventListener('DOMContentLoaded', () => {
       const idx = Number(dot.dataset.tmcGoto);
       if (!Number.isNaN(idx)) {
         showSlide(idx);
-        startAuto();
+        pauseForUser();
       }
     });
   });
 
+  // Si el usuario hace scroll hacia abajo para leer la bio o especialidades, pausar autoplay
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (window.scrollY > 40) {
+        stopAuto();
+      } else if (!userEngaged && !timer) {
+        startAuto();
+      }
+    },
+    { passive: true }
+  );
+
   // Pausa al interactuar con ratón o foco
   carousel.addEventListener('mouseenter', stopAuto);
-  carousel.addEventListener('mouseleave', startAuto);
+  carousel.addEventListener('mouseleave', () => {
+    if (!userEngaged && window.scrollY <= 40) startAuto();
+  });
   carousel.addEventListener('focusin', stopAuto);
-  carousel.addEventListener('focusout', startAuto);
+  carousel.addEventListener('focusout', () => {
+    if (!userEngaged && window.scrollY <= 40) startAuto();
+  });
 
   // Soporte táctil swipe horizontal
   let startX = 0;
@@ -111,11 +140,51 @@ document.addEventListener('DOMContentLoaded', () => {
       const dy = t.clientY - startY;
       if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         showSlide(dx < 0 ? current + 1 : current - 1);
+        pauseForUser();
+      } else if (!userEngaged && window.scrollY <= 40) {
+        startAuto();
       }
-      startAuto();
     },
     { passive: true }
   );
 
   startAuto();
+
+  // LayeredText isométrico en especialidades de Deiby (hover en PC, tap + pulso automático en móvil)
+  const layeredEl = document.getElementById('deiby-layered-text');
+  if (layeredEl) {
+    let isHoveringLayered = false;
+
+    const toggleLayered = (force) => {
+      if (typeof force === 'boolean') {
+        layeredEl.classList.toggle('is-shifted', force);
+      } else {
+        layeredEl.classList.toggle('is-shifted');
+      }
+    };
+
+    layeredEl.addEventListener('mouseenter', () => {
+      isHoveringLayered = true;
+      pauseForUser();
+      toggleLayered(true);
+    });
+
+    layeredEl.addEventListener('mouseleave', () => {
+      isHoveringLayered = false;
+      toggleLayered(false);
+    });
+
+    layeredEl.addEventListener('click', () => {
+      pauseForUser();
+      toggleLayered();
+    });
+
+    if (!reducedMotion) {
+      window.setInterval(() => {
+        if (!isHoveringLayered && current === 1) {
+          toggleLayered();
+        }
+      }, 2600);
+    }
+  }
 });

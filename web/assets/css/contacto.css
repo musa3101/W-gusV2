@@ -156,6 +156,17 @@
     padding-bottom: 0;
     border-bottom: 0;
   }
+
+  .dir-item:last-child {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid rgba(10, 9, 9, 0.11);
+  }
+
+  .dir-item:last-child .dir-value {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
 
 @media (max-width: 639px) {

@@ -795,8 +795,11 @@
         lbVideo.controls = false;
         lbVideo.removeAttribute('controls');
         lbVideo.muted = true;
+        lbVideo.defaultMuted = true;
         lbVideo.loop = true;
         lbVideo.playsInline = true;
+        lbVideo.setAttribute('playsinline', '');
+        lbVideo.setAttribute('webkit-playsinline', '');
         lbVideo.poster = poster;
         lbVideo.src = src;
         lbVideo.hidden = false;

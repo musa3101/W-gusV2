@@ -22,17 +22,13 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=sentient@400,500,400i,500i&display=swap">
-    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/site.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/header.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210c" />
-    <link rel="stylesheet" href="../assets/css/footer.css?v=20261210c" />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/header.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261210o" />
+    <link rel="stylesheet" href="../assets/css/footer.css?v=20261210o" />
     <style>
       .equipo-main { padding-top: calc(var(--p7-hdr-height, 64px) + 32px); }
       .tmc-z-wrap {
@@ -267,10 +263,6 @@
           <header class="equipo-header">
             <span class="equipo-kicker">Palma de Mallorca</span>
             <h1 class="equipo-h1" data-i18n="team.title">Nuestro equipo</h1>
-            <p class="equipo-intro" data-i18n="team.intro">
-              Dos barberos, atención individual con cita previa y cada uno con su
-              propio oficio. Desliza para conocernos.
-            </p>
           </header>
 
           <section
@@ -301,7 +293,7 @@
                     <picture>
                       <source type="image/avif" srcset="../assets/img/opt/blessed/gus-480w.avif 480w, ../assets/img/opt/blessed/gus-900w.avif 900w" sizes="(max-width: 639px) 240px, (max-width: 1023px) 280px, 360px" />
                       <source type="image/webp" srcset="../assets/img/opt/blessed/gus-480w.webp 480w, ../assets/img/opt/blessed/gus-900w.webp 900w" sizes="(max-width: 639px) 240px, (max-width: 1023px) 280px, 360px" />
-                      <img src="../assets/img/opt/blessed/gus-900w.webp" alt="Retrato de Gustavo Quiñónez, dueño y barbero de Blessed Barber Studio" data-i18n-attr="alt:team.b1.alt" width="900" height="1125" decoding="async" class="tmc-img" style="object-position: 30% center; transform: translateX(10%) scale(1.12); transform-origin: center 55%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%);" />
+                      <img src="../assets/img/opt/blessed/gus-900w.webp" alt="Retrato de Gustavo Quiñónez, barbero de Blessed Barber Studio" data-i18n-attr="alt:team.b1.alt" width="900" height="1125" decoding="async" class="tmc-img" style="object-position: 30% center; transform: translateX(10%) scale(1.12); transform-origin: center 55%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%);" />
                     </picture>
                   </div>
                   <div class="tmc-info">
@@ -369,9 +361,8 @@
                   <div class="tmc-media">
                     <div class="tmc-media-veil" aria-hidden="true"></div>
                     <picture>
-                      <source type="image/avif" srcset="../assets/img/opt/blessed/deiby-480w.avif 480w, ../assets/img/opt/blessed/deiby-900w.avif 900w" sizes="(max-width: 639px) 240px, (max-width: 1023px) 280px, 360px" />
-                      <source type="image/webp" srcset="../assets/img/opt/blessed/deiby-480w.webp 480w, ../assets/img/opt/blessed/deiby-900w.webp 900w" sizes="(max-width: 639px) 240px, (max-width: 1023px) 280px, 360px" />
-                      <img src="../assets/img/opt/blessed/deiby-900w.webp" alt="Retrato de Deiby Gómez, barbero en Blessed Barber Studio" data-i18n-attr="alt:team.b2.alt" width="900" height="1125" loading="lazy" decoding="async" class="tmc-img" />
+                      <source type="image/webp" srcset="../assets/img/opt/blessed/deiby-480w.webp?v=20261210o 480w, ../assets/img/opt/blessed/deiby-900w.webp?v=20261210o 900w" sizes="(max-width: 639px) 280px, (max-width: 1023px) 280px, 360px" />
+                      <img src="../assets/img/opt/blessed/deiby-900w.webp?v=20261210o" alt="Retrato de Deiby Gómez, barbero en Blessed Barber Studio" data-i18n-attr="alt:team.b2.alt" width="900" height="1332" loading="lazy" decoding="async" class="tmc-img" style="object-position: center 12%; transform-origin: center 35%; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);" />
                     </picture>
                   </div>
                   <div class="tmc-info">
@@ -423,11 +414,54 @@
                           </svg>
                         </a>
                       </div>
-                      <p class="tmc-bio" data-i18n="team.b2.bio">
-                        Especialista en degradados limpios, cortes modernos y acabados de precisión
-                        con precisión. Cada sesión se adapta a tu estilo y a la caída natural
-                        del cabello.
-                      </p>
+                      <div class="tmc-bio-group">
+                        <p class="tmc-bio" data-i18n="team.b2.bio">
+                          Especializado en cortes masculinos clásicos y modernos, degradados y diseños personalizados. También trabaja la colorimetría y diferentes técnicas de tijera.
+                        </p>
+                        <p class="tmc-bio" data-i18n="team.b2.bio2">
+                          Le gusta escuchar las ideas de cada cliente y aconsejarle sobre el estilo que mejor se adapta a sus facciones y preferencias.
+                        </p>
+                      </div>
+
+                      <div class="tmc-specialties">
+                        <h3 class="tmc-specialties-title" data-i18n="team.b2.specTitle">Especialidades de Deiby</h3>
+                        <div class="tmc-layered-text" id="deiby-layered-text" role="group" aria-label="Especialidades de Deiby Gómez">
+                          <ul class="tmc-layered-list">
+                            <li class="tmc-layered-row tmc-layered-row--even" style="--lt-i: 0; --lt-center-delta: -3.5;">
+                              <p>&nbsp;</p>
+                              <p><span class="tmc-lt-num">1.</span><span data-i18n="team.b2.lt1">CORTES</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--odd" style="--lt-i: 1; --lt-center-delta: -2.5;">
+                              <p><span class="tmc-lt-num">1.</span><span data-i18n="team.b2.lt1">CORTES</span></p>
+                              <p><span class="tmc-lt-num">2.</span><span data-i18n="team.b2.lt2">FADES</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--even" style="--lt-i: 2; --lt-center-delta: -1.5;">
+                              <p><span class="tmc-lt-num">2.</span><span data-i18n="team.b2.lt2">FADES</span></p>
+                              <p><span class="tmc-lt-num">3.</span><span data-i18n="team.b2.lt3">DISEÑOS 2D</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--odd" style="--lt-i: 3; --lt-center-delta: -0.5;">
+                              <p><span class="tmc-lt-num">3.</span><span data-i18n="team.b2.lt3">DISEÑOS 2D</span></p>
+                              <p><span class="tmc-lt-num">4.</span><span data-i18n="team.b2.lt4">TIJERA</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--even" style="--lt-i: 4; --lt-center-delta: 0.5;">
+                              <p><span class="tmc-lt-num">4.</span><span data-i18n="team.b2.lt4">TIJERA</span></p>
+                              <p><span class="tmc-lt-num">5.</span><span data-i18n="team.b2.lt5">ASESORÍA</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--odd" style="--lt-i: 5; --lt-center-delta: 1.5;">
+                              <p><span class="tmc-lt-num">5.</span><span data-i18n="team.b2.lt5">ASESORÍA</span></p>
+                              <p><span class="tmc-lt-num">6.</span><span data-i18n="team.b2.lt6">PERMANENTES</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--even" style="--lt-i: 6; --lt-center-delta: 2.5;">
+                              <p><span class="tmc-lt-num">6.</span><span data-i18n="team.b2.lt6">PERMANENTES</span></p>
+                              <p><span class="tmc-lt-num">7.</span><span data-i18n="team.b2.lt7">STYLING</span></p>
+                            </li>
+                            <li class="tmc-layered-row tmc-layered-row--odd" style="--lt-i: 7; --lt-center-delta: 3.5;">
+                              <p><span class="tmc-lt-num">7.</span><span data-i18n="team.b2.lt7">STYLING</span></p>
+                              <p>&nbsp;</p>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -485,6 +519,8 @@
             <li><a href="../index.html#sobre-nosotros" data-i18n="nav.about">Sobre nosotros</a></li>
             <li><a href="../index.html#nuestro-trabajo" data-i18n="nav.work">Nuestro trabajo</a></li>
             <li><a href="../index.html#contacto" data-i18n="nav.contact">Contacto</a></li>
+            <li><a href="./reservar.html" data-i18n="footer.book">Reservar</a></li>
+            <li><a href="./app.html" class="hwf-app-link" data-i18n="footer.app">Blessed App</a></li>
           </ul>
         </nav>
 
@@ -536,14 +572,14 @@
       </defs>
     </svg>
 
-    <script defer src="../assets/js/i18n/es.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/en.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/de.js?v=20261210c"></script>
-    <script defer src="../assets/js/i18n/engine.js?v=20261210c"></script>
-    <script defer src="../assets/js/equipo.js?v=20261210c"></script>
-    <script defer src="../assets/js/nav-memory.js?v=20261210c"></script>
-    <script defer src="../assets/js/header.js?v=20261210c"></script>
-    <script defer src="../assets/js/footer.js?v=20261210c"></script>
-    <script defer src="../assets/js/site.js?v=20261210c"></script>
+    <script defer src="../assets/js/i18n/es.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/en.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/de.js?v=20261210o"></script>
+    <script defer src="../assets/js/i18n/engine.js?v=20261210o"></script>
+    <script defer src="../assets/js/equipo.js?v=20261210o"></script>
+    <script defer src="../assets/js/nav-memory.js?v=20261210o"></script>
+    <script defer src="../assets/js/header.js?v=20261210o"></script>
+    <script defer src="../assets/js/footer.js?v=20261210o"></script>
+    <script defer src="../assets/js/site.js?v=20261210o"></script>
   </body>
 </html>

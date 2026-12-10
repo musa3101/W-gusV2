@@ -70,15 +70,15 @@
 
 .hwf-slogan {
   margin: 0;
-  max-width: 32ch;
-  font-family: var(--font-display, 'Fraunces', Georgia, serif);
-  font-size: 1.02rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  max-width: 34ch;
+  font-family: 'Sentient', var(--font-serif, Georgia, serif);
+  font-size: 0.92rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
   text-transform: none;
-  color: rgba(232, 229, 223, 0.9);
+  color: #FFFFFF;
 }
 
 .hwf-logo-link {
@@ -95,7 +95,7 @@
 }
 
 .hwf-logo-img {
-  width: clamp(118px, 11vw, 148px);
+  width: clamp(134px, 12.5vw, 168px);
   height: auto;
   display: block;
   object-fit: contain;
@@ -330,14 +330,14 @@
 
 @media (min-width: 680px) and (max-width: 1023px) {
   .hwf-root {
-    height: 540px;
+    height: 585px;
   }
 }
 
 /* Escritorio (>= 1024px): Más respiro vertical entre columnas, créditos, línea y wordmark */
 @media (min-width: 1024px) {
   .hwf-root {
-    height: clamp(610px, 72svh, 700px);
+    height: clamp(690px, 78svh, 770px);
   }
 
   .hwf-top {

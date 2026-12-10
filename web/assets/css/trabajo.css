@@ -1956,35 +1956,40 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 78px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
   padding-inline: 16px;
   gap: 16px;
 }
 
 @media (min-width: 768px) {
   .trabajo-dialog-stage {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 58px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
     padding-inline: 72px;
+  }
+
+  .trabajo-dialog-img,
+  .trabajo-dialog-video {
+    max-width: min(calc(100vw - 160px), 960px);
   }
 }
 
 .trabajo-dialog-close {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 14px);
-  right: 14px;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
   z-index: 20;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   padding: 0;
-  border: 1.5px solid rgba(252, 209, 22, 0.82);
+  border: 1.5px solid #E30613;
   border-radius: 9999px;
-  background: rgba(10, 9, 9, 0.56);
+  background: rgba(10, 10, 12, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  color: #FCD116;
+  color: #FFD100;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1996,8 +2001,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .trabajo-dialog-close:hover {
-    background: rgba(252, 209, 22, 0.14);
-    border-color: #FCD116;
+    background: rgba(227, 6, 19, 0.16);
+    border-color: #E30613;
     transform: scale(1.08);
   }
 }
@@ -2006,9 +2011,10 @@
   transform: scale(0.92);
 }
 
+.trabajo-dialog-close:focus,
 .trabajo-dialog-close:focus-visible {
-  outline: 2px solid #FCD116;
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: none;
 }
 
 .trabajo-dialog-nav {
