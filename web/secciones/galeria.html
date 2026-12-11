@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Galería · Blessed Barber Studio</title>
   <meta name="description" content="Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca." />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#03045E" />
   <link rel="canonical" href="https://blessedstudio.pages.dev/galeria.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
@@ -21,11 +21,11 @@
   <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261211b" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261211b" />
-  <link rel="stylesheet" href="../assets/css/header.css?v=20261211b" />
-  <link rel="stylesheet" href="../assets/css/galeria.css?v=20261211b" />
-  <link rel="stylesheet" href="../assets/css/footer.css?v=20261211b" />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261211k" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261211k" />
+  <link rel="stylesheet" href="../assets/css/header.css?v=20261211k" />
+  <link rel="stylesheet" href="../assets/css/galeria.css?v=20261211k" />
+  <link rel="stylesheet" href="../assets/css/footer.css?v=20261211k" />
   <style>
     .gal-back-wrap {
       display: flex;
@@ -86,7 +86,26 @@
         </span>
       </a>
 
-      <div class="p7-header-actions"></div>
+      <div class="p7-header-actions">
+        <button
+          type="button"
+          id="p7-menu-toggle"
+          class="p7-menu-trigger"
+          aria-label="Abrir menú de navegación"
+          data-i18n-attr="aria-label:a11y.openMenu"
+          aria-controls="p7-mobile-drawer"
+          aria-expanded="false"
+        >
+          <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+              <path d="M12 5h7M12 5h-7" />
+              <path d="M12 10h5M12 10h-5" />
+              <path d="M12 15h9M12 15h-9" />
+              <path d="M12 20h7M12 20h-7" />
+            </g>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -164,6 +183,44 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- CURVED MENU (TABLET Y ORDENADOR >= 768px) -->
+  <div id="p7-curved-menu" class="p7-curved" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-i18n-attr="aria-label:a11y.menuDialog">
+    <div class="p7-curved-backdrop" data-curved-close aria-hidden="true"></div>
+    <aside class="p7-curved-panel">
+      <svg class="p7-curved-svg" aria-hidden="true" preserveAspectRatio="none"><path id="p7-curved-path" d=""></path></svg>
+      <div class="p7-curved-inner">
+        <div class="p7-curved-head">
+          <span class="p7-curved-kicker" data-i18n="nav.kicker">Navegación</span>
+          <button type="button" id="p7-curved-close" class="p7-menu-trigger p7-menu-trigger--dark" aria-label="Cerrar menú" data-i18n-attr="aria-label:a11y.closeMenuShort">
+            <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+                <path d="M12 5h7M12 5h-7" />
+                <path d="M12 10h5M12 10h-5" />
+                <path d="M12 15h9M12 15h-9" />
+                <path d="M12 20h7M12 20h-7" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <nav class="p7-curved-nav" aria-label="Secciones principales" data-i18n-attr="aria-label:a11y.navSections">
+          <a href="../index.html#inicio" class="p7-curved-link" data-curved-close><span class="p7-curved-index">1.</span><span class="p7-curved-text" data-split-text data-i18n="nav.home">Inicio</span></a>
+          <a href="../index.html#sobre-nosotros" class="p7-curved-link" data-curved-close><span class="p7-curved-index">2.</span><span class="p7-curved-text" data-split-text data-i18n="nav.about">Sobre nosotros</span></a>
+          <a href="../index.html#nuestro-trabajo" class="p7-curved-link" data-curved-close><span class="p7-curved-index">3.</span><span class="p7-curved-text" data-split-text data-i18n="nav.work">Nuestro trabajo</span></a>
+          <a href="../index.html#contacto" class="p7-curved-link" data-curved-close><span class="p7-curved-index">4.</span><span class="p7-curved-text" data-split-text data-i18n="nav.contact">Contacto</span></a>
+        </nav>
+        <div class="p7-curved-foot">
+          <nav class="p7-sm-langs p7-curved-langs" aria-label="Selector de idioma" data-i18n-attr="aria-label:a11y.langSelector">
+            <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
+            <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+            <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+          </nav>
+          <a href="../index.html#reserva" class="p7-curved-cta" data-curved-close><span data-i18n="nav.book">Reservar cita</span></a>
+          <p class="p7-curved-meta" data-i18n="nav.curvedMeta">Carrer Miquel Marquès, 12 · Palma · Reserva online</p>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <!-- CURVED MENU (TABLET Y ORDENADOR >= 768px) -->
@@ -342,15 +399,15 @@
     </defs>
   </svg>
 
-  <script defer src="../assets/js/i18n/es.js?v=20261211b"></script>
-  <script defer src="../assets/js/i18n/en.js?v=20261211b"></script>
-  <script defer src="../assets/js/i18n/de.js?v=20261211b"></script>
-  <script defer src="../assets/js/i18n/engine.js?v=20261211b"></script>
-  <script defer src="../assets/js/nav-memory.js?v=20261211b"></script>
-  <script defer src="../assets/js/header.js?v=20261211b"></script>
-  <script defer src="../assets/js/footer.js?v=20261211b"></script>
-  <script defer src="../assets/js/site.js?v=20261211b"></script>
-  <script defer src="../assets/js/galeria3-data.js?v=20261211b"></script>
-  <script defer src="../assets/js/galeria.js?v=20261211b"></script>
+  <script defer src="../assets/js/i18n/es.js?v=20261211k"></script>
+  <script defer src="../assets/js/i18n/en.js?v=20261211k"></script>
+  <script defer src="../assets/js/i18n/de.js?v=20261211k"></script>
+  <script defer src="../assets/js/i18n/engine.js?v=20261211k"></script>
+  <script defer src="../assets/js/nav-memory.js?v=20261211k"></script>
+  <script defer src="../assets/js/header.js?v=20261211k"></script>
+  <script defer src="../assets/js/footer.js?v=20261211k"></script>
+  <script defer src="../assets/js/site.js?v=20261211k"></script>
+  <script defer src="../assets/js/galeria3-data.js?v=20261211k"></script>
+  <script defer src="../assets/js/galeria.js?v=20261211k"></script>
 </body>
 </html>

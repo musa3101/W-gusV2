@@ -51,7 +51,7 @@
   z-index: 120;
   height: calc(var(--p7-hdr-height) + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
-  background: linear-gradient(180deg, #0A0909 0%, #0A0909 72%, rgba(10, 9, 9, 0.85) 88%, rgba(10, 9, 9, 0) 100%);
+  background: linear-gradient(180deg, #03045E 0%, #03045E 42%, rgba(3, 4, 94, 0.62) 72%, rgba(3, 4, 94, 0) 100%);
   border-bottom: 0;
   box-shadow: none;
   backdrop-filter: none;
@@ -66,9 +66,10 @@
     -webkit-backdrop-filter 420ms var(--p7-hdr-ease);
 }
 
-/* Estado al pasar la mitad del Hero: Cristal Carbono Oscuro elegante */
+/* Estado al pasar la mitad del Hero: Azul #03045E sólido */
 .p7-header[data-scrolled="true"] {
-  background: #0A0909;
+  background: #03045E;
+  background-color: #03045E;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow:
@@ -79,7 +80,8 @@
 /* Subpáginas: fondo negro puro sólido sin translucidez grisácea */
 [data-i18n-page]:not([data-i18n-page="home"]) .p7-header,
 [data-i18n-page]:not([data-i18n-page="home"]) .p7-header[data-scrolled="true"] {
-  background-color: #0A0909;
+  background: #03045E;
+  background-color: #03045E;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -131,6 +133,44 @@
 
 .p7-brand:hover .p7-brand-crest {
   transform: scale(1.05);
+}
+
+/* Mini animación de entrada solo en la portada (#inicio) al recargar */
+@keyframes p7CrestIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes p7BrandTextIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-i18n-page="home"] .p7-header .p7-brand-crest {
+  animation: p7CrestIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-i18n-page="home"] .p7-header .p7-brand-name {
+  animation: p7BrandTextIn 920ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-i18n-page="home"] .p7-header .p7-brand-crest,
+  [data-i18n-page="home"] .p7-header .p7-brand-name {
+    animation: none;
+  }
 }
 
 .p7-brand-text {
@@ -760,7 +800,7 @@
   z-index: 200;
   visibility: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #0A0909 0%, #0A0909 72%, rgba(10, 9, 9, 0.85) 88%, rgba(10, 9, 9, 0) 100%);
+  background: linear-gradient(180deg, #03045E 0%, #03045E 42%, rgba(3, 4, 94, 0.62) 72%, rgba(3, 4, 94, 0) 100%);
   transition:
     visibility 0ms linear 520ms,
     background-color 0ms linear 0ms;
@@ -770,7 +810,7 @@
 #p7-mobile-drawer.is-open {
   visibility: visible;
   pointer-events: auto;
-  background-color: #C1091E;
+  background-color: #0A0909;
   transition:
     visibility 0ms linear 0ms,
     background-color 180ms ease 180ms;
@@ -877,12 +917,14 @@
   inset: 0;
   z-index: 2;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: env(safe-area-inset-top, 0px) clamp(24px, 6vw, 38px) calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 0 clamp(24px, 6vw, 38px) calc(16px + env(safe-area-inset-bottom, 0px));
   background: #0A0909;
+  border-bottom: 3px solid #C1091E;
   transform: translate3d(100%, 0, 0);
   transition: transform 340ms cubic-bezier(0.76, 0, 0.24, 1) 0ms;
   will-change: transform;
@@ -895,15 +937,17 @@
 }
 
 .p7-drawer-top {
-  height: var(--p7-hdr-height);
+  height: calc(var(--p7-hdr-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
   margin-inline: calc(clamp(24px, 6vw, 38px) * -1);
   padding-inline: clamp(24px, 6vw, 38px);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
-  padding-bottom: 14px;
+  background: linear-gradient(180deg, #03045E 0%, #03045E 64%, rgba(3, 4, 94, 0.65) 86%, rgba(10, 9, 9, 0.96) 100%);
+  border-bottom: 0;
+  padding-bottom: 10px;
 }
 
 /* Botón Close × animado (port vanilla de Lucide Animated XIcon) */

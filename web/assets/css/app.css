@@ -120,8 +120,9 @@
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1px;
-  margin-top: 64px;
+  align-self: flex-start;
+  gap: 2px;
+  margin-top: 118px;
   width: fit-content;
   text-decoration: none;
   color: #FFFFFF;
@@ -141,7 +142,7 @@
 
 .app-band-link-arrow {
   display: block;
-  width: 100%;
+  width: 68px;
   height: 12px;
   color: #E30613;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -705,7 +706,7 @@
 
 .app-cta-link-arrow {
   display: block;
-  width: 100%;
+  width: 74px;
   height: 12px;
   color: #E30613;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -733,6 +734,7 @@
 }
 
 .app-cta-link--dark {
+  margin-top: 8px;
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -759,8 +761,8 @@
   opacity: 0;
   transform: translateY(-62%);
   transition:
-    transform 1700ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 950ms ease-out;
+    transform 2400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1200ms ease-out;
 }
 
 .app-cta-showcase.is-revealed .app-cta-visual {
