@@ -809,7 +809,7 @@
 @media (max-width: 767px) {
   .trabajo-showcase {
     padding-block: 30px;
-    padding-inline: 16px;
+    padding-inline: 54px;
   }
 
   .showcase-tabs {
@@ -955,7 +955,7 @@
 
 @media (max-width: 640px) {
   .trabajo-showcase {
-    padding-inline: 16px;
+    padding-inline: 54px;
   }
 
   .showcase-item {
@@ -1061,6 +1061,10 @@
   opacity: 1;
   flex-shrink: 0;
   margin-top: 2px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 @media (max-width: 480px) {
@@ -1958,7 +1962,7 @@
   justify-content: center;
   padding-top: calc(env(safe-area-inset-top, 0px) + 78px);
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
-  padding-inline: 16px;
+  padding-inline: 54px;
   gap: 16px;
 }
 
@@ -2090,8 +2094,8 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(92vw, 960px);
-  max-height: min(64dvh, 560px);
+  max-width: 100%;
+  max-height: 68dvh;
   border-radius: 14px;
   object-fit: contain;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
