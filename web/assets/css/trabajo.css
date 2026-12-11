@@ -607,7 +607,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, #0B0702 60%, #AC986C 85%, #C3B9A0 95%, #786540 100%);
   border: 1px solid rgba(195, 185, 160, 0.45);
-  transform: translateZ(0);
+  transform: translateZ(var(--ez, 0));
 }
 
 .coin-face {
@@ -621,11 +621,11 @@
 }
 
 .coin-front {
-  transform: translateZ(1px);
+  transform: translateZ(4px);
 }
 
 .coin-back {
-  transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg) translateZ(4px);
 }
 
 .coin-img {
@@ -854,7 +854,8 @@
   .showcase-tab-top {
     display: inline-flex;
     align-items: baseline;
-    gap: 5px;
+    gap: 6px;
+    white-space: nowrap;
     line-height: 1;
   }
 
@@ -1053,14 +1054,22 @@
   flex: 1 1 auto;
 }
 
+.booksy-logo-sketch {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 4px;
+}
+
 .booksy-brand-logo {
-  height: clamp(26px, 4.2vw, 34px);
+  height: clamp(30px, 5vw, 38px);
   width: auto;
-  max-width: clamp(92px, 28vw, 136px);
+  max-width: clamp(118px, 34vw, 152px);
   object-fit: contain;
   opacity: 1;
   flex-shrink: 0;
-  margin-top: 2px;
+  filter: contrast(1.22) brightness(0.92);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -1069,28 +1078,26 @@
 
 @media (max-width: 480px) {
   .booksy-reviews-card {
-    padding: 26px 20px;
-  }
-  .booksy-card-top {
-    gap: 8px;
+    padding: 28px 22px;
+    gap: 18px;
   }
   .booksy-card-top .booksy-score-group {
-    gap: 10px;
+    gap: 14px;
   }
   .booksy-card-top .booksy-score-num {
-    font-size: 2.05rem;
+    font-size: 2.2rem;
   }
   .booksy-card-top .booksy-star {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
   .booksy-card-top .booksy-platform {
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
   }
   .booksy-brand-logo {
-    height: 24px;
-    max-width: 96px;
+    height: 32px;
+    max-width: 134px;
   }
 }
 
@@ -1137,30 +1144,35 @@
 
 .booksy-editorial-link {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid #E30613;
+  align-self: center;
+  gap: 2px;
+  margin-top: 8px;
+  width: fit-content;
   font-family: var(--font-sans, 'Switzer', sans-serif);
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.15;
   color: #0A0909;
   text-decoration: none;
-  transition: color 200ms ease, gap 200ms ease;
+  transition: color 200ms ease;
 }
 
-.booksy-editorial-link svg {
+.booksy-editorial-arrow {
+  display: block;
+  width: 100%;
+  height: 12px;
   color: #E30613;
-  transition: transform 200ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .booksy-editorial-link:hover {
   color: #E30613;
-  gap: 9px;
 }
 
-.booksy-editorial-link:hover svg {
-  transform: translate(2px, -2px);
+.booksy-editorial-link:hover .booksy-editorial-arrow {
+  transform: translateX(4px);
 }
 
 @media (prefers-reduced-motion: reduce) {

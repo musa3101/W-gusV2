@@ -241,8 +241,8 @@
 /* Móvil (< 680px): Amplio, aireado, tipografía nítida y sin solape con el wordmark */
 @media (max-width: 679px) {
   .hwf-root {
-    height: 648px;
-    min-height: 648px;
+    height: 676px;
+    min-height: 676px;
   }
 
   .hwf-top {
@@ -285,6 +285,10 @@
     letter-spacing: 0.08em;
     min-height: 36px;
     padding: 2px 0;
+  }
+
+  .hwf-up {
+    font-size: 0.68rem;
   }
 
   .hwf-col--legal {

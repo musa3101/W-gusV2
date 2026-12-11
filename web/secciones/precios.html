@@ -8,7 +8,7 @@
       name="description"
       content="Conoce a Gustavo y Deiby Gómez, los barberos de Blessed Barber Studio en Palma de Mallorca."
     />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#03045E" />
     <link rel="canonical" href="https://blessedstudio.pages.dev/equipo.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -24,12 +24,12 @@
   <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261211b" />
-    <link rel="stylesheet" href="../assets/css/site.css?v=20261211b" />
-    <link rel="stylesheet" href="../assets/css/header.css?v=20261211b" />
-    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261211b" />
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=20261211k" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=20261211k" />
+    <link rel="stylesheet" href="../assets/css/header.css?v=20261211k" />
+    <link rel="stylesheet" href="../assets/css/sobre.css?v=20261211k" />
     <link rel="stylesheet" href="../assets/css/trabajo.css">
-  <link rel="stylesheet" href="../assets/css/footer.css?v=20261211b" />
+  <link rel="stylesheet" href="../assets/css/footer.css?v=20261211k" />
     <style>
       .equipo-main { padding-top: calc(var(--p7-hdr-height, 64px) + 32px); }
     </style>
@@ -38,7 +38,7 @@
       background: #0A0909;
       color: #FDFDFC;
       min-height: 100dvh;
-      padding: clamp(92px, 13vw, 128px) 0 clamp(56px, 8vw, 88px);
+      padding: calc(var(--p7-hdr-height, 64px) + env(safe-area-inset-top, 0px) + 34px) 0 clamp(56px, 8vw, 88px);
     }
     .precios-page-head {
       padding: 0 clamp(16px, 5vw, 32px);
@@ -64,6 +64,15 @@
     }
     .precios-page-sheet .precios-poster-body {
       padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 48px);
+    }
+    .precios-page-sheet .precios-group-title {
+      font-family: var(--font-sans, "Switzer", sans-serif);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: #000000;
+      border-bottom: 1.5px solid rgba(10, 9, 9, 0.35);
+      padding-bottom: 8px;
     }
     .precios-page-sheet .precios-poster-rail {
       width: clamp(38px, 6.5vw, 68px);
@@ -344,11 +353,6 @@
   <section class="precios-page-sheet" aria-label="Lista de precios" data-i18n-attr="aria-label:prices.toggleShow">
     <div class="precios-poster">
       <div class="precios-poster-body">
-              <header class="precios-poster-head">
-                <span class="precios-poster-brand">BLESSED</span>
-                <span class="precios-poster-meta">BARBER STUDIO · PALMA</span>
-              </header>
-
               <div class="precios-group">
                 <h3 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.popularTitle">Servicios más populares</h3>
                 <ul class="precios-list">
@@ -561,14 +565,14 @@
       </defs>
     </svg>
 
-    <script defer src="../assets/js/i18n/es.js?v=20261211b"></script>
-    <script defer src="../assets/js/i18n/en.js?v=20261211b"></script>
-    <script defer src="../assets/js/i18n/de.js?v=20261211b"></script>
-    <script defer src="../assets/js/i18n/engine.js?v=20261211b"></script>
-    <script defer src="../assets/js/equipo.js?v=20261211b"></script>
-    <script defer src="../assets/js/nav-memory.js?v=20261211b"></script>
-    <script defer src="../assets/js/header.js?v=20261211b"></script>
-    <script defer src="../assets/js/footer.js?v=20261211b"></script>
-    <script defer src="../assets/js/site.js?v=20261211b"></script>
+    <script defer src="../assets/js/i18n/es.js?v=20261211k"></script>
+    <script defer src="../assets/js/i18n/en.js?v=20261211k"></script>
+    <script defer src="../assets/js/i18n/de.js?v=20261211k"></script>
+    <script defer src="../assets/js/i18n/engine.js?v=20261211k"></script>
+    <script defer src="../assets/js/equipo.js?v=20261211k"></script>
+    <script defer src="../assets/js/nav-memory.js?v=20261211k"></script>
+    <script defer src="../assets/js/header.js?v=20261211k"></script>
+    <script defer src="../assets/js/footer.js?v=20261211k"></script>
+    <script defer src="../assets/js/site.js?v=20261211k"></script>
   </body>
 </html>

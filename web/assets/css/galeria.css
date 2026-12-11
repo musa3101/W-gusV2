@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --gal-bg-deep: #0b0b0c;
-  --gal-bg-main: #111112;
+  --gal-bg-deep: #000000;
+  --gal-bg-main: #000000;
   --gal-bg-elevated: #171719;
   --gal-ink-100: #f5f3ee;
   --gal-ink-muted: var(--p7-bone, #E8E5DF);
