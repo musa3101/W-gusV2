@@ -644,6 +644,34 @@ document.addEventListener('DOMContentLoaded', () => {
         closeLightbox();
       }
     });
+
+    // Swipe horizontal táctil dentro del modal sin cerrarlo
+    let lbTouchStartX = 0;
+    let lbTouchStartY = 0;
+    dialog.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1) return;
+        lbTouchStartX = e.touches[0].clientX;
+        lbTouchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    dialog.addEventListener(
+      'touchend',
+      (e) => {
+        if (!dialog.open || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - lbTouchStartX;
+        const dy = e.changedTouches[0].clientY - lbTouchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          const currentIdx = items.indexOf(currentLightboxItem);
+          const baseIdx = currentIdx === -1 ? mod(pos) : currentIdx;
+          const delta = dx < 0 ? 1 : -1;
+          openLightbox(items[mod(baseIdx + delta)]);
+        }
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------

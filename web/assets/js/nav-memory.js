@@ -25,42 +25,61 @@
     } catch (_) {}
   }
 
-  /* 1. Restaurar posición exacta al volver (instantáneo) */
+  /* 1. Restaurar posición exacta al volver (instantáneo, sin flash del Hero) */
+  let pendingTargetY = null;
+
+  const revealPage = () => {
+    if (document.documentElement.style.visibility === 'hidden') {
+      document.documentElement.style.visibility = '';
+    }
+  };
+
+  const applyScroll = (y) => {
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+  };
+
   const restoreIfPending = () => {
     try {
       const fromSubpage = sessionStorage.getItem(SUBPAGE_KEY);
       const isPending = sessionStorage.getItem(RESTORE_KEY) === '1' || Boolean(fromSubpage);
-      if (!isPending) return;
 
-      const raw = sessionStorage.getItem(ORIGIN_KEY);
-      if (!raw) return;
-      const origin = JSON.parse(raw);
-      if (!origin || origin.file !== cur) return;
+      if (isPending) {
+        const raw = sessionStorage.getItem(ORIGIN_KEY);
+        if (raw) {
+          const origin = JSON.parse(raw);
+          if (origin && origin.file === cur) {
+            pendingTargetY = Number(origin.scrollY) || 0;
+          }
+        }
+        sessionStorage.removeItem(RESTORE_KEY);
+        sessionStorage.removeItem(SUBPAGE_KEY);
+      }
 
-      // Limpiar banderas
-      sessionStorage.removeItem(RESTORE_KEY);
-      sessionStorage.removeItem(SUBPAGE_KEY);
+      if (pendingTargetY === null) {
+        revealPage();
+        return;
+      }
 
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
 
-      const targetY = Number(origin.scrollY) || 0;
-      const applyScroll = () => {
-        window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
-      };
-
-      applyScroll();
-      requestAnimationFrame(applyScroll);
-      setTimeout(applyScroll, 60);
-      setTimeout(applyScroll, 200);
-      setTimeout(applyScroll, 500);
-    } catch (_) {}
+      const targetY = pendingTargetY;
+      applyScroll(targetY);
+      revealPage();
+      requestAnimationFrame(() => applyScroll(targetY));
+      setTimeout(() => applyScroll(targetY), 60);
+      setTimeout(() => applyScroll(targetY), 200);
+      setTimeout(() => applyScroll(targetY), 500);
+    } catch (_) {
+      revealPage();
+    }
   };
 
   // Restaurar de inmediato si estamos en index.html
   if (cur === 'index.html' || cur === '') {
     restoreIfPending();
+    document.addEventListener('DOMContentLoaded', restoreIfPending);
     window.addEventListener('pageshow', () => {
       restoreIfPending();
     });
