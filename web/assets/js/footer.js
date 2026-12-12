@@ -23,10 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const config = {
     wordmark: root.dataset.wordmark || 'B.B.Studio',
     background: '#0A0909',
-    ink: '#FDFDFC',
+    ink: '#3B6FD4',
     warm: '#AC986C',
     crop: 0.2,
     grain: 0.45,
+    snow: true,
     fontWeight: 700,
     fontFamily: '"General Sans", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
   };
@@ -85,6 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let dots = new Float32Array(0);
   let count = 0;
   let grainTile = null;
+  let flakes = [];
+  let snowTop = 0;
+  let snowDrift = [];
 
   const getResponsiveGap = (width) => {
     if (width < 480) return 3.6;
@@ -92,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return 6;
   };
 
-  const getResponsiveCrop = (width) => (width < 480 ? 0.04 : config.crop);
+  const getResponsiveCrop = (width) => (width < 480 ? 0.04 : 0.07);
 
   const getResponsiveScaleY = (width) => {
     if (width < 480) return 1.55;
@@ -124,11 +128,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const cap = box.actualBoundingBoxAscent || fit * 0.72;
     const c = Math.max(0, Math.min(0.6, getResponsiveCrop(w)));
     const scaleY = getResponsiveScaleY(w);
+    snowTop = Math.max(0, h - cap * scaleY * (1 - c) - 56);
 
     m.fillStyle = '#000';
     m.textBaseline = 'alphabetic';
     m.save();
-    m.translate(0, h + cap * scaleY * c);
+    m.translate(0, h - 10 + cap * scaleY * c);
     m.scale(1, scaleY);
     const startX = (w - box.width) / 2;
     m.fillText(word, startX, 0);
@@ -178,6 +183,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dots = new Float32Array(tmp);
     count = tmp.length / 8;
+
+    if (config.snow && !reduced) {
+      const flakeCount = w < 640 ? 22 : 38;
+      const bandH = Math.max(80, h - snowTop);
+      flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * w,
+        y: snowTop + Math.random() * bandH,
+        r: 4.5 + Math.random() * 4.8,
+        vy: 0.3 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.014,
+        alpha: 0.42 + Math.random() * 0.46,
+      }));
+      const step = 6;
+      snowDrift = [];
+      for (let x = 0; x <= w + step; x += step) {
+        const wave =
+          Math.sin(x * 0.016) * 2.1 +
+          Math.sin(x * 0.043 + 1.4) * 1.25 +
+          Math.sin(x * 0.095 + 2.7) * 0.6;
+        snowDrift.push([x, h - Math.max(4, 7 + wave)]);
+      }
+    } else {
+      flakes = [];
+      snowDrift = [];
+    }
 
     if (!grainTile) {
       grainTile = document.createElement('canvas');
@@ -264,6 +296,87 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fill();
     }
 
+    if (flakes.length > 0) {
+      const t = now * 0.001;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.vy;
+        f.x += Math.sin(t + f.phase) * 0.24;
+        f.angle += f.spin;
+        if (f.y > h + f.r + 4) {
+          f.y = snowTop;
+          f.x = Math.random() * w;
+        } else if (f.x < -f.r - 4) {
+          f.x = w + f.r + 4;
+        } else if (f.x > w + f.r + 4) {
+          f.x = -f.r - 4;
+        }
+        const fadeIn = Math.min(1, Math.max(0, (f.y - snowTop) / 48));
+        const fadeOut = Math.min(1, Math.max(0, (h - f.y) / 28));
+        const a = (f.alpha * fadeIn * fadeOut).toFixed(3);
+        const s = f.r;
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+        ctx.strokeStyle = `rgba(253, 253, 252, ${a})`;
+        ctx.fillStyle = `rgba(253, 253, 252, ${a})`;
+        ctx.lineWidth = Math.max(1, s * 0.17);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3;
+          const ca = Math.cos(ang);
+          const sa = Math.sin(ang);
+          const px1 = ca * s * 0.28;
+          const py1 = sa * s * 0.28;
+          const px2 = ca * s;
+          const py2 = sa * s;
+          ctx.moveTo(px1, py1);
+          ctx.lineTo(px2, py2);
+          const bx = ca * s * 0.64;
+          const by = sa * s * 0.64;
+          const bLen = s * 0.28;
+          const aL = ang - 0.65;
+          const aR = ang + 0.65;
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(aL) * bLen, by + Math.sin(aL) * bLen);
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(aR) * bLen, by + Math.sin(aR) * bLen);
+        }
+        for (let k = 0; k < 6; k++) {
+          const ang1 = (k * Math.PI) / 3;
+          const ang2 = ((k + 1) * Math.PI) / 3;
+          ctx.moveTo(Math.cos(ang1) * s * 0.34, Math.sin(ang1) * s * 0.34);
+          ctx.lineTo(Math.cos(ang2) * s * 0.34, Math.sin(ang2) * s * 0.34);
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(0.8, s * 0.12), 0, 6.2832);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    if (snowDrift.length > 1) {
+      const grad = ctx.createLinearGradient(0, h - 11, 0, h);
+      grad.addColorStop(0, 'rgba(238, 245, 255, 0.96)');
+      grad.addColorStop(1, 'rgba(196, 216, 242, 0.92)');
+      ctx.save();
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let i = 0; i < snowDrift.length; i++) {
+        ctx.lineTo(snowDrift[i][0], snowDrift[i][1]);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     if (grainTile && config.grain > 0) {
       ctx.globalAlpha = Math.min(1, config.grain) * 0.09;
       ctx.globalCompositeOperation = 'overlay';
@@ -276,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    awake = moving || ringAge < 900 || px > -1e4;
+    awake = moving || ringAge < 900 || px > -1e4 || flakes.length > 0;
   };
 
   const loop = (now) => {

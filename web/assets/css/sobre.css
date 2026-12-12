@@ -1272,6 +1272,68 @@
   }
 }
 
+/* Ordenador (>= 1401px): Ficha de Deiby en 3 columnas equilibradas (Gustavo y móvil/iPad intactos) */
+@media (min-width: 1401px) {
+  .equipo-shell {
+    max-width: 1180px;
+  }
+
+  .tmc-slide[data-slide="0"] {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-body {
+    display: grid;
+    grid-template-columns: 360px minmax(300px, 1fr) minmax(290px, 340px);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-info,
+  .tmc-slide[data-slide="1"] .tmc-details {
+    display: contents;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-media {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-name {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: -72px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 20px;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-bio-group {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 28px;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-cta-row {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+  }
+
+  .tmc-slide[data-slide="1"] .tmc-specialties {
+    grid-column: 3;
+    grid-row: 1 / 4;
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 36px;
+    align-self: center;
+  }
+}
+
 .equipo-footer-bar {
   margin-top: clamp(48px, 6.5vw, 80px);
   display: flex;

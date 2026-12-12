@@ -187,6 +187,55 @@
   }
 }
 
+/* Ordenador (>= 1401px): tarjeta App más amplia, texto más grande, botón centrado y mockup mayor */
+@media (min-width: 1401px) {
+  .app-band-inner {
+    max-width: 1240px;
+  }
+
+  .app-band-card {
+    min-height: 390px;
+    padding: 56px 64px;
+  }
+
+  .app-band-content {
+    max-width: calc(100% - 370px);
+    gap: 36px;
+  }
+
+  .app-band-copy {
+    gap: 14px;
+    max-width: 50ch;
+  }
+
+  .app-band-kicker {
+    font-size: 0.82rem;
+  }
+
+  .app-band-text {
+    font-size: 1.32rem;
+    line-height: 1.52;
+  }
+
+  .app-band-link {
+    align-self: center;
+    align-items: center;
+    margin-left: 8%;
+  }
+
+  .app-band-link-text {
+    font-size: 1.02rem;
+  }
+
+  .app-band-link-arrow {
+    width: 82px;
+  }
+
+  .app-band-visual {
+    width: clamp(320px, 26vw, 370px);
+  }
+}
+
 /* --------------------------------------------------------------------------
    2. MINI ENLACE DENTRO DE "RESERVA TU HORA." (#reserva) — Opción B
    -------------------------------------------------------------------------- */

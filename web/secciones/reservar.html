@@ -234,25 +234,130 @@
       transform: translate(2px, -2px);
     }
 
-    /* Ilustración saliendo desde el borde derecho y un pelín más alargada */
+    /* Ilustraciones inferiores (izquierda barbero + derecha mano y tijeras) */
     .reservar-art-wrap {
       display: flex;
-      justify-content: flex-end;
-      margin-right: calc(clamp(16px, 4.5vw, 32px) * -1);
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      margin-inline: calc(clamp(16px, 4.5vw, 32px) * -1);
+      padding-left: 6px;
       padding-top: 8px;
     }
 
     @media (min-width: 600px) {
       .reservar-art-wrap {
-        margin-right: calc((100vw - 540px) / -2);
+        margin-inline: calc((100vw - 540px) / -2);
+        padding-left: clamp(16px, 3vw, 32px);
       }
     }
 
     .reservar-art-img {
-      width: clamp(235px, 68vw, 320px);
+      width: clamp(150px, 44vw, 210px);
       height: auto;
       display: block;
       object-fit: contain;
+    }
+
+    .reservar-art-left {
+      display: block;
+      width: clamp(148px, 44vw, 205px);
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) and (max-width: 1400px) {
+      .reservar-art-left {
+        width: clamp(230px, 28vw, 310px);
+      }
+
+      .reservar-art-img {
+        width: clamp(240px, 30vw, 330px);
+      }
+    }
+
+    /* Ordenador (>= 1401px): aprovechar pantalla grande sin tocar móvil ni iPad */
+    @media (min-width: 1401px) {
+      .reservar-page-shell {
+        max-width: 740px;
+        gap: 34px;
+      }
+
+      .reservar-page-title {
+        font-size: 3.35rem;
+      }
+
+      .reservar-page-sub {
+        max-width: 54ch;
+        font-size: 1.2rem;
+        line-height: 1.6;
+      }
+
+      .apple-step-heading {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+
+      .apple-flow {
+        gap: 18px;
+      }
+
+      .apple-option {
+        padding: 24px 28px;
+        gap: 18px;
+        border-radius: 16px;
+      }
+
+      .apple-option-num {
+        font-size: 1.08rem;
+      }
+
+      .apple-option-title {
+        font-size: 1.4rem;
+      }
+
+      .apple-barber-wrap {
+        margin: 6px 0 14px 24px;
+        padding: 8px 0 6px 24px;
+      }
+
+      .apple-barber-title {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+      }
+
+      .apple-barber-card {
+        padding: 18px 8px;
+      }
+
+      .apple-barber-name {
+        font-size: 1.38rem;
+      }
+
+      .reservar-art-wrap {
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-inline: calc((100vw - 740px) / -2);
+        padding-left: clamp(20px, 3vw, 48px);
+        padding-top: 12px;
+      }
+
+      .reservar-art-left {
+        display: block;
+        width: clamp(380px, 31vw, 480px);
+        height: auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .reservar-art-img {
+        width: clamp(360px, 28vw, 440px);
+      }
     }
 
     .reservar-back-wrap {
@@ -745,8 +850,17 @@
       </div>
     </section>
 
-    <!-- Ilustración inferior centrada -->
+    <!-- Ilustraciones inferiores (izquierda solo ordenador >= 1401px, derecha mano+tijeras) -->
     <div class="reservar-art-wrap">
+      <img
+        src="../assets/img/opt/blessed/barbero-corte-reserva.jpg"
+        alt=""
+        class="reservar-art-left"
+        aria-hidden="true"
+        width="1024"
+        height="1024"
+        decoding="async"
+      />
       <img
         src="../assets/img/opt/blessed/mano-tijeras-reserva.webp"
         alt=""

@@ -465,7 +465,50 @@
                 </ul>
               </div>
 
-              <div class="precios-cta-bottom" style="display:flex;justify-content:center;padding-top:16px;">
+              <style>
+                .precios-cta-bottom {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 18px;
+                  padding-top: 20px;
+                }
+                .precios-cta-art {
+                  display: block;
+                  width: clamp(190px, 56vw, 250px);
+                  height: auto;
+                  object-fit: contain;
+                  mix-blend-mode: multiply;
+                  pointer-events: none;
+                  user-select: none;
+                }
+                @media (min-width: 768px) {
+                  .precios-cta-bottom {
+                    flex-direction: column-reverse;
+                    gap: 22px;
+                    padding-top: 24px;
+                  }
+                  .precios-cta-art {
+                    width: clamp(230px, 30vw, 310px);
+                  }
+                }
+                @media (min-width: 1401px) {
+                  .precios-cta-bottom {
+                    flex-direction: column;
+                  }
+                  .precios-cta-art {
+                    width: clamp(280px, 24vw, 360px);
+                  }
+                }
+              </style>
+              <div class="precios-cta-bottom">
+                <img
+                  src="../assets/img/opt/blessed/barbero-corte-precios.png"
+                  alt=""
+                  aria-hidden="true"
+                  class="precios-cta-art"
+                  decoding="async"
+                />
                 <a href="../index.html#reserva" data-i18n="prices.bookQuestion" style="font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:clamp(1.05rem,2.5vw,1.6rem);font-weight:700;font-style:italic;color:#0A0909;text-decoration:underline;text-decoration-color:#C1091E;text-underline-offset:6px;text-decoration-thickness:2px;letter-spacing:-0.01em;">
                   ¿Reservamos una cita?
                 </a>

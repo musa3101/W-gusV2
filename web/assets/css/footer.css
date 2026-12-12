@@ -241,8 +241,8 @@
 /* Móvil (< 680px): Amplio, aireado, tipografía nítida y sin solape con el wordmark */
 @media (max-width: 679px) {
   .hwf-root {
-    height: 676px;
-    min-height: 676px;
+    height: 704px;
+    min-height: 704px;
   }
 
   .hwf-top {
@@ -270,7 +270,12 @@
   }
 
   .hwf-logo-img {
-    width: 104px;
+    width: 108px;
+    filter:
+      drop-shadow(0 0 1px rgba(82, 130, 255, 0.85))
+      drop-shadow(0 0 8px rgba(26, 98, 214, 0.55))
+      drop-shadow(0 0 18px rgba(3, 4, 94, 0.7))
+      drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6));
   }
 
   .hwf-col h3 {
@@ -288,7 +293,9 @@
   }
 
   .hwf-up {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(242, 239, 233, 0.42);
   }
 
   .hwf-col--legal {
@@ -326,7 +333,8 @@
   }
 
   .hwf-rule-inner {
-    padding-top: 10px;
+    border-top: 0;
+    padding-top: 6px;
     font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
@@ -334,14 +342,14 @@
 
 @media (min-width: 680px) and (max-width: 1023px) {
   .hwf-root {
-    height: 585px;
+    height: 645px;
   }
 }
 
 /* Escritorio (>= 1024px): Más respiro vertical entre columnas, créditos, línea y wordmark */
 @media (min-width: 1024px) {
   .hwf-root {
-    height: clamp(690px, 78svh, 770px);
+    height: clamp(700px, 82svh, 800px);
   }
 
   .hwf-top {
@@ -359,6 +367,71 @@
 
   .hwf-rule-inner {
     padding-top: 18px;
+  }
+}
+
+/* iPad y Ordenador (>= 680px): Navegación izq · Logo+Eslogan centro (glow azul) · Legal der · sin línea */
+@media (min-width: 680px) {
+  .hwf-top,
+  .hwf-credits,
+  .hwf-rule {
+    max-width: none;
+    padding-inline: clamp(40px, 4.5vw, 72px);
+  }
+
+  .hwf-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px 48px;
+  }
+
+  .hwf-col:not(.hwf-col--legal) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .hwf-brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .hwf-logo-img {
+    width: clamp(140px, 14vw, 206px);
+    filter:
+      drop-shadow(0 0 1px rgba(82, 130, 255, 0.85))
+      drop-shadow(0 0 10px rgba(26, 98, 214, 0.6))
+      drop-shadow(0 0 24px rgba(3, 4, 94, 0.75))
+      drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65));
+  }
+
+  .hwf-slogan {
+    max-width: 28ch;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  .hwf-col--legal {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .hwf-col--legal ul {
+    align-items: flex-end;
+  }
+
+  .hwf-rule-inner {
+    border-top: 0;
+    padding-top: 8px;
   }
 }
 

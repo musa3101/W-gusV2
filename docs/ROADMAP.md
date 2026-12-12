@@ -1,20 +1,21 @@
-# ROADMAP — Blessed Barber Studio (`W-gusV2`)
+# ROADMAP — Blessed Barber Studio (`W-gusV2`) · Progreso: ~95 %
 
 ## Completado
 - [x] Instalación de Setup de Musa 2.0 y conexión a `musa3101/W-gusV2` (rama `dev`).
-- [x] Adaptación completa a **Blessed Barber Studio** y limpieza de >100 MB de assets antiguos de P7 en `web/assets/`.
-- [x] Hero B/N en Full HD `1080×1920` (tríptico en escritorio, vertical en móvil/tablet optimizado para Safari).
+- [x] Adaptación completa a **Blessed Barber Studio** y limpieza total de restos y legados de P7 (`web/src/`, `i18n-congelado.js` y >100 MB de assets viejos).
+- [x] **Performance y fuentes 100 % locales:** vídeo del Hero optimizado (`11,4 MB → 2,2 MB`, `+faststart`) y las 6 familias de fuentes alojadas en `web/assets/fonts/` (`0` peticiones externas).
 - [x] Reorganización limpia de `web/` (`index.html`, `web/secciones/` con 8 páginas y `web/assets/favicons/`).
-- [x] Nuevo menú móvil (Cabinet Grotesk + Fraunces + X roja animada + flip 3D + Instagram degradado), header negro puro en subpáginas y bloqueo de vista previa en iOS.
-- [x] Showcase `DiaText`, tarjeta de **Reseñas verificadas Booksy** (`4,8` · `408 reseñas` · logo HD), **Contacto** Arena/Champagne y **Cita previa** con ilustración de barbero blanco/oro.
-- [x] Nuevas páginas dedicadas: [precios.html](file:///Users/musa/Documents/w-Bleeseed-new/web/secciones/precios.html), [reservar.html](file:///Users/musa/Documents/w-Bleeseed-new/web/secciones/reservar.html) (links individuales de Gustavo Quiñónez y Deiby Gómez en Reserva Online y Booksy), [equipo.html](file:///Users/musa/Documents/w-Bleeseed-new/web/secciones/equipo.html), [galeria.html](file:///Users/musa/Documents/w-Bleeseed-new/web/secciones/galeria.html) y [app.html](file:///Users/musa/Documents/w-Bleeseed-new/web/secciones/app.html).
-- [x] Auditoría completa de seguridad frontend, footer sincronizado, memoria de scroll (`nav-memory.js`), 0 menciones a `Gus`/`Setmore` y paridad **350 / 350 / 350 claves** (`ES` / `EN` / `DE`).
-- [x] Despliegue en producción en `main` (`ac57856`).
+- [x] **Header azul `#03045E` estilo ARKO:** degradado en Hero con entrada animada de logo/marca, sólido en scroll y subpáginas, `theme-color` iOS y menú móvil con cabecera azul + cuerpo 100% limpio.
+- [x] **Navegación iOS Safari impecable:** restauración instantánea sin parpadeo al Hero ni en botón *Volver* ni con gesto nativo atrás (`nav-memory.js`), y lightboxes unificados con swipe táctil.
+- [x] Nueva galería **Sobre nosotros** (`1 → 7`) con 2 clips tipo Reel en bucle inteligente por scroll.
+- [x] **Nuestro equipo (`equipo.html`):** nueva foto transparente de Deiby Gómez con borde suavizado, bio en Sentient, especialidades `1.`–`7.` con `LayeredText` 3D y autoplay inteligente.
+- [x] **Showcase, Booksy, App, Precios y Galería:** tabs limpios, Booksy centrado con *Más reseñas →*, WhatsApp oficial verde `#25D366`, botón `Blessed App`, `galeria.html` negro mate `#000000` con menú móvil, `precios.html` sin ruido superior y footer móvil ajustado.
+- [x] Auditoría responsive **Móvil (`< 768px`)**, **iPad / Tablet (`768px–1400px`)** y **Ordenador (`>= 1401px`)** cerradas y bloqueadas + nuevo footer unificado con nieve estacional y `B.B.Studio` en azul (`#3B6FD4`) (cambios de Ordenador+Footer listos en `dev` para subir a `main`).
 
-## En curso / Próximos pasos
-- [ ] **Plantilla de fondo en `precios.html`:** integrar la textura/plantilla de Pinterest cuando esté lista.
-- [ ] **Preguntas frecuentes (FAQs):** rediseñar las FAQs de la portada y añadir 2–3 preguntas sobre reservas en `web/secciones/reservar.html`.
-- [ ] **Tarjeta de fidelización:** diseñar e integrar la mini sección + modal (sin mencionar la plataforma externa).
-- [ ] **Datos fiscales:** sustituir `[Pendiente: NIF]` y `[Pendiente: Razón social]` en `aviso-legal.html`, `privacidad.html` e `i18n/*`.
-- [ ] **Más contenido visual:** añadir nuevas fotos de cortes y vídeo horizontal (`16:9`) para el Hero de escritorio si se graba.
-- [ ] **Futuro (opcional):** valorar dominio propio y migración a Astro una vez cerrada la versión estática.
+## En curso / Próximos pasos (último 5 %)
+- [ ] **Desplegar cambios de Ordenador + Footer a `main`** (Cloudflare).
+- [ ] **Logo 3D `.glb` (Tripo3D.ai):** integrar el modelo 3D real en *«¿Cómo trabajamos en Blessed Studio?»*.
+- [ ] **Especialidades de Gustavo:** añadir su bio y especialidades en `secciones/equipo.html`.
+- [ ] **Plantilla de fondo en `precios.html`** y **mini FAQs en `reservar.html`** / **Tarjeta de fidelización** (si se incluyen antes o en Astro).
+- [ ] **Datos fiscales:** sustituir `[Pendiente: NIF]` y `[Pendiente: Razón social]` en `aviso-legal.html`, `privacidad.html` e `i18n/{es,en}.js`.
+- [ ] **Fase final:** migración a **Astro** y conexión de **dominio propio**.
