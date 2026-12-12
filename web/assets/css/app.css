@@ -803,9 +803,10 @@
   }
 
   .app-cta-visual {
-    flex: 0 0 210px;
-    max-width: 210px;
-    margin-inline: 0;
+    flex: 0 0 auto;
+    width: clamp(240px, 28vw, 290px);
+    max-width: none;
+    margin-inline: auto;
   }
 }
 

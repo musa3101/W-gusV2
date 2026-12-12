@@ -818,7 +818,6 @@
 
 /* Escalado editorial limpio para Tablet y Ordenador (>= 768px) */
 @media (min-width: 768px) {
-  .p7-drawer-top,
   .p7-drawer-nav,
   .p7-drawer-foot {
     width: 100%;
@@ -827,6 +826,8 @@
   }
 
   .p7-drawer-top {
+    width: auto;
+    max-width: none;
     padding-inline: clamp(28px, 5vw, 56px);
   }
 

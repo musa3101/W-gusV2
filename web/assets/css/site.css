@@ -822,6 +822,12 @@ a {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1400px) {
+  .hero-bottom-overlay {
+    padding-bottom: calc(clamp(112px, 14vh, 148px) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .hero-bottom-overlay .liquid-glass-btn {
   padding: 0 46px;
 }
